@@ -10,40 +10,39 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <!-- CSS-only Schalter für System-/Dark-/Light-Mode und Sprache -->
-    <input type="checkbox" id="theme-toggle" class="visually-hidden">
-    <input type="radio" name="sprache" id="lang-de" class="visually-hidden" checked>
-    <input type="radio" name="sprache" id="lang-en" class="visually-hidden">
     <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
     <header class="site-header">
         <div class="header-marke">
             <a href="../index.html" class="logo">
-                <img src="../assets/icons/logo_transparent_weiss.png" alt="Schachclub HDH Logo" class="logo-dark">
-                <img src="../assets/icons/logo_transparent.png" alt="Schachclub HDH Logo" class="logo-light">
+                <img src="../assets/icons/logo_transparent_weiss.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-dark">
+                <img src="../assets/icons/logo_transparent.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-light">
             </a>
-            <h1><span class="titel-schachclub">Schachclub HDH</span></h1>
+            <p class="site-titel"><span class="titel-schachclub">Schachclub HDH</span></p>
         </div>
 
         <div class="header-aktionen">
-            <label for="theme-toggle" class="header-theme-btn">
-                <span class="theme-zu-light">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="4"/>
-                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-                    </svg>
-                    <span>Light Mode</span>
-                </span>
-                <span class="theme-zu-dark">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                    </svg>
-                    <span>Dark Mode</span>
-                </span>
-            </label>
+            <div class="header-theme-wrap">
+                <input type="checkbox" id="theme-toggle" class="visually-hidden">
+                <label for="theme-toggle" class="header-theme-btn">
+                    <span class="theme-zu-light">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                        </svg>
+                        <span lang="en">Light Mode</span>
+                    </span>
+                    <span class="theme-zu-dark">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                        <span lang="en">Dark Mode</span>
+                    </span>
+                </label>
+            </div>
 
             <details class="site-menu">
-                <summary class="Menü">
+                <summary class="menue">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
                         <line x1="3" y1="6" x2="21" y2="6"/>
                         <line x1="3" y1="12" x2="21" y2="12"/>
@@ -53,6 +52,7 @@
                 </summary>
                 <nav aria-label="Hauptnavigation">
                     <ul class="nav-list">
+                        <li><a href="../index.html">Startseite</a></li>
                         <li><a href="ueber-uns.html">Über uns</a></li>
                         <li><a href="rangliste.html">Rangliste</a></li>
                         <li><a href="termine.html">Termine</a></li>
@@ -63,14 +63,17 @@
                 </nav>
             </details>
 
-            <div class="header-sprache" role="group" aria-label="Sprache wählen">
-                <label for="lang-de" class="sprache-option sprache-de">Deutsch</label>
+            <fieldset class="header-sprache">
+                <legend class="visually-hidden">Sprache wählen</legend>
+                <input type="radio" name="sprache" id="lang-de" class="visually-hidden" checked>
+                <input type="radio" name="sprache" id="lang-en" class="visually-hidden">
+                <label for="lang-de" class="sprache-option sprache-de"><span class="sprache-voll">Deutsch</span><span class="sprache-kurz" aria-hidden="true">DE</span></label>
                 <span class="sprache-trenner" aria-hidden="true">/</span>
-                <label for="lang-en" class="sprache-option sprache-en">English</label>
-            </div>
+                <label for="lang-en" class="sprache-option sprache-en" lang="en"><span class="sprache-voll">English</span><span class="sprache-kurz" aria-hidden="true">EN</span></label>
+            </fieldset>
         </div>
     </header>
-    <p class="sprache-hinweis" role="status">
+    <p class="sprache-hinweis" role="status" lang="en">
         English version coming soon – this student project is currently available in German.
     </p>
 
@@ -81,10 +84,10 @@
 
     <main id="inhalt">
         <section class="recht-seite" aria-labelledby="datenschutz-titel">
-            <header class="recht-kopf">
-                <p class="anmeldung-kicker">Rechtliche Hinweise</p>
-                <h2 id="datenschutz-titel" class="recht-titel">Datenschutzerklärung</h2>
-                <p class="recht-einleitung">
+            <header class="seiten-kopf">
+                <p class="seiten-kicker">Rechtliche Hinweise</p>
+                <h1 id="datenschutz-titel" class="seiten-titel">Datenschutzerklärung</h1>
+                <p class="seiten-einleitung">
                     Der Schutz deiner persönlichen Daten ist uns wichtig. Nachfolgend informieren wir dich
                     transparent darüber, wie auf dieser Projekt-Website des DHBW Schachclubs mit Daten
                     umgegangen wird.
@@ -102,16 +105,16 @@
 
             <div class="recht-liste">
                 <article class="recht-karte">
-                    <h3>1. Verantwortliche Ansprechpartner (Beispieldaten)</h3>
+                    <h2>1. Verantwortliche Ansprechpartner</h2>
                     <p>
                         Verantwortlich für die Inhalte dieses Studienprojekts ist die studentische
                         Projektgruppe „DHBW Schachclub“ (Adrian, Jeremy, Nicolas &amp; Nils):
                     </p>
                     <address>
-                        DHBW Schachcluby<br>
+                        DHBW Schachclub<br>
                         c/o Duale Hochschule Baden-Württemberg Heidenheim<br>
                         Hanns-Voith-Campus 1, 89520 Heidenheim an der Brenz<br>
-                        E-Mail: <a href="mailto:stanaszeka.wwi26@student.dhbw-heidenheim.de" class="recht-link">schachclub@dhbw-heidenheim-beispiel.de</a>
+                        E-Mail: <a href="mailto:stanaszeka.wwi26@student.dhbw-heidenheim.de" class="recht-link">stanaszeka.wwi26@student.dhbw-heidenheim.de</a>
                     </address>
                     <p>
                         Weitere Angaben findest du im <a href="impressum.html" class="recht-link">Impressum</a>
@@ -120,7 +123,7 @@
                 </article>
 
                 <article class="recht-karte">
-                    <h3>2. Hosting über GitHub Pages &amp; Server-Logfiles</h3>
+                    <h2>2. Hosting über GitHub Pages, Server-Logfiles &amp; lokale Schriftarten</h2>
                     <p>
                         Diese Website wird rein mit HTML5 und CSS ohne JavaScript betrieben und über
                         <strong>GitHub Pages</strong> (GitHub, Inc., 88 Colin P. Kelly Jr. St, San Francisco, CA 94107, USA)
@@ -134,6 +137,11 @@
                         <li>IP-Adresse des anfragenden Geräts</li>
                     </ul>
                     <p>
+                        Die verwendete Schriftart <em>Montserrat</em> (<code>woff2</code>) wird lokal aus dem
+                        Verzeichnis <code>assets/fonts/</code> geladen. Dadurch erfolgen beim Seitenaufruf
+                        keine Verbindungen zu externen Font-CDNs (wie Google Fonts).
+                    </p>
+                    <p>
                         Die Datenverarbeitung durch GitHub erfolgt auf Grundlage des EU-US Data Privacy Framework.
                         Weitere Informationen findest du in der
                         <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" class="recht-link" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub</a>.
@@ -141,19 +149,20 @@
                 </article>
 
                 <article class="recht-karte">
-                    <h3>3. Formulare (Anmeldung &amp; Kontakt)</h3>
+                    <h2>3. Formulare (Anmeldung &amp; Kontakt)</h2>
                     <p>
                         Die Formulare auf der <a href="anmeldung.html" class="recht-link">Anmeldeseite</a>
                         und der <a href="kontakt.html" class="recht-link">Kontaktseite</a> dienen aktuell
-                        ausschließlich als statische Vorschau für künftige Ausbaustufen (z. B. Turnier-Auslosungen,
-                        Verteiler-Aufnahme oder Platzreservierungen für Raum A4.14). Eingegebene Daten werden
-                        derzeit weder an einen Server gesendet noch dauerhaft gespeichert, sondern nur lokal im
-                        Browser verarbeitet.
+                        als statische Vorschau ohne Backend-Anbindung. Da kein serverseitiger Endpunkt existiert,
+                        werden Eingaben beim Absenden per HTTP-GET an die eigene Seitenadresse angehängt und
+                        nicht in einer Datenbank gespeichert. Bitte gib zu Testzwecken keine sensiblen
+                        personenbezogenen Daten ein; bei echtem Kontaktbedarf nutze bitte direkt die
+                        angegebenen E-Mail-Adressen.
                     </p>
                 </article>
 
                 <article class="recht-karte">
-                    <h3>4. Hochschul-Rangliste &amp; Team-Fotos</h3>
+                    <h2>4. Hochschul-Rangliste &amp; Team-Fotos</h2>
                     <p>
                         Die Werte in der <a href="rangliste.html" class="recht-link">Hochschul-Rangliste</a>
                         (Schnellschach- und Blitz-Elo) sind Beispieldaten zu Demonstrationszwecken. Personenbezogene
@@ -163,7 +172,7 @@
                 </article>
 
                 <article class="recht-karte">
-                    <h3>5. Externe Links</h3>
+                    <h2>5. Externe Links</h2>
                     <p>
                         Auf der Seite <a href="lernen.html" class="recht-link">Schach lernen</a> verlinken wir
                         auf externe Lernangebote (z. B. Chess.com und YouTube). Erst beim aktiven Anklicken eines
@@ -173,7 +182,7 @@
                 </article>
 
                 <article class="recht-karte">
-                    <h3>6. Deine Rechte nach der DSGVO</h3>
+                    <h2>6. Deine Rechte nach der DSGVO</h2>
                     <p>
                         Bei einem späteren produktiven Betrieb der Club-Plattform stehen dir gemäß DSGVO
                         folgende Rechte zu: Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17),
@@ -190,7 +199,7 @@
         <nav aria-label="Footer-Navigation">
             <ul class="footer-links">
                 <li><a href="impressum.html">Impressum</a></li>
-                <li><a href="datenschutz.html">Datenschutz</a></li>
+                <li><a href="datenschutz.html" aria-current="page">Datenschutz</a></li>
                 <li><a href="kontakt.html">Kontakt</a></li>
             </ul>
         </nav>

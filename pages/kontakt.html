@@ -10,40 +10,39 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <!-- CSS-only Schalter für System-/Dark-/Light-Mode und Sprache -->
-    <input type="checkbox" id="theme-toggle" class="visually-hidden">
-    <input type="radio" name="sprache" id="lang-de" class="visually-hidden" checked>
-    <input type="radio" name="sprache" id="lang-en" class="visually-hidden">
     <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
     <header class="site-header">
         <div class="header-marke">
             <a href="../index.html" class="logo">
-                <img src="../assets/icons/logo_transparent_weiss.png" alt="Schachclub HDH Logo" class="logo-dark">
-                <img src="../assets/icons/logo_transparent.png" alt="Schachclub HDH Logo" class="logo-light">
+                <img src="../assets/icons/logo_transparent_weiss.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-dark">
+                <img src="../assets/icons/logo_transparent.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-light">
             </a>
-            <h1><span class="titel-schachclub">Schachclub HDH</span></h1>
+            <p class="site-titel"><span class="titel-schachclub">Schachclub HDH</span></p>
         </div>
 
         <div class="header-aktionen">
-            <label for="theme-toggle" class="header-theme-btn">
-                <span class="theme-zu-light">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="4"/>
-                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-                    </svg>
-                    <span>Light Mode</span>
-                </span>
-                <span class="theme-zu-dark">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                    </svg>
-                    <span>Dark Mode</span>
-                </span>
-            </label>
+            <div class="header-theme-wrap">
+                <input type="checkbox" id="theme-toggle" class="visually-hidden">
+                <label for="theme-toggle" class="header-theme-btn">
+                    <span class="theme-zu-light">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                        </svg>
+                        <span lang="en">Light Mode</span>
+                    </span>
+                    <span class="theme-zu-dark">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                        <span lang="en">Dark Mode</span>
+                    </span>
+                </label>
+            </div>
 
             <details class="site-menu">
-                <summary class="Menü">
+                <summary class="menue">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
                         <line x1="3" y1="6" x2="21" y2="6"/>
                         <line x1="3" y1="12" x2="21" y2="12"/>
@@ -53,24 +52,28 @@
                 </summary>
                 <nav aria-label="Hauptnavigation">
                     <ul class="nav-list">
+                        <li><a href="../index.html">Startseite</a></li>
                         <li><a href="ueber-uns.html">Über uns</a></li>
                         <li><a href="rangliste.html">Rangliste</a></li>
                         <li><a href="termine.html">Termine</a></li>
                         <li><a href="lernen.html">Schach lernen</a></li>
-                        <li><a href="kontakt.html">Kontakt</a></li>
+                        <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
                         <li><a href="anmeldung.html">Anmeldung</a></li>
                     </ul>
                 </nav>
             </details>
 
-            <div class="header-sprache" role="group" aria-label="Sprache wählen">
-                <label for="lang-de" class="sprache-option sprache-de">Deutsch</label>
+            <fieldset class="header-sprache">
+                <legend class="visually-hidden">Sprache wählen</legend>
+                <input type="radio" name="sprache" id="lang-de" class="visually-hidden" checked>
+                <input type="radio" name="sprache" id="lang-en" class="visually-hidden">
+                <label for="lang-de" class="sprache-option sprache-de"><span class="sprache-voll">Deutsch</span><span class="sprache-kurz" aria-hidden="true">DE</span></label>
                 <span class="sprache-trenner" aria-hidden="true">/</span>
-                <label for="lang-en" class="sprache-option sprache-en">English</label>
-            </div>
+                <label for="lang-en" class="sprache-option sprache-en" lang="en"><span class="sprache-voll">English</span><span class="sprache-kurz" aria-hidden="true">EN</span></label>
+            </fieldset>
         </div>
     </header>
-    <p class="sprache-hinweis" role="status">
+    <p class="sprache-hinweis" role="status" lang="en">
         English version coming soon – this student project is currently available in German.
     </p>
 
@@ -81,10 +84,10 @@
 
     <main id="inhalt">
         <section class="kontakt-seite" aria-labelledby="kontakt-titel">
-            <header class="kontakt-kopf">
-                <p class="anmeldung-kicker">DHBW Schachclub</p>
-                <h2 id="kontakt-titel" class="kontakt-titel">Kontakt &amp; Ansprechpersonen</h2>
-                <p class="kontakt-untertitel">
+            <header class="seiten-kopf">
+                <p class="seiten-kicker">DHBW Schachclub</p>
+                <h1 id="kontakt-titel" class="seiten-titel">Kontakt &amp; Ansprechpersonen</h1>
+                <p class="seiten-einleitung">
                     Du hast Fragen zum Training, möchtest als Einsteiger reinschnuppern oder interessierst
                     dich für Campus-Turniere? Hier findest du direkt die passende Ansprechperson aus unserem
                     Orga-Team.
@@ -93,15 +96,15 @@
 
             <!-- Bereich 1: Ansprechpersonen -->
             <section aria-labelledby="team-titel">
-                <h3 id="team-titel" class="kontakt-abschnitt-titel">Deine Ansprechpersonen im Club</h3>
+                <h2 id="team-titel" class="kontakt-abschnitt-titel">Deine Ansprechpersonen im Club</h2>
 
                 <div class="team-raster">
                     <article class="team-karte">
                         <figure class="team-bild">
-                            <img src="../assets/img/team/jeremy.png" alt="Porträt von Jeremy – Clubleiter">
+                            <img src="../assets/img/team/jeremy.png" alt="Porträt von Jeremy – Clubleiter" width="161" height="149" loading="lazy">
                         </figure>
                         <div class="team-info">
-                            <h4>Jeremy</h4>
+                            <h3>Jeremy</h3>
                             <p class="team-rolle">Clubleiter</p>
                             <p class="team-beschreibung">
                                 Leitet den DHBW Schachclub, hält alle Fäden im Hintergrund zusammen und
@@ -113,10 +116,10 @@
 
                     <article class="team-karte">
                         <figure class="team-bild">
-                            <img src="../assets/img/team/nils.png" alt="Porträt von Nils – Ansprechpartner für Neumitglieder">
+                            <img src="../assets/img/team/nils.png" alt="Porträt von Nils – Ansprechpartner für Neumitglieder" width="203" height="202" loading="lazy">
                         </figure>
                         <div class="team-info">
-                            <h4>Nils</h4>
+                            <h3>Nils</h3>
                             <p class="team-rolle">Ansprechpartner für Neumitglieder</p>
                             <p class="team-beschreibung">
                                 Deine erste Anlaufstelle, wenn du neu dabei bist: Er beantwortet Fragen zum
@@ -128,10 +131,10 @@
 
                     <article class="team-karte">
                         <figure class="team-bild">
-                            <img src="../assets/img/team/nicolas.png" alt="Porträt von Nicolas – Organisation und Design">
+                            <img src="../assets/img/team/nicolas.png" alt="Porträt von Nicolas – Organisation und Design" width="103" height="103" loading="lazy">
                         </figure>
                         <div class="team-info">
-                            <h4>Nicolas</h4>
+                            <h3>Nicolas</h3>
                             <p class="team-rolle">Organisation / Design</p>
                             <p class="team-beschreibung">
                                 Plant die Abläufe rund um Events und Clubabende und sorgt dafür, dass der
@@ -143,10 +146,10 @@
 
                     <article class="team-karte">
                         <figure class="team-bild">
-                            <img src="../assets/img/team/adrian.png" alt="Porträt von Adrian – Techniker und Technik">
+                            <img src="../assets/img/team/adrian.png" alt="Porträt von Adrian – Technik und Webportal" width="122" height="112" loading="lazy">
                         </figure>
                         <div class="team-info">
-                            <h4>Adrian</h4>
+                            <h3>Adrian</h3>
                             <p class="team-rolle">Technik</p>
                             <p class="team-beschreibung">
                                 Kümmert sich um die technische Umsetzung unseres Webportals sowie um
@@ -158,10 +161,10 @@
                 </div>
             </section>
 
-            <!-- Bereich 2: Allgemeine Kontaktdaten (Beispieldaten) & Direktnachricht -->
+            <!-- Bereich 2: Kontaktdaten (Beispieldaten) & Direktnachricht -->
             <section class="kontakt-unten" aria-labelledby="kontakt-daten-titel">
                 <div class="kontakt-info-box">
-                    <h3 id="kontakt-daten-titel">Allgemeine Kontaktdaten (Beispiel)</h3>
+                    <h2 id="kontakt-daten-titel">Kontaktdaten</h2>
                     <dl class="kontakt-datenliste">
                         <div>
                             <dt>Treffpunkt (Theoriephase)</dt>
@@ -172,22 +175,26 @@
                             <dd>Hanns-Voith-Campus 1, 89520 Heidenheim an der Brenz</dd>
                         </div>
                         <div>
-                            <dt>Allgemeine E-Mail</dt>
+                            <dt>E-Mail</dt>
                             <dd><a href="mailto:stanaszeka.wwi26@student.dhbw-heidenheim.de" class="recht-link">stanaszeka.wwi26@student.dhbw-heidenheim.de</a></dd>
                         </div>
                         <div>
                             <dt>Telefon</dt>
-                            <dd>+49 17688488586 (erreichbar vor Club-Abenden)</dd>
+                            <dd>+49 176 88488586 (erreichbar vor Club-Abenden)</dd>
                         </div>
                     </dl>
                 </div>
 
                 <div id="kontakt-formular" class="kontakt-formular-box">
-                    <h3>Kurze Nachricht schreiben</h3>
+                    <h2>Kurze Nachricht schreiben</h2>
                     <form class="anmelde-formular" action="#kontakt-bestaetigung" method="get">
+                        <p class="formular-pflicht-hinweis">
+                            Felder mit <span class="pflichtfeld" aria-hidden="true">*</span> sind Pflichtfelder.
+                        </p>
+
                         <div class="formular-zeile">
                             <div class="formular-feld">
-                                <label for="kontakt-name">Dein Name</label>
+                                <label for="kontakt-name">Dein Name <span class="pflichtfeld" aria-hidden="true">*</span></label>
                                 <input
                                     type="text"
                                     id="kontakt-name"
@@ -199,7 +206,7 @@
                             </div>
 
                             <div class="formular-feld">
-                                <label for="kontakt-email">Deine E-Mail-Adresse</label>
+                                <label for="kontakt-email">Deine E-Mail-Adresse <span class="pflichtfeld" aria-hidden="true">*</span></label>
                                 <input
                                     type="email"
                                     id="kontakt-email"
@@ -222,7 +229,7 @@
                         </div>
 
                         <div class="formular-feld">
-                            <label for="kontakt-nachricht">Deine Nachricht</label>
+                            <label for="kontakt-nachricht">Deine Nachricht <span class="pflichtfeld" aria-hidden="true">*</span></label>
                             <textarea
                                 id="kontakt-nachricht"
                                 name="nachricht"
@@ -240,7 +247,8 @@
                         <p>
                             <strong>Hinweis zur Vorschau:</strong> Da diese Website ohne Backend läuft, wird
                             deine Nachricht noch nicht versendet. Schreib uns alternativ direkt per
-                            Beispiel-E-Mail oder komm mittwochs in Raum A4.14 vorbei!
+                            <a href="mailto:stanaszeka.wwi26@student.dhbw-heidenheim.de" class="recht-link">stanaszeka.wwi26@student.dhbw-heidenheim.de</a>
+                            oder komm mittwochs in Raum A4.14 vorbei!
                         </p>
                         <a href="#kontakt-formular" class="bestaetigung-schliessen">Hinweis schließen</a>
                     </div>
@@ -255,7 +263,7 @@
             <ul class="footer-links">
                 <li><a href="impressum.html">Impressum</a></li>
                 <li><a href="datenschutz.html">Datenschutz</a></li>
-                <li><a href="kontakt.html">Kontakt</a></li>
+                <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
             </ul>
         </nav>
     </footer>

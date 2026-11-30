@@ -10,40 +10,39 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <!-- CSS-only Schalter für System-/Dark-/Light-Mode und Sprache -->
-    <input type="checkbox" id="theme-toggle" class="visually-hidden">
-    <input type="radio" name="sprache" id="lang-de" class="visually-hidden" checked>
-    <input type="radio" name="sprache" id="lang-en" class="visually-hidden">
     <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
     <header class="site-header">
         <div class="header-marke">
             <a href="../index.html" class="logo">
-                <img src="../assets/icons/logo_transparent_weiss.png" alt="Schachclub HDH Logo" class="logo-dark">
-                <img src="../assets/icons/logo_transparent.png" alt="Schachclub HDH Logo" class="logo-light">
+                <img src="../assets/icons/logo_transparent_weiss.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-dark">
+                <img src="../assets/icons/logo_transparent.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-light">
             </a>
-            <h1><span class="titel-schachclub">Schachclub HDH</span></h1>
+            <p class="site-titel"><span class="titel-schachclub">Schachclub HDH</span></p>
         </div>
 
         <div class="header-aktionen">
-            <label for="theme-toggle" class="header-theme-btn">
-                <span class="theme-zu-light">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="4"/>
-                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-                    </svg>
-                    <span>Light Mode</span>
-                </span>
-                <span class="theme-zu-dark">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                    </svg>
-                    <span>Dark Mode</span>
-                </span>
-            </label>
+            <div class="header-theme-wrap">
+                <input type="checkbox" id="theme-toggle" class="visually-hidden">
+                <label for="theme-toggle" class="header-theme-btn">
+                    <span class="theme-zu-light">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                        </svg>
+                        <span lang="en">Light Mode</span>
+                    </span>
+                    <span class="theme-zu-dark">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                        <span lang="en">Dark Mode</span>
+                    </span>
+                </label>
+            </div>
 
             <details class="site-menu">
-                <summary class="Menü">
+                <summary class="menue">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
                         <line x1="3" y1="6" x2="21" y2="6"/>
                         <line x1="3" y1="12" x2="21" y2="12"/>
@@ -53,8 +52,9 @@
                 </summary>
                 <nav aria-label="Hauptnavigation">
                     <ul class="nav-list">
+                        <li><a href="../index.html">Startseite</a></li>
                         <li><a href="ueber-uns.html">Über uns</a></li>
-                        <li><a href="rangliste.html">Rangliste</a></li>
+                        <li><a href="rangliste.html" aria-current="page">Rangliste</a></li>
                         <li><a href="termine.html">Termine</a></li>
                         <li><a href="lernen.html">Schach lernen</a></li>
                         <li><a href="kontakt.html">Kontakt</a></li>
@@ -63,14 +63,17 @@
                 </nav>
             </details>
 
-            <div class="header-sprache" role="group" aria-label="Sprache wählen">
-                <label for="lang-de" class="sprache-option sprache-de">Deutsch</label>
+            <fieldset class="header-sprache">
+                <legend class="visually-hidden">Sprache wählen</legend>
+                <input type="radio" name="sprache" id="lang-de" class="visually-hidden" checked>
+                <input type="radio" name="sprache" id="lang-en" class="visually-hidden">
+                <label for="lang-de" class="sprache-option sprache-de"><span class="sprache-voll">Deutsch</span><span class="sprache-kurz" aria-hidden="true">DE</span></label>
                 <span class="sprache-trenner" aria-hidden="true">/</span>
-                <label for="lang-en" class="sprache-option sprache-en">English</label>
-            </div>
+                <label for="lang-en" class="sprache-option sprache-en" lang="en"><span class="sprache-voll">English</span><span class="sprache-kurz" aria-hidden="true">EN</span></label>
+            </fieldset>
         </div>
     </header>
-    <p class="sprache-hinweis" role="status">
+    <p class="sprache-hinweis" role="status" lang="en">
         English version coming soon – this student project is currently available in German.
     </p>
 
@@ -87,8 +90,8 @@
 
             <div class="rangliste-kopf">
                 <div>
-                    <p class="rangliste-kicker">DHBW Schachclub</p>
-                    <h2 id="rangliste-titel">Offizielle Hochschul-Rangliste</h2>
+                    <p class="seiten-kicker">DHBW Schachclub</p>
+                    <h1 id="rangliste-titel">Offizielle Hochschul-Rangliste</h1>
                     <p class="rangliste-untertitel">Schnellschach- und Blitz-Elo für Studierende</p>
                 </div>
 
@@ -101,7 +104,7 @@
             <div class="rangliste-panel rangliste-panel-standard">
                 <div class="ranglisten-tabelle">
                     <div class="ranglisten-tabelle-kopf">
-                        <h3>Schnellschach-Elo-Rangliste</h3>
+                        <h2>Schnellschach-Elo-Rangliste</h2>
                     </div>
                     <div class="tabelle-scroll">
                         <table>
@@ -112,12 +115,12 @@
                                     <th scope="col">Spieler / Student</th>
                                     <th scope="col">Kurs</th>
                                     <th scope="col">Rating</th>
-                                    <th scope="col">W - D - L</th>
+                                    <th scope="col"><abbr title="Siege / Unentschieden / Niederlagen">S / U / N</abbr></th>
                                     <th scope="col">Form</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr class="ranglisten-sieger">
+                                <tr>
                                     <td><span class="platz platz-gold">1</span><span class="trend trend-auf">▲1</span></td>
                                     <td class="spieler">
                                         <span class="spieler-avatar" aria-hidden="true">NT</span>
@@ -125,19 +128,19 @@
                                     </td>
                                     <td><span class="kurs">WWI26</span></td>
                                     <td class="rating">1925</td>
-                                    <td class="bilanz"><strong>14</strong> / 3 / <b>2</b></td>
-                                    <td><span class="form"><i class="form-sieg"></i><i class="form-sieg"></i><i></i><i class="form-sieg"></i><i class="form-sieg"></i></span></td>
+                                    <td class="bilanz"><span class="bilanz-sieg">14</span> / 3 / <span class="bilanz-niederlage">2</span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 4 Siege, 1 Remis"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span></span></td>
                                 </tr>
                                 <tr>
                                     <td><span class="platz platz-silber">2</span><span class="trend trend-auf">▲1</span></td>
                                     <td class="spieler">
-                                        <span class="spieler-avatar" aria-hidden="true">AS</span>
-                                        <span><strong>Anna Schmidt</strong></span>
+                                        <span class="spieler-avatar" aria-hidden="true">AL</span>
+                                        <span><strong>Anna Lindner</strong></span>
                                     </td>
                                     <td><span class="kurs">BWL25</span></td>
                                     <td class="rating">1560</td>
-                                    <td class="bilanz"><strong>11</strong> / 4 / <b>3</b></td>
-                                    <td><span class="form"><i class="form-sieg"></i><i></i><i class="form-sieg"></i><i class="form-sieg"></i><i class="form-niederlage"></i></span></td>
+                                    <td class="bilanz"><span class="bilanz-sieg">11</span> / 4 / <span class="bilanz-niederlage">3</span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 3 Siege, 1 Remis, 1 Niederlage"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span></span></td>
                                 </tr>
                                 <tr>
                                     <td><span class="platz platz-bronze">3</span><span class="trend trend-ab">▼1</span></td>
@@ -147,53 +150,64 @@
                                     </td>
                                     <td><span class="kurs">WWI26</span></td>
                                     <td class="rating">1515</td>
-                                    <td class="bilanz"><strong>10</strong> / 3 / <b>4</b></td>
-                                    <td><span class="form"><i class="form-niederlage"></i><i class="form-sieg"></i><i class="form-sieg"></i><i></i><i class="form-sieg"></i></span></td>
+                                    <td class="bilanz"><span class="bilanz-sieg">10</span> / 3 / <span class="bilanz-niederlage">4</span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 3 Siege, 1 Remis, 1 Niederlage"><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span></span></td>
                                 </tr>
                                 <tr>
-                                    <td><span class="platz">4</span><span class="trend">–</span></td>
+                                    <td><span class="platz">4</span><span class="trend trend-auf">▲1</span></td>
+                                    <td class="spieler">
+                                        <span class="spieler-avatar" aria-hidden="true">AS</span>
+                                        <span><strong>Adrian Stanaszek</strong></span>
+                                    </td>
+                                    <td><span class="kurs">WWI26</span></td>
+                                    <td class="rating">1420</td>
+                                    <td class="bilanz"><span class="bilanz-sieg">9</span> / 4 / <span class="bilanz-niederlage">4</span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 3 Siege, 1 Remis, 1 Niederlage"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-sieg" aria-hidden="true">S</span></span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="platz">5</span><span class="trend">–</span></td>
                                     <td class="spieler">
                                         <span class="spieler-avatar" aria-hidden="true">SR</span>
                                         <span><strong>Sophie Richter</strong></span>
                                     </td>
                                     <td><span class="kurs">DS&amp;KI26</span></td>
                                     <td class="rating">1245</td>
-                                    <td class="bilanz"><strong>8</strong> / 5 / <b>5</b></td>
-                                    <td><span class="form"><i class="form-sieg"></i><i class="form-niederlage"></i><i></i><i class="form-sieg"></i><i></i></span></td>
+                                    <td class="bilanz"><span class="bilanz-sieg">8</span> / 5 / <span class="bilanz-niederlage">5</span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 2 Siege, 2 Remis, 1 Niederlage"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span></span></td>
                                 </tr>
                                 <tr>
-                                    <td><span class="platz">5</span><span class="trend trend-auf">▲1</span></td>
+                                    <td><span class="platz">6</span><span class="trend trend-auf">▲1</span></td>
                                     <td class="spieler">
                                         <span class="spieler-avatar" aria-hidden="true">NG</span>
                                         <span><strong>Nicolas Grüne</strong></span>
                                     </td>
                                     <td><span class="kurs">WWI26</span></td>
                                     <td class="rating">940</td>
-                                    <td class="bilanz"><strong>7</strong> / 2 / <b>6</b></td>
-                                    <td><span class="form"><i class="form-sieg"></i><i class="form-sieg"></i><i class="form-niederlage"></i><i></i><i class="form-sieg"></i></span></td>
+                                    <td class="bilanz"><span class="bilanz-sieg">7</span> / 2 / <span class="bilanz-niederlage">6</span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 3 Siege, 1 Remis, 1 Niederlage"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span></span></td>
                                 </tr>
                                 <tr>
-                                    <td><span class="platz">6</span><span class="trend trend-ab">▼1</span></td>
+                                    <td><span class="platz">7</span><span class="trend trend-ab">▼1</span></td>
                                     <td class="spieler">
                                         <span class="spieler-avatar" aria-hidden="true">TW</span>
                                         <span><strong>Timo Waldmann</strong></span>
                                     </td>
                                     <td><span class="kurs">BWLI25</span></td>
                                     <td class="rating">655</td>
-                                    <td class="bilanz"><strong>4</strong> / 2 / <b>6</b></td>
-                                    <td><span class="form"><i class="form-niederlage"></i><i class="form-sieg"></i><i class="form-niederlage"></i><i></i><i class="form-niederlage"></i></span></td>
+                                    <td class="bilanz"><span class="bilanz-sieg">4</span> / 2 / <span class="bilanz-niederlage">6</span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 1 Sieg, 1 Remis, 3 Niederlagen"><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-niederlage" aria-hidden="true">N</span></span></td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
-                <p class="ranglisten-fussnote">Modus: Schnellschach-Elo-Rating (10+5).</p>
+                <p class="ranglisten-fussnote">Modus: Schnellschach-Elo-Rating (10+5) · S = Sieg, U = Unentschieden, N = Niederlage (fiktive Beispielwerte, neueste Partie rechts).</p>
             </div>
 
             <div class="rangliste-panel rangliste-panel-blitz">
                 <div class="ranglisten-tabelle">
                     <div class="ranglisten-tabelle-kopf">
-                        <h3>Blitz-Elo-Rangliste</h3>
+                        <h2>Blitz-Elo-Rangliste</h2>
                     </div>
                     <div class="tabelle-scroll">
                         <table>
@@ -204,12 +218,12 @@
                                     <th scope="col">Spieler / Student</th>
                                     <th scope="col">Kurs</th>
                                     <th scope="col">Rating</th>
-                                    <th scope="col">W - D - L</th>
+                                    <th scope="col"><abbr title="Siege / Unentschieden / Niederlagen">S / U / N</abbr></th>
                                     <th scope="col">Form</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr class="ranglisten-sieger">
+                                <tr>
                                     <td><span class="platz platz-gold">1</span><span class="trend trend-auf">▲2</span></td>
                                     <td class="spieler">
                                         <span class="spieler-avatar" aria-hidden="true">NT</span>
@@ -217,8 +231,8 @@
                                     </td>
                                     <td><span class="kurs">WWI26</span></td>
                                     <td class="rating">1890</td>
-                                    <td class="bilanz"><strong>26</strong> / 3 / <b>5</b></td>
-                                    <td><span class="form"><i class="form-sieg"></i><i class="form-sieg"></i><i class="form-sieg"></i><i class="form-sieg"></i><i></i></span></td>
+                                    <td class="bilanz"><span class="bilanz-sieg">26</span> / 3 / <span class="bilanz-niederlage">5</span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 4 Siege, 1 Remis"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span></span></td>
                                 </tr>
                                 <tr>
                                     <td><span class="platz platz-silber">2</span><span class="trend trend-ab">▼1</span></td>
@@ -228,58 +242,69 @@
                                     </td>
                                     <td><span class="kurs">WWI26</span></td>
                                     <td class="rating">1534</td>
-                                    <td class="bilanz"><strong>20</strong> / 4 / <b>6</b></td>
-                                    <td><span class="form"><i class="form-sieg"></i><i class="form-niederlage"></i><i class="form-sieg"></i><i class="form-sieg"></i><i class="form-sieg"></i></span></td>
+                                    <td class="bilanz"><span class="bilanz-sieg">20</span> / 4 / <span class="bilanz-niederlage">6</span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 4 Siege, 1 Niederlage"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span></span></td>
                                 </tr>
                                 <tr>
                                     <td><span class="platz platz-bronze">3</span><span class="trend trend-auf">▲1</span></td>
                                     <td class="spieler">
-                                        <span class="spieler-avatar" aria-hidden="true">AS</span>
-                                        <span><strong>Anna Schmidt</strong></span>
+                                        <span class="spieler-avatar" aria-hidden="true">AL</span>
+                                        <span><strong>Anna Lindner</strong></span>
                                     </td>
                                     <td><span class="kurs">BWL25</span></td>
                                     <td class="rating">1488</td>
-                                    <td class="bilanz"><strong>16</strong> / 2 / <b>8</b></td>
-                                    <td><span class="form"><i class="form-sieg"></i><i class="form-sieg"></i><i></i><i class="form-niederlage"></i><i class="form-sieg"></i></span></td>
+                                    <td class="bilanz"><span class="bilanz-sieg">16</span> / 2 / <span class="bilanz-niederlage">8</span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 3 Siege, 1 Remis, 1 Niederlage"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-sieg" aria-hidden="true">S</span></span></td>
                                 </tr>
                                 <tr>
-                                    <td><span class="platz">4</span><span class="trend">–</span></td>
+                                    <td><span class="platz">4</span><span class="trend trend-auf">▲1</span></td>
+                                    <td class="spieler">
+                                        <span class="spieler-avatar" aria-hidden="true">AS</span>
+                                        <span><strong>Adrian Stanaszek</strong></span>
+                                    </td>
+                                    <td><span class="kurs">WWI26</span></td>
+                                    <td class="rating">1395</td>
+                                    <td class="bilanz"><span class="bilanz-sieg">15</span> / 3 / <span class="bilanz-niederlage">7</span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 3 Siege, 1 Remis, 1 Niederlage"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span></span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="platz">5</span><span class="trend">–</span></td>
                                     <td class="spieler">
                                         <span class="spieler-avatar" aria-hidden="true">SR</span>
                                         <span><strong>Sophie Richter</strong></span>
                                     </td>
                                     <td><span class="kurs">DS&amp;KI26</span></td>
                                     <td class="rating">1212</td>
-                                    <td class="bilanz"><strong>13</strong> / 6 / <b>9</b></td>
-                                    <td><span class="form"><i></i><i class="form-sieg"></i><i class="form-niederlage"></i><i class="form-sieg"></i><i></i></span></td>
+                                    <td class="bilanz"><span class="bilanz-sieg">13</span> / 6 / <span class="bilanz-niederlage">9</span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 2 Siege, 2 Remis, 1 Niederlage"><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span></span></td>
                                 </tr>
                                 <tr>
-                                    <td><span class="platz">5</span><span class="trend trend-auf">▲1</span></td>
+                                    <td><span class="platz">6</span><span class="trend trend-auf">▲1</span></td>
                                     <td class="spieler">
                                         <span class="spieler-avatar" aria-hidden="true">NG</span>
                                         <span><strong>Nicolas Grüne</strong></span>
                                     </td>
                                     <td><span class="kurs">WWI26</span></td>
                                     <td class="rating">900</td>
-                                    <td class="bilanz"><strong>12</strong> / 3 / <b>10</b></td>
-                                    <td><span class="form"><i class="form-niederlage"></i><i class="form-sieg"></i><i class="form-sieg"></i><i></i><i class="form-sieg"></i></span></td>
+                                    <td class="bilanz"><span class="bilanz-sieg">12</span> / 3 / <span class="bilanz-niederlage">10</span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 3 Siege, 1 Remis, 1 Niederlage"><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span></span></td>
                                 </tr>
                                 <tr>
-                                    <td><span class="platz">6</span><span class="trend trend-ab">▼2</span></td>
+                                    <td><span class="platz">7</span><span class="trend trend-ab">▼2</span></td>
                                     <td class="spieler">
                                         <span class="spieler-avatar" aria-hidden="true">TW</span>
                                         <span><strong>Timo Waldmann</strong></span>
                                     </td>
                                     <td><span class="kurs">BWLI25</span></td>
                                     <td class="rating">616</td>
-                                    <td class="bilanz"><strong>5</strong> / 2 / <b>3</b></td>
-                                    <td><span class="form"><i class="form-niederlage"></i><i></i><i class="form-sieg"></i><i class="form-niederlage"></i><i></i></span></td>
+                                    <td class="bilanz"><span class="bilanz-sieg">5</span> / 2 / <span class="bilanz-niederlage">3</span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 1 Sieg, 2 Remis, 2 Niederlagen"><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-remis" aria-hidden="true">U</span></span></td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
-                <p class="ranglisten-fussnote">Modus: Blitz-Elo-Rating (3+2).</p>
+                <p class="ranglisten-fussnote">Modus: Blitz-Elo-Rating (3+2) · S = Sieg, U = Unentschieden, N = Niederlage (fiktive Beispielwerte, neueste Partie rechts).</p>
             </div>
 
             <aside class="rangliste-statistik" aria-label="Club-Statistiken">
@@ -325,6 +350,14 @@
                     <p class="stat-label">Partien gerade</p>
                 </div>
             </aside>
+
+            <section class="seiten-cta" aria-labelledby="rangliste-cta-titel">
+                <div class="seiten-cta-text">
+                    <h2 id="rangliste-cta-titel">Selbst in die Rangliste einsteigen?</h2>
+                    <p>Spiele beim nächsten Turnierabend mit und sammle deine ersten DHBW-Elo-Punkte.</p>
+                </div>
+                <a href="anmeldung.html#anmelden-formular" class="seiten-cta-btn">Für das nächste Turnier anmelden</a>
+            </section>
         </section>
     </main>
     <footer class="site-footer">

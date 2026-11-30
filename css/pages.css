@@ -1,4 +1,4 @@
-/* ==================== Startbild ==================== */
+/* ==================== Startbild & Index-Inhalt ==================== */
 
 .startbild {
   width: 100%;
@@ -9,8 +9,6 @@
   width: 100%;
   height: auto;
 }
-
-/* ==================== Index-Inhalt ==================== */
 
 .interessen-bereich {
   max-width: 1180px;
@@ -24,7 +22,7 @@
   margin: 0 auto;
 }
 
-.schachclub-einleitung h2 {
+.schachclub-einleitung h1 {
   margin: 1rem 0 0.75rem;
   font-size: clamp(1.75rem, 4vw, 2.5rem);
 }
@@ -32,6 +30,22 @@
 .schachclub-einleitung p {
   margin: 0;
   line-height: 1.6;
+}
+
+.schachclub-einleitung .treffpunkt-badge {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: 0.6rem 1.15rem;
+  border: 1px solid var(--theme-rahmen);
+  border-left: 4px solid var(--farbe-rot);
+  border-radius: 0.5rem;
+  background-color: var(--theme-oberflaeche);
+  color: var(--theme-text-sekundaer);
+  font-size: 0.95rem;
+}
+
+.schachclub-einleitung .treffpunkt-badge strong {
+  color: var(--theme-akzent-kontrast);
 }
 
 .interessen-bereich > h2 {
@@ -61,8 +75,17 @@
   padding-bottom: 1.5rem;
 }
 
+.rangliste-kopf h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.rangliste-untertitel {
+  margin: 0.5rem 0 0;
+  color: var(--theme-text-gedaempft);
+}
+
 /* CSS-only Switch zwischen Standard- und Blitz-Rangliste */
-/* Inputs im Viewport fixieren, damit beim Klicken nicht nach oben gescrollt wird */
 #modus-standard,
 #modus-blitz {
   position: fixed;
@@ -73,14 +96,18 @@
 .ranglisten-switch {
   display: inline-flex;
   gap: 0.35rem;
-  border-radius: 0.5rem;
   padding: 0.35rem;
+  border: 1px solid var(--theme-rahmen-eingabe);
+  border-radius: 0.5rem;
   background-color: var(--theme-oberflaeche-tief);
 }
 
 .switch-option {
-  padding: 0.55rem 1.15rem;
-  border-radius: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.5rem 1.15rem;
+  border-radius: 0.4rem;
   color: var(--theme-text-sekundaer);
   font-size: 0.9rem;
   font-weight: 600;
@@ -117,26 +144,6 @@
   display: block;
 }
 
-.rangliste-kicker,
-.anmeldung-kicker {
-  margin: 0 0 0.35rem;
-  color: var(--theme-akzent-kontrast);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.rangliste-kopf h2 {
-  margin: 0;
-  font-size: clamp(1.5rem, 4vw, 2.25rem);
-}
-
-.rangliste-untertitel {
-  margin: 0.5rem 0 0;
-  color: var(--theme-text-gedaempft);
-}
-
 .ranglisten-tabelle {
   overflow: hidden;
   border: 1px solid var(--theme-rahmen);
@@ -153,15 +160,16 @@
   background-color: var(--theme-oberflaeche-tief);
 }
 
-.ranglisten-tabelle-kopf h3 {
+.ranglisten-tabelle-kopf h2 {
   margin: 0;
   font-size: 1.1rem;
 }
 
 .ranglisten-fussnote {
-  margin: 1.25rem 0 0;
+  margin: 1rem 0 0;
   color: var(--theme-text-rangliste-grau);
   font-size: 0.85rem;
+  line-height: 1.5;
 }
 
 .tabelle-scroll {
@@ -181,8 +189,8 @@
 .ranglisten-tabelle th:nth-child(2) { width: 29%; }
 .ranglisten-tabelle th:nth-child(3) { width: 14%; }
 .ranglisten-tabelle th:nth-child(4) { width: 12%; }
-.ranglisten-tabelle th:nth-child(5) { width: 16%; }
-.ranglisten-tabelle th:nth-child(6) { width: 16%; }
+.ranglisten-tabelle th:nth-child(5) { width: 15%; }
+.ranglisten-tabelle th:nth-child(6) { width: 17%; }
 
 .ranglisten-tabelle th,
 .ranglisten-tabelle td {
@@ -202,11 +210,16 @@
   text-transform: uppercase;
 }
 
+.ranglisten-tabelle abbr {
+  text-decoration: none;
+  cursor: help;
+}
+
 .ranglisten-tabelle tbody tr:nth-child(even) {
   background-color: var(--theme-oberflaeche-alt);
 }
 
-.ranglisten-tabelle tbody tr:nth-child(odd):not(.ranglisten-sieger) {
+.ranglisten-tabelle tbody tr:nth-child(odd) {
   background-color: var(--theme-oberflaeche);
 }
 
@@ -273,13 +286,6 @@
   vertical-align: middle;
 }
 
-.spieler-avatar img {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
 .spieler strong {
   display: block;
 }
@@ -298,32 +304,46 @@
   font-weight: 700;
 }
 
-.bilanz strong {
+.bilanz-sieg {
   color: var(--theme-gruen);
+  font-weight: 700;
 }
 
-.bilanz b {
+.bilanz-niederlage {
   color: var(--theme-akzent-kontrast);
+  font-weight: 700;
 }
 
+/* Form-Badges (S / U / N) statt reiner Farbpunkte (WCAG 1.4.1) */
 .form {
-  display: flex;
-  gap: 0.35rem;
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
 }
 
-.form i {
-  width: 0.65rem;
-  height: 0.65rem;
-  border-radius: 50%;
-  background-color: var(--farbe-form-remis);
+.form-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--farbe-weiss);
 }
 
-.form .form-sieg {
-  background-color: var(--farbe-rangliste-gruen);
+.form-badge.form-sieg {
+  background-color: var(--farbe-form-sieg);
 }
 
-.form .form-niederlage {
-  background-color: var(--farbe-rot-kontrast);
+.form-badge.form-remis {
+  background-color: var(--farbe-form-remis-bg);
+  border: 1px solid var(--theme-rahmen-eingabe);
+}
+
+.form-badge.form-niederlage {
+  background-color: var(--farbe-form-niederlage);
 }
 
 /* Statistik-Sidebar neben der Rangliste */
@@ -336,6 +356,11 @@
   border-radius: 1rem;
   background-color: var(--theme-oberflaeche);
   text-align: center;
+}
+
+.rangliste-seite .seiten-cta {
+  grid-column: 1;
+  margin-top: 2rem;
 }
 
 .stat-eintrag {
@@ -403,6 +428,12 @@
     gap: 1.5rem;
   }
 
+  .rangliste-seite .seiten-cta {
+    grid-column: 1;
+    grid-row: 4;
+    margin-top: 0;
+  }
+
   .stat-eintrag + .stat-eintrag {
     margin-top: 0;
     padding-top: 0;
@@ -439,10 +470,6 @@
 .anmeldung-block {
   display: grid;
   gap: 1rem;
-}
-
-.anmeldung-kicker {
-  margin: 0;
 }
 
 .anmeldung-abschnitt-titel {
@@ -524,7 +551,7 @@
 .schnuppern-button {
   display: inline-block;
   padding: 0.7rem 1.25rem;
-  border: 2px solid var(--farbe-rot);
+  border: 2px solid var(--theme-akzent-kontrast);
   border-radius: 0.5rem;
   color: var(--theme-text);
   font-weight: 600;
@@ -548,16 +575,6 @@
   color: var(--farbe-weiss);
 }
 
-.schnuppern-button:focus-visible {
-  outline: 3px solid var(--theme-akzent-kontrast);
-  outline-offset: 3px;
-}
-
-.schnuppern-hinweis-klein {
-  color: var(--theme-text-gedaempft);
-  font-size: 0.85rem;
-}
-
 .formular-gruppen-label {
   margin: 0;
   font-size: 0.95rem;
@@ -567,7 +584,7 @@
 
 .formular-fieldset {
   padding: 0.95rem 1.1rem;
-  border: 1px solid var(--theme-rahmen);
+  border: 1.5px solid var(--theme-rahmen-eingabe);
   border-radius: 0.6rem;
   background-color: var(--theme-oberflaeche-tief);
 }
@@ -582,14 +599,15 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  min-height: 28px;
   cursor: pointer;
   color: var(--theme-text-sekundaer);
   font-size: 0.95rem;
 }
 
 .checkbox-label input[type="checkbox"] {
-  width: 1.15rem;
-  height: 1.15rem;
+  width: 1.25rem;
+  height: 1.25rem;
   accent-color: var(--farbe-rot);
   cursor: pointer;
 }
@@ -613,6 +631,17 @@
   gap: 1.25rem;
 }
 
+.formular-pflicht-hinweis {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--theme-text-gedaempft);
+}
+
+.pflichtfeld {
+  color: var(--theme-akzent-kontrast);
+  font-weight: 700;
+}
+
 .formular-zeile {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -634,9 +663,8 @@
 .formular-feld select,
 .formular-feld textarea {
   width: 100%;
-  box-sizing: border-box;
   padding: 0.95rem 1.1rem;
-  border: 1px solid var(--theme-rahmen);
+  border: 1.5px solid var(--theme-rahmen-eingabe);
   border-radius: 0.6rem;
   background-color: var(--theme-oberflaeche-tief);
   color: var(--theme-text);
@@ -652,12 +680,19 @@
 .formular-feld input:focus-visible,
 .formular-feld select:focus-visible,
 .formular-feld textarea:focus-visible {
-  outline: none;
+  outline: 2px solid var(--theme-akzent-kontrast);
+  outline-offset: 2px;
+  border-color: var(--theme-akzent-kontrast);
+}
+
+.formular-feld input:user-invalid,
+.formular-feld textarea:user-invalid {
   border-color: var(--theme-akzent-kontrast);
 }
 
 .anmelde-button {
   justify-self: start;
+  min-height: 44px;
   padding: 0.95rem 2rem;
   border: 0;
   border-radius: 0.6rem;
@@ -716,38 +751,6 @@
   }
 }
 
-/* ==================== Gemeinsame Unterseiten-Köpfe ==================== */
-
-.ueber-uns-kopf,
-.termine-kopf,
-.recht-kopf,
-.kontakt-kopf,
-.lernen-kopf {
-  display: grid;
-  gap: 0.75rem;
-}
-
-.ueber-uns-titel,
-.termine-titel,
-.recht-titel,
-.kontakt-titel,
-.lernen-titel {
-  margin: 0;
-  font-size: clamp(1.6rem, 4vw, 2.25rem);
-}
-
-.ueber-uns-einleitung,
-.termine-einleitung,
-.recht-einleitung,
-.kontakt-untertitel,
-.lernen-einleitung {
-  margin: 0.25rem 0 0;
-  max-width: 72ch;
-  color: var(--theme-text-sekundaer);
-  line-height: 1.65;
-  font-size: 1.05rem;
-}
-
 .ueber-uns-link:focus-visible,
 .termin-link:focus-visible,
 .recht-link:focus-visible,
@@ -776,30 +779,35 @@
 
 .ueber-uns-bild {
   margin: 0;
+  padding: 1.35rem 1.5rem;
+  border: 1px solid var(--theme-rahmen);
   border-radius: 0.75rem;
-  overflow: hidden;
-  background-color: var(--theme-oberflaeche-tief);
+  background-color: var(--theme-oberflaeche);
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  text-align: center;
 }
 
-.ueber-uns-bild img {
+.ueber-uns-grafik-kicker {
+  color: var(--theme-akzent-kontrast);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ueber-uns-svg {
   display: block;
   width: 100%;
-  height: 100%;
-  max-height: 320px;
-  object-fit: cover;
+  max-width: 340px;
+  height: auto;
 }
 
-.ueber-uns-placeholder {
-  display: grid;
-  place-items: center;
-  min-height: 240px;
-  padding: 2rem;
-  box-sizing: border-box;
-  border: 2px dashed var(--theme-rahmen);
-  color: var(--theme-text-gedaempft);
-  font-size: 0.95rem;
+.ueber-uns-grafik-unterschrift {
+  color: var(--theme-text-sekundaer);
+  font-size: 0.88rem;
   font-weight: 600;
-  text-align: center;
 }
 
 .ueber-uns-text {
@@ -807,7 +815,7 @@
   gap: 0.85rem;
 }
 
-.ueber-uns-text h3 {
+.ueber-uns-text h2 {
   margin: 0;
   font-size: clamp(1.25rem, 3vw, 1.6rem);
   color: var(--theme-text);
@@ -905,7 +913,7 @@
   padding: 1.25rem 1.35rem;
 }
 
-.termin-inhalt h3 {
+.termin-inhalt h2 {
   margin: 0;
   font-size: 1.15rem;
   color: var(--theme-text);
@@ -942,7 +950,7 @@
   gap: 1.25rem;
 }
 
-.weitere-termine h3 {
+.weitere-termine h2 {
   margin: 0;
   font-size: clamp(1.25rem, 3vw, 1.55rem);
   color: var(--theme-text);
@@ -993,29 +1001,6 @@
   }
 }
 
-@media (max-width: 440px) {
-  .termin-karte {
-    grid-template-columns: 1fr;
-  }
-
-  .termin-datum {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    padding: 0.75rem 1.1rem;
-  }
-
-  .termin-datum time {
-    display: flex;
-    align-items: baseline;
-    gap: 0.4rem;
-  }
-
-  .datum-tag {
-    font-size: 1.35rem;
-  }
-}
-
 /* ==================== Datenschutz & Impressum ==================== */
 
 .recht-seite {
@@ -1053,7 +1038,7 @@
   gap: 0.65rem;
 }
 
-.recht-karte h3 {
+.recht-karte h2 {
   margin: 0;
   font-size: 1.2rem;
   color: var(--theme-text);
@@ -1137,7 +1122,7 @@
   gap: 0.45rem;
 }
 
-.team-info h4 {
+.team-info h3 {
   margin: 0;
   font-size: 1.2rem;
   color: var(--theme-text);
@@ -1187,8 +1172,8 @@
   gap: 1rem;
 }
 
-.kontakt-info-box h3,
-.kontakt-formular-box h3 {
+.kontakt-info-box h2,
+.kontakt-formular-box h2 {
   margin: 0;
   font-size: 1.35rem;
   color: var(--theme-text);
@@ -1221,13 +1206,6 @@
   background-color: var(--theme-oberflaeche);
   display: grid;
   gap: 1.15rem;
-}
-
-@media (max-width: 860px) {
-  .team-raster,
-  .kontakt-unten {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 480px) {
@@ -1427,13 +1405,22 @@
   display: block;
 }
 
-/* Schlagziel-Markierung (gegnerische Figur + roter Rahmen) */
-#figur-turm:checked ~ .figuren-buehne .ziel-turm,
-#figur-laeufer:checked ~ .figuren-buehne .ziel-laeufer,
-#figur-dame:checked ~ .figuren-buehne .ziel-dame,
-#figur-koenig:checked ~ .figuren-buehne .ziel-koenig,
-#figur-springer:checked ~ .figuren-buehne .ziel-springer,
-#figur-bauer:checked ~ .figuren-buehne .ziel-bauer {
+/* Schlagziel-Markierung: helles Feld = Dunkelrot (7.5:1), dunkles Feld = Hellrot (4.16:1) */
+#figur-turm:checked ~ .figuren-buehne .feld-hell.ziel-turm,
+#figur-laeufer:checked ~ .figuren-buehne .feld-hell.ziel-laeufer,
+#figur-dame:checked ~ .figuren-buehne .feld-hell.ziel-dame,
+#figur-koenig:checked ~ .figuren-buehne .feld-hell.ziel-koenig,
+#figur-springer:checked ~ .figuren-buehne .feld-hell.ziel-springer,
+#figur-bauer:checked ~ .figuren-buehne .feld-hell.ziel-bauer {
+  box-shadow: inset 0 0 0 3px var(--farbe-rot);
+}
+
+#figur-turm:checked ~ .figuren-buehne .feld-dunkel.ziel-turm,
+#figur-laeufer:checked ~ .figuren-buehne .feld-dunkel.ziel-laeufer,
+#figur-dame:checked ~ .figuren-buehne .feld-dunkel.ziel-dame,
+#figur-koenig:checked ~ .figuren-buehne .feld-dunkel.ziel-koenig,
+#figur-springer:checked ~ .figuren-buehne .feld-dunkel.ziel-springer,
+#figur-bauer:checked ~ .figuren-buehne .feld-dunkel.ziel-bauer {
   box-shadow: inset 0 0 0 3px var(--farbe-rot-kontrast);
 }
 
@@ -1485,7 +1472,9 @@
 }
 
 .brett-reset-btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
@@ -1521,12 +1510,15 @@
 }
 
 .schnellwahl-chip {
+  display: grid;
+  place-items: center;
+  min-height: 36px;
   padding: 0.45rem 0.55rem;
-  border: 1px solid var(--theme-rahmen);
+  border: 1.5px solid var(--theme-rahmen-eingabe);
   border-radius: 0.4rem;
   background-color: var(--theme-oberflaeche-tief);
   color: var(--theme-text-sekundaer);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 600;
   text-align: center;
   cursor: pointer;
@@ -1555,7 +1547,8 @@
 #figur-laeufer:focus-visible ~ .figuren-buehne label[for="figur-laeufer"].schnellwahl-chip,
 #figur-springer:focus-visible ~ .figuren-buehne label[for="figur-springer"].schnellwahl-chip,
 #figur-bauer:focus-visible ~ .figuren-buehne label[for="figur-bauer"].schnellwahl-chip,
-#figur-start:focus-visible ~ .figuren-buehne .schachbrett {
+#figur-start:focus-visible ~ .figuren-buehne .schachbrett,
+#figur-start:focus-visible ~ .figuren-buehne .brett-reset-btn {
   outline: 2px solid var(--theme-akzent-kontrast);
   outline-offset: 3px;
 }
@@ -1587,7 +1580,7 @@
   gap: 1rem;
 }
 
-.figur-info-kopf h4 {
+.figur-info-kopf h3 {
   margin: 0;
   font-size: clamp(1.25rem, 3vw, 1.6rem);
   color: var(--theme-text);
@@ -1659,16 +1652,18 @@
   place-items: center;
   width: 2.35rem;
   height: 2.35rem;
+  border: 1.5px solid var(--theme-rahmen-eingabe);
   border-radius: 50%;
   background-color: var(--theme-oberflaeche-tief);
   color: var(--theme-text);
   font-size: 1.15rem;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .karussell-pfeil:hover {
   background-color: var(--farbe-rot);
+  border-color: var(--farbe-rot);
   color: var(--farbe-weiss);
 }
 
@@ -1689,8 +1684,23 @@
   aspect-ratio: 1 / 1;
   font-size: 2rem;
   line-height: 1;
-  color: var(--farbe-schwarz);
-  text-shadow: 0 0 2px var(--farbe-weiss);
+}
+
+.mini-feld-akzent {
+  box-shadow: inset 0 0 0 3px var(--farbe-rot);
+}
+
+.feld-dunkel.mini-feld-akzent {
+  box-shadow: inset 0 0 0 3px var(--farbe-rot-kontrast);
+}
+
+.mini-pfeil {
+  color: var(--farbe-rot);
+  font-weight: 700;
+}
+
+.feld-dunkel.mini-pfeil {
+  color: var(--farbe-rot-kontrast);
 }
 
 .regel-text {
@@ -1704,7 +1714,7 @@
   font-weight: 600;
 }
 
-.regel-text h4 {
+.regel-text h3 {
   margin: 0;
   font-size: 1.35rem;
   color: var(--theme-text);
@@ -1731,7 +1741,11 @@
   line-height: 1.6;
 }
 
+/* ==================== Konsolidierte Breakpoints (860px & 440px) ==================== */
+
 @media (max-width: 860px) {
+  .team-raster,
+  .kontakt-unten,
   .figuren-buehne,
   .regel-slide {
     grid-template-columns: 1fr;
@@ -1745,6 +1759,27 @@
 }
 
 @media (max-width: 440px) {
+  .termin-karte {
+    grid-template-columns: 1fr;
+  }
+
+  .termin-datum {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.75rem 1.1rem;
+  }
+
+  .termin-datum time {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+
+  .datum-tag {
+    font-size: 1.35rem;
+  }
+
   .figuren-schnellwahl {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

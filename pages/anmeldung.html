@@ -10,40 +10,39 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <!-- CSS-only Schalter für System-/Dark-/Light-Mode und Sprache -->
-    <input type="checkbox" id="theme-toggle" class="visually-hidden">
-    <input type="radio" name="sprache" id="lang-de" class="visually-hidden" checked>
-    <input type="radio" name="sprache" id="lang-en" class="visually-hidden">
     <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
     <header class="site-header">
         <div class="header-marke">
             <a href="../index.html" class="logo">
-                <img src="../assets/icons/logo_transparent_weiss.png" alt="Schachclub HDH Logo" class="logo-dark">
-                <img src="../assets/icons/logo_transparent.png" alt="Schachclub HDH Logo" class="logo-light">
+                <img src="../assets/icons/logo_transparent_weiss.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-dark">
+                <img src="../assets/icons/logo_transparent.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-light">
             </a>
-            <h1><span class="titel-schachclub">Schachclub HDH</span></h1>
+            <p class="site-titel"><span class="titel-schachclub">Schachclub HDH</span></p>
         </div>
 
         <div class="header-aktionen">
-            <label for="theme-toggle" class="header-theme-btn">
-                <span class="theme-zu-light">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="4"/>
-                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-                    </svg>
-                    <span>Light Mode</span>
-                </span>
-                <span class="theme-zu-dark">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                    </svg>
-                    <span>Dark Mode</span>
-                </span>
-            </label>
+            <div class="header-theme-wrap">
+                <input type="checkbox" id="theme-toggle" class="visually-hidden">
+                <label for="theme-toggle" class="header-theme-btn">
+                    <span class="theme-zu-light">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                        </svg>
+                        <span lang="en">Light Mode</span>
+                    </span>
+                    <span class="theme-zu-dark">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                        <span lang="en">Dark Mode</span>
+                    </span>
+                </label>
+            </div>
 
             <details class="site-menu">
-                <summary class="Menü">
+                <summary class="menue">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
                         <line x1="3" y1="6" x2="21" y2="6"/>
                         <line x1="3" y1="12" x2="21" y2="12"/>
@@ -53,24 +52,28 @@
                 </summary>
                 <nav aria-label="Hauptnavigation">
                     <ul class="nav-list">
+                        <li><a href="../index.html">Startseite</a></li>
                         <li><a href="ueber-uns.html">Über uns</a></li>
                         <li><a href="rangliste.html">Rangliste</a></li>
                         <li><a href="termine.html">Termine</a></li>
                         <li><a href="lernen.html">Schach lernen</a></li>
                         <li><a href="kontakt.html">Kontakt</a></li>
-                        <li><a href="anmeldung.html">Anmeldung</a></li>
+                        <li><a href="anmeldung.html" aria-current="page">Anmeldung</a></li>
                     </ul>
                 </nav>
             </details>
 
-            <div class="header-sprache" role="group" aria-label="Sprache wählen">
-                <label for="lang-de" class="sprache-option sprache-de">Deutsch</label>
+            <fieldset class="header-sprache">
+                <legend class="visually-hidden">Sprache wählen</legend>
+                <input type="radio" name="sprache" id="lang-de" class="visually-hidden" checked>
+                <input type="radio" name="sprache" id="lang-en" class="visually-hidden">
+                <label for="lang-de" class="sprache-option sprache-de"><span class="sprache-voll">Deutsch</span><span class="sprache-kurz" aria-hidden="true">DE</span></label>
                 <span class="sprache-trenner" aria-hidden="true">/</span>
-                <label for="lang-en" class="sprache-option sprache-en">English</label>
-            </div>
+                <label for="lang-en" class="sprache-option sprache-en" lang="en"><span class="sprache-voll">English</span><span class="sprache-kurz" aria-hidden="true">EN</span></label>
+            </fieldset>
         </div>
     </header>
-    <p class="sprache-hinweis" role="status">
+    <p class="sprache-hinweis" role="status" lang="en">
         English version coming soon – this student project is currently available in German.
     </p>
 
@@ -81,12 +84,18 @@
 
     <main id="inhalt">
         <section class="anmeldung-seite" aria-labelledby="anmeldung-haupttitel">
-            <h2 id="anmeldung-haupttitel" class="visually-hidden">Anmeldung und Infos zum DHBW Schachclub</h2>
+            <header class="seiten-kopf">
+                <p class="seiten-kicker">DHBW Schachclub</p>
+                <h1 id="anmeldung-haupttitel" class="seiten-titel">Anmeldung &amp; Schnuppertraining</h1>
+                <p class="seiten-einleitung">
+                    Häufige Fragen zum Einstieg, unverbindliches Reinschnuppern sowie die Anmeldung für
+                    feste Mitgliedschaft und Campus-Turniere.
+                </p>
+            </header>
 
             <!-- 1. Bereich: Fragen ... -->
             <section class="anmeldung-block" aria-labelledby="fragen-titel">
-                <p class="anmeldung-kicker">Gut zu wissen</p>
-                <h3 id="fragen-titel" class="anmeldung-abschnitt-titel">Fragen …</h3>
+                <h2 id="fragen-titel" class="anmeldung-abschnitt-titel">Häufige Fragen …</h2>
 
                 <div class="faq-liste">
                     <details class="faq-eintrag">
@@ -101,16 +110,17 @@
                     <details class="faq-eintrag">
                         <summary>Muss ich ein eigenes Schachbrett oder eine Uhr mitbringen?</summary>
                         <p>
-                            Bretter, Figuren und digitale Schachuhren für Blitz- und Schnellschach
-                            stellt der Club vor Ort bereit. Du musst nichts mitbringen.
+                            Bretter, Figuren und digitale Schachuhren für Blitz- und Schnellschach stehen vor
+                            Ort als Option bereit. Wer lieber digital spielen möchte, kann genauso am eigenen
+                            Laptop mitspielen – du hast bei uns immer die freie Wahl.
                         </p>
                     </details>
 
                     <details class="faq-eintrag">
                         <summary>Wann und wo treffen wir uns?</summary>
                         <p>
-                            Immer im Anschluss an die Vorlesungen in Raum A4.14, um 18:00 Uhr. Alle aktuellen
-                            Termine findest du auf der <a href="termine.html">Termin-Übersicht</a>.
+                            Immer mittwochs nach den Vorlesungen ab 18:00 Uhr in Raum A4.14. Alle Sondertermine
+                            und Turniere findest du in der <a href="termine.html">Termin-Übersicht</a>.
                         </p>
                     </details>
                 </div>
@@ -123,21 +133,20 @@
             <!-- 2. Bereich: Schnuppern? -->
             <section class="anmeldung-block schnuppern-karte" aria-labelledby="schnuppern-titel">
                 <input type="checkbox" id="schnupper-toggle" class="visually-hidden">
-                <h3 id="schnuppern-titel" class="anmeldung-abschnitt-titel">Schnuppern?</h3>
+                <h2 id="schnuppern-titel" class="anmeldung-abschnitt-titel">Erst einmal reinschnuppern?</h2>
                 <p>
-                    Komm jederzeit ohne Anmeldung vorbei, einfach mittwochs ab 18:00 Uhr in Raum A4.14.
-                    Egal ob Anfänger oder Vereinsspieler: Bretter und Uhren sind vor Ort, und du kannst
-                    direkt eine lockere Partie gegen andere DHBW-Studierende spielen.
+                    Für einen unverbindlichen ersten Abend brauchst du kein Formular: Komm einfach vorbei,
+                    probier unsere Bretter aus oder spiel digital am eigenen Laptop eine lockere
+                    Kennenlern-Partie gegen andere DHBW-Studierende.
                 </p>
                 <div class="schnuppern-aktionen">
                     <label for="schnupper-toggle" class="schnuppern-button">Ich komme zum Schnuppern (freiwillig)</label>
-                    <span class="schnuppern-hinweis-klein"></span>
                 </div>
 
                 <div class="anmeldung-bestaetigung schnupper-bestaetigung" role="status">
                     <p>
                         <strong>Stark, wir freuen uns auf dich!</strong> Du musst nichts weiter ausfüllen –
-                        komm einfach mittwochs ab 18:00 Uhr in Raum A4.14 vorbei.
+                        schau einfach beim nächsten Mittwochstraining vorbei.
                     </p>
                     <label for="schnupper-toggle" class="bestaetigung-schliessen">Hinweis schließen</label>
                 </div>
@@ -145,17 +154,20 @@
 
             <!-- 3. Bereich: Fest dabei sein / Mitglied werden & Turnier-Anmeldung -->
             <section id="anmelden-formular" class="anmeldung-block" aria-labelledby="anmelden-titel">
-                <h3 id="anmelden-titel" class="anmeldung-unterstrichen">Fest dabei sein &amp; Turniere</h3>
+                <h2 id="anmelden-titel" class="anmeldung-unterstrichen">Fest dabei sein &amp; Turniere</h2>
                 <p class="anmeldung-untertitel">
-                    Zum ersten Reinschnuppern brauchst du dich nicht anzumelden, komm einfach vorbei!
-                    Dieses Formular ist für alle, die dauerhaft mitspielen, in unsere Gruppe aufgenommen
-                    werden oder sich für das nächste Turnier anmelden möchten.
+                    Dieses Formular richtet sich an alle, die dauerhaft in den Verteiler aufgenommen werden,
+                    einen festen Platz reservieren oder sich für das nächste Turnier anmelden möchten.
                 </p>
 
                 <form class="anmelde-formular" action="#anmeldung-bestaetigung" method="get">
+                    <p class="formular-pflicht-hinweis">
+                        Felder mit <span class="pflichtfeld" aria-hidden="true">*</span> sind Pflichtfelder.
+                    </p>
+
                     <div class="formular-zeile">
                         <div class="formular-feld">
-                            <label for="anmeldung-name">Name &amp; Kurs</label>
+                            <label for="anmeldung-name">Name &amp; Kurs <span class="pflichtfeld" aria-hidden="true">*</span></label>
                             <input
                                 type="text"
                                 id="anmeldung-name"
@@ -167,7 +179,7 @@
                         </div>
 
                         <div class="formular-feld">
-                            <label for="anmeldung-email">DHBW E-Mail Adresse</label>
+                            <label for="anmeldung-email">DHBW E-Mail Adresse <span class="pflichtfeld" aria-hidden="true">*</span></label>
                             <input
                                 type="email"
                                 id="anmeldung-email"
@@ -185,7 +197,7 @@
                             <option value="mitgliedschaft">Feste Mitgliedschaft</option>
                             <option value="turnier">Interne Turniere &amp; Events (Blitzturnier / Semester-Opening / Standort-Match)</option>
                             <option value="hochschulliga">Mannschaftsspielbetrieb / Hochschulliga</option>
-                            <option value="platzplanung">Fester Brettplatz für einen Termin (max. 16 Bretter in Raum A4.14)</option>
+                            <option value="platzplanung">Fester Brettplatz für einen Termin (16 Bretter vor Ort – oder eigener Laptop)</option>
                         </select>
                     </div>
 
@@ -211,7 +223,7 @@
 
                     <div class="formular-zeile">
                         <div class="formular-feld">
-                            <label for="anmeldung-rating">Spielstärke (Online-Rating)</label>
+                            <label for="anmeldung-rating">Spielstärke / Online-Rating (optional)</label>
                             <input
                                 type="text"
                                 id="anmeldung-rating"
@@ -221,7 +233,7 @@
                         </div>
 
                         <div class="formular-feld">
-                            <label for="anmeldung-verfuegbarkeit">Verfügbarkeit (z. B. für Liga &amp; Platzplanung)</label>
+                            <label for="anmeldung-verfuegbarkeit">Verfügbarkeit, z. B. für Liga (optional)</label>
                             <input
                                 type="text"
                                 id="anmeldung-verfuegbarkeit"

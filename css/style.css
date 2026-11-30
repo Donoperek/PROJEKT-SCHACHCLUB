@@ -1,3 +1,5 @@
+/* Zentraler CSS-Einstiegspunkt: lädt alle modularen Stylesheets in fester Reihenfolge */
+
 @import url("base.css");
 @import url("layout.css");
 @import url("components.css");

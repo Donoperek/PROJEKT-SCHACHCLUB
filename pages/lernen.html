@@ -5,45 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
 
-    <title>Lernen | DHBW Schachclub</title>
+    <title>Schach lernen | DHBW Schachclub</title>
 
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <!-- CSS-only Schalter für System-/Dark-/Light-Mode und Sprache -->
-    <input type="checkbox" id="theme-toggle" class="visually-hidden">
-    <input type="radio" name="sprache" id="lang-de" class="visually-hidden" checked>
-    <input type="radio" name="sprache" id="lang-en" class="visually-hidden">
     <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
     <header class="site-header">
         <div class="header-marke">
             <a href="../index.html" class="logo">
-                <img src="../assets/icons/logo_transparent_weiss.png" alt="Schachclub HDH Logo" class="logo-dark">
-                <img src="../assets/icons/logo_transparent.png" alt="Schachclub HDH Logo" class="logo-light">
+                <img src="../assets/icons/logo_transparent_weiss.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-dark">
+                <img src="../assets/icons/logo_transparent.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-light">
             </a>
-            <h1><span class="titel-schachclub">Schachclub HDH</span></h1>
+            <p class="site-titel"><span class="titel-schachclub">Schachclub HDH</span></p>
         </div>
 
         <div class="header-aktionen">
-            <label for="theme-toggle" class="header-theme-btn">
-                <span class="theme-zu-light">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="4"/>
-                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-                    </svg>
-                    <span>Light Mode</span>
-                </span>
-                <span class="theme-zu-dark">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                    </svg>
-                    <span>Dark Mode</span>
-                </span>
-            </label>
+            <div class="header-theme-wrap">
+                <input type="checkbox" id="theme-toggle" class="visually-hidden">
+                <label for="theme-toggle" class="header-theme-btn">
+                    <span class="theme-zu-light">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                        </svg>
+                        <span lang="en">Light Mode</span>
+                    </span>
+                    <span class="theme-zu-dark">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                        <span lang="en">Dark Mode</span>
+                    </span>
+                </label>
+            </div>
 
             <details class="site-menu">
-                <summary class="Menü">
+                <summary class="menue">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
                         <line x1="3" y1="6" x2="21" y2="6"/>
                         <line x1="3" y1="12" x2="21" y2="12"/>
@@ -53,24 +52,28 @@
                 </summary>
                 <nav aria-label="Hauptnavigation">
                     <ul class="nav-list">
+                        <li><a href="../index.html">Startseite</a></li>
                         <li><a href="ueber-uns.html">Über uns</a></li>
                         <li><a href="rangliste.html">Rangliste</a></li>
                         <li><a href="termine.html">Termine</a></li>
-                        <li><a href="lernen.html">Schach lernen</a></li>
+                        <li><a href="lernen.html" aria-current="page">Schach lernen</a></li>
                         <li><a href="kontakt.html">Kontakt</a></li>
                         <li><a href="anmeldung.html">Anmeldung</a></li>
                     </ul>
                 </nav>
             </details>
 
-            <div class="header-sprache" role="group" aria-label="Sprache wählen">
-                <label for="lang-de" class="sprache-option sprache-de">Deutsch</label>
+            <fieldset class="header-sprache">
+                <legend class="visually-hidden">Sprache wählen</legend>
+                <input type="radio" name="sprache" id="lang-de" class="visually-hidden" checked>
+                <input type="radio" name="sprache" id="lang-en" class="visually-hidden">
+                <label for="lang-de" class="sprache-option sprache-de"><span class="sprache-voll">Deutsch</span><span class="sprache-kurz" aria-hidden="true">DE</span></label>
                 <span class="sprache-trenner" aria-hidden="true">/</span>
-                <label for="lang-en" class="sprache-option sprache-en">English</label>
-            </div>
+                <label for="lang-en" class="sprache-option sprache-en" lang="en"><span class="sprache-voll">English</span><span class="sprache-kurz" aria-hidden="true">EN</span></label>
+            </fieldset>
         </div>
     </header>
-    <p class="sprache-hinweis" role="status">
+    <p class="sprache-hinweis" role="status" lang="en">
         English version coming soon – this student project is currently available in German.
     </p>
 
@@ -81,51 +84,51 @@
 
     <main id="inhalt">
         <section class="lernen-seite" aria-labelledby="lernen-titel">
-            <header class="lernen-kopf">
-                <p class="anmeldung-kicker">DHBW Schachclub</p>
-                <h2 id="lernen-titel" class="lernen-titel">Schach lernen</h2>
-                <p class="lernen-einleitung">
+            <header class="seiten-kopf">
+                <p class="seiten-kicker">DHBW Schachclub</p>
+                <h1 id="lernen-titel" class="seiten-titel">Schach lernen</h1>
+                <p class="seiten-einleitung">
                     Lerne die Gangarten aller Figuren direkt am interaktiven Brett kennen, entdecke die
                     wichtigsten Sonderregeln und finde den Einstieg in unsere Trainingsabende.
                 </p>
             </header>
 
             <!-- ==================== Bereich 1: Die Figuren ==================== -->
-            <section class="figuren-bereich" aria-labelledby="figuren-titel">
-                <h3 id="figuren-titel" class="lernen-abschnitt-titel">Die Figuren</h3>
+            <section aria-labelledby="figuren-titel">
+                <h2 id="figuren-titel" class="lernen-abschnitt-titel">Die Figuren</h2>
 
                 <!-- CSS-only Zustandssteuerung über Radio-Buttons (kein JavaScript) -->
-                <input type="radio" name="schachfigur" id="figur-start" class="visually-hidden" checked>
-                <input type="radio" name="schachfigur" id="figur-koenig" class="visually-hidden">
-                <input type="radio" name="schachfigur" id="figur-dame" class="visually-hidden">
-                <input type="radio" name="schachfigur" id="figur-turm" class="visually-hidden">
-                <input type="radio" name="schachfigur" id="figur-laeufer" class="visually-hidden">
-                <input type="radio" name="schachfigur" id="figur-springer" class="visually-hidden">
-                <input type="radio" name="schachfigur" id="figur-bauer" class="visually-hidden">
+                <input type="radio" name="schachfigur" id="figur-start" class="visually-hidden" aria-label="Startaufstellung anzeigen" checked>
+                <input type="radio" name="schachfigur" id="figur-koenig" class="visually-hidden" aria-label="König auswählen">
+                <input type="radio" name="schachfigur" id="figur-dame" class="visually-hidden" aria-label="Dame auswählen">
+                <input type="radio" name="schachfigur" id="figur-turm" class="visually-hidden" aria-label="Turm auswählen">
+                <input type="radio" name="schachfigur" id="figur-laeufer" class="visually-hidden" aria-label="Läufer auswählen">
+                <input type="radio" name="schachfigur" id="figur-springer" class="visually-hidden" aria-label="Springer auswählen">
+                <input type="radio" name="schachfigur" id="figur-bauer" class="visually-hidden" aria-label="Bauer auswählen">
 
                 <div class="figuren-buehne">
                     <!-- Linke Spalte: CSS-Grid 8x8 Schachbrett + Legende + Schnellwahl -->
                     <div class="brett-spalte">
                         <div class="schachbrett" role="group" aria-label="Interaktives Schachbrett zur Figurenauswahl">
                             <!-- Reihe 8 (Schwarz Grundreihe) -->
-                            <div class="brett-feld feld-hell"><label for="figur-turm" class="start-figur figur-schwarz" aria-label="Turm auswählen">&#9820;</label></div>
-                            <div class="brett-feld feld-dunkel"><label for="figur-springer" class="start-figur figur-schwarz" aria-label="Springer auswählen">&#9822;</label></div>
-                            <div class="brett-feld feld-hell"><label for="figur-laeufer" class="start-figur figur-schwarz" aria-label="Läufer auswählen">&#9821;</label></div>
-                            <div class="brett-feld feld-dunkel ziel-turm ziel-dame"><span class="schlag-ziel ziel-gegner" aria-hidden="true">&#9823;</span><label for="figur-dame" class="start-figur figur-schwarz" aria-label="Dame auswählen">&#9819;</label></div>
-                            <div class="brett-feld feld-hell"><label for="figur-koenig" class="start-figur figur-schwarz" aria-label="König auswählen">&#9818;</label></div>
-                            <div class="brett-feld feld-dunkel"><label for="figur-laeufer" class="start-figur figur-schwarz" aria-label="Läufer auswählen">&#9821;</label></div>
-                            <div class="brett-feld feld-hell"><label for="figur-springer" class="start-figur figur-schwarz" aria-label="Springer auswählen">&#9822;</label></div>
-                            <div class="brett-feld feld-dunkel ziel-laeufer ziel-dame"><span class="schlag-ziel ziel-gegner" aria-hidden="true">&#9823;</span><label for="figur-turm" class="start-figur figur-schwarz" aria-label="Turm auswählen">&#9820;</label></div>
+                            <div class="brett-feld feld-hell"><label for="figur-turm" class="start-figur figur-schwarz" title="Turm auswählen"><span aria-hidden="true">&#9820;</span></label></div>
+                            <div class="brett-feld feld-dunkel"><label for="figur-springer" class="start-figur figur-schwarz" title="Springer auswählen"><span aria-hidden="true">&#9822;</span></label></div>
+                            <div class="brett-feld feld-hell"><label for="figur-laeufer" class="start-figur figur-schwarz" title="Läufer auswählen"><span aria-hidden="true">&#9821;</span></label></div>
+                            <div class="brett-feld feld-dunkel ziel-turm ziel-dame"><span class="schlag-ziel ziel-gegner" aria-hidden="true">&#9823;</span><label for="figur-dame" class="start-figur figur-schwarz" title="Dame auswählen"><span aria-hidden="true">&#9819;</span></label></div>
+                            <div class="brett-feld feld-hell"><label for="figur-koenig" class="start-figur figur-schwarz" title="König auswählen"><span aria-hidden="true">&#9818;</span></label></div>
+                            <div class="brett-feld feld-dunkel"><label for="figur-laeufer" class="start-figur figur-schwarz" title="Läufer auswählen"><span aria-hidden="true">&#9821;</span></label></div>
+                            <div class="brett-feld feld-hell"><label for="figur-springer" class="start-figur figur-schwarz" title="Springer auswählen"><span aria-hidden="true">&#9822;</span></label></div>
+                            <div class="brett-feld feld-dunkel ziel-laeufer ziel-dame"><span class="schlag-ziel ziel-gegner" aria-hidden="true">&#9823;</span><label for="figur-turm" class="start-figur figur-schwarz" title="Turm auswählen"><span aria-hidden="true">&#9820;</span></label></div>
 
                             <!-- Reihe 7 (Schwarze Bauern) -->
-                            <div class="brett-feld feld-dunkel zug-diag"><span class="zug-punkt" aria-hidden="true"></span><label for="figur-bauer" class="start-figur figur-schwarz" aria-label="Bauer auswählen">&#9823;</label></div>
-                            <div class="brett-feld feld-hell"><label for="figur-bauer" class="start-figur figur-schwarz" aria-label="Bauer auswählen">&#9823;</label></div>
-                            <div class="brett-feld feld-dunkel"><label for="figur-bauer" class="start-figur figur-schwarz" aria-label="Bauer auswählen">&#9823;</label></div>
-                            <div class="brett-feld feld-hell zug-ortho"><span class="zug-punkt" aria-hidden="true"></span><label for="figur-bauer" class="start-figur figur-schwarz" aria-label="Bauer auswählen">&#9823;</label></div>
-                            <div class="brett-feld feld-dunkel"><label for="figur-bauer" class="start-figur figur-schwarz" aria-label="Bauer auswählen">&#9823;</label></div>
-                            <div class="brett-feld feld-hell"><label for="figur-bauer" class="start-figur figur-schwarz" aria-label="Bauer auswählen">&#9823;</label></div>
-                            <div class="brett-feld feld-dunkel zug-diag"><span class="zug-punkt" aria-hidden="true"></span><label for="figur-bauer" class="start-figur figur-schwarz" aria-label="Bauer auswählen">&#9823;</label></div>
-                            <div class="brett-feld feld-hell"><label for="figur-bauer" class="start-figur figur-schwarz" aria-label="Bauer auswählen">&#9823;</label></div>
+                            <div class="brett-feld feld-dunkel zug-diag"><span class="zug-punkt" aria-hidden="true"></span><label for="figur-bauer" class="start-figur figur-schwarz" title="Bauer auswählen"><span aria-hidden="true">&#9823;</span></label></div>
+                            <div class="brett-feld feld-hell"><label for="figur-bauer" class="start-figur figur-schwarz" title="Bauer auswählen"><span aria-hidden="true">&#9823;</span></label></div>
+                            <div class="brett-feld feld-dunkel"><label for="figur-bauer" class="start-figur figur-schwarz" title="Bauer auswählen"><span aria-hidden="true">&#9823;</span></label></div>
+                            <div class="brett-feld feld-hell zug-ortho"><span class="zug-punkt" aria-hidden="true"></span><label for="figur-bauer" class="start-figur figur-schwarz" title="Bauer auswählen"><span aria-hidden="true">&#9823;</span></label></div>
+                            <div class="brett-feld feld-dunkel"><label for="figur-bauer" class="start-figur figur-schwarz" title="Bauer auswählen"><span aria-hidden="true">&#9823;</span></label></div>
+                            <div class="brett-feld feld-hell"><label for="figur-bauer" class="start-figur figur-schwarz" title="Bauer auswählen"><span aria-hidden="true">&#9823;</span></label></div>
+                            <div class="brett-feld feld-dunkel zug-diag"><span class="zug-punkt" aria-hidden="true"></span><label for="figur-bauer" class="start-figur figur-schwarz" title="Bauer auswählen"><span aria-hidden="true">&#9823;</span></label></div>
+                            <div class="brett-feld feld-hell"><label for="figur-bauer" class="start-figur figur-schwarz" title="Bauer auswählen"><span aria-hidden="true">&#9823;</span></label></div>
 
                             <!-- Reihe 6 -->
                             <div class="brett-feld feld-hell"></div>
@@ -152,12 +155,12 @@
                             <div class="brett-feld feld-dunkel zug-ortho"><span class="zug-punkt" aria-hidden="true"></span></div>
                             <div class="brett-feld feld-hell zug-ortho zug-koenig"><span class="zug-punkt" aria-hidden="true"></span></div>
                             <div class="brett-feld feld-dunkel feld-mitte" aria-live="polite">
-                                <span class="mitte-figur ist-koenig figur-weiss" aria-label="König auf d4">&#9818;</span>
-                                <span class="mitte-figur ist-dame figur-weiss" aria-label="Dame auf d4">&#9819;</span>
-                                <span class="mitte-figur ist-turm figur-weiss" aria-label="Turm auf d4">&#9820;</span>
-                                <span class="mitte-figur ist-laeufer figur-weiss" aria-label="Läufer auf d4">&#9821;</span>
-                                <span class="mitte-figur ist-springer figur-weiss" aria-label="Springer auf d4">&#9822;</span>
-                                <span class="mitte-figur ist-bauer figur-weiss" aria-label="Bauer auf d4">&#9823;</span>
+                                <span class="mitte-figur ist-koenig figur-weiss" role="img" aria-label="Weißer König auf d4">&#9818;</span>
+                                <span class="mitte-figur ist-dame figur-weiss" role="img" aria-label="Weiße Dame auf d4">&#9819;</span>
+                                <span class="mitte-figur ist-turm figur-weiss" role="img" aria-label="Weißer Turm auf d4">&#9820;</span>
+                                <span class="mitte-figur ist-laeufer figur-weiss" role="img" aria-label="Weißer Läufer auf d4">&#9821;</span>
+                                <span class="mitte-figur ist-springer figur-weiss" role="img" aria-label="Weißer Springer auf d4">&#9822;</span>
+                                <span class="mitte-figur ist-bauer figur-weiss" role="img" aria-label="Weißer Bauer auf d4">&#9823;</span>
                             </div>
                             <div class="brett-feld feld-hell zug-ortho zug-koenig"><span class="zug-punkt" aria-hidden="true"></span></div>
                             <div class="brett-feld feld-dunkel zug-ortho"><span class="zug-punkt" aria-hidden="true"></span></div>
@@ -175,35 +178,35 @@
                             <div class="brett-feld feld-hell"></div>
 
                             <!-- Reihe 2 (Weiße Bauern) -->
-                            <div class="brett-feld feld-hell"><label for="figur-bauer" class="start-figur figur-weiss" aria-label="Bauer auswählen">&#9823;</label></div>
-                            <div class="brett-feld feld-dunkel zug-diag"><span class="zug-punkt" aria-hidden="true"></span><label for="figur-bauer" class="start-figur figur-weiss" aria-label="Bauer auswählen">&#9823;</label></div>
-                            <div class="brett-feld feld-hell zug-springer"><span class="zug-punkt" aria-hidden="true"></span><label for="figur-bauer" class="start-figur figur-weiss" aria-label="Bauer auswählen">&#9823;</label></div>
-                            <div class="brett-feld feld-dunkel zug-ortho"><span class="zug-punkt" aria-hidden="true"></span><label for="figur-bauer" class="start-figur figur-weiss" aria-label="Bauer auswählen">&#9823;</label></div>
-                            <div class="brett-feld feld-hell zug-springer"><span class="zug-punkt" aria-hidden="true"></span><label for="figur-bauer" class="start-figur figur-weiss" aria-label="Bauer auswählen">&#9823;</label></div>
-                            <div class="brett-feld feld-dunkel zug-diag"><span class="zug-punkt" aria-hidden="true"></span><label for="figur-bauer" class="start-figur figur-weiss" aria-label="Bauer auswählen">&#9823;</label></div>
-                            <div class="brett-feld feld-hell"><label for="figur-bauer" class="start-figur figur-weiss" aria-label="Bauer auswählen">&#9823;</label></div>
-                            <div class="brett-feld feld-dunkel"><label for="figur-bauer" class="start-figur figur-weiss" aria-label="Bauer auswählen">&#9823;</label></div>
+                            <div class="brett-feld feld-hell"><label for="figur-bauer" class="start-figur figur-weiss" title="Bauer auswählen"><span aria-hidden="true">&#9823;</span></label></div>
+                            <div class="brett-feld feld-dunkel zug-diag"><span class="zug-punkt" aria-hidden="true"></span><label for="figur-bauer" class="start-figur figur-weiss" title="Bauer auswählen"><span aria-hidden="true">&#9823;</span></label></div>
+                            <div class="brett-feld feld-hell zug-springer"><span class="zug-punkt" aria-hidden="true"></span><label for="figur-bauer" class="start-figur figur-weiss" title="Bauer auswählen"><span aria-hidden="true">&#9823;</span></label></div>
+                            <div class="brett-feld feld-dunkel zug-ortho"><span class="zug-punkt" aria-hidden="true"></span><label for="figur-bauer" class="start-figur figur-weiss" title="Bauer auswählen"><span aria-hidden="true">&#9823;</span></label></div>
+                            <div class="brett-feld feld-hell zug-springer"><span class="zug-punkt" aria-hidden="true"></span><label for="figur-bauer" class="start-figur figur-weiss" title="Bauer auswählen"><span aria-hidden="true">&#9823;</span></label></div>
+                            <div class="brett-feld feld-dunkel zug-diag"><span class="zug-punkt" aria-hidden="true"></span><label for="figur-bauer" class="start-figur figur-weiss" title="Bauer auswählen"><span aria-hidden="true">&#9823;</span></label></div>
+                            <div class="brett-feld feld-hell"><label for="figur-bauer" class="start-figur figur-weiss" title="Bauer auswählen"><span aria-hidden="true">&#9823;</span></label></div>
+                            <div class="brett-feld feld-dunkel"><label for="figur-bauer" class="start-figur figur-weiss" title="Bauer auswählen"><span aria-hidden="true">&#9823;</span></label></div>
 
                             <!-- Reihe 1 (Weiße Grundreihe) -->
-                            <div class="brett-feld feld-dunkel zug-diag"><span class="zug-punkt" aria-hidden="true"></span><label for="figur-turm" class="start-figur figur-weiss" aria-label="Turm auswählen">&#9820;</label></div>
-                            <div class="brett-feld feld-hell"><label for="figur-springer" class="start-figur figur-weiss" aria-label="Springer auswählen">&#9822;</label></div>
-                            <div class="brett-feld feld-dunkel"><label for="figur-laeufer" class="start-figur figur-weiss" aria-label="Läufer auswählen">&#9821;</label></div>
-                            <div class="brett-feld feld-hell zug-ortho"><span class="zug-punkt" aria-hidden="true"></span><label for="figur-dame" class="start-figur figur-weiss" aria-label="Dame auswählen">&#9819;</label></div>
-                            <div class="brett-feld feld-dunkel"><label for="figur-koenig" class="start-figur figur-weiss" aria-label="König auswählen">&#9818;</label></div>
-                            <div class="brett-feld feld-hell"><label for="figur-laeufer" class="start-figur figur-weiss" aria-label="Läufer auswählen">&#9821;</label></div>
-                            <div class="brett-feld feld-dunkel zug-diag"><span class="zug-punkt" aria-hidden="true"></span><label for="figur-springer" class="start-figur figur-weiss" aria-label="Springer auswählen">&#9822;</label></div>
-                            <div class="brett-feld feld-hell"><label for="figur-turm" class="start-figur figur-weiss" aria-label="Turm auswählen">&#9820;</label></div>
+                            <div class="brett-feld feld-dunkel zug-diag"><span class="zug-punkt" aria-hidden="true"></span><label for="figur-turm" class="start-figur figur-weiss" title="Turm auswählen"><span aria-hidden="true">&#9820;</span></label></div>
+                            <div class="brett-feld feld-hell"><label for="figur-springer" class="start-figur figur-weiss" title="Springer auswählen"><span aria-hidden="true">&#9822;</span></label></div>
+                            <div class="brett-feld feld-dunkel"><label for="figur-laeufer" class="start-figur figur-weiss" title="Läufer auswählen"><span aria-hidden="true">&#9821;</span></label></div>
+                            <div class="brett-feld feld-hell zug-ortho"><span class="zug-punkt" aria-hidden="true"></span><label for="figur-dame" class="start-figur figur-weiss" title="Dame auswählen"><span aria-hidden="true">&#9819;</span></label></div>
+                            <div class="brett-feld feld-dunkel"><label for="figur-koenig" class="start-figur figur-weiss" title="König auswählen"><span aria-hidden="true">&#9818;</span></label></div>
+                            <div class="brett-feld feld-hell"><label for="figur-laeufer" class="start-figur figur-weiss" title="Läufer auswählen"><span aria-hidden="true">&#9821;</span></label></div>
+                            <div class="brett-feld feld-dunkel zug-diag"><span class="zug-punkt" aria-hidden="true"></span><label for="figur-springer" class="start-figur figur-weiss" title="Springer auswählen"><span aria-hidden="true">&#9822;</span></label></div>
+                            <div class="brett-feld feld-hell"><label for="figur-turm" class="start-figur figur-weiss" title="Turm auswählen"><span aria-hidden="true">&#9820;</span></label></div>
                         </div>
 
                         <div class="brett-steuerung">
                             <div class="brett-legende">
-                                <span class="legende-punkt"><i class="legende-marker-zug" aria-hidden="true"></i> Zugfeld</span>
-                                <span class="legende-punkt"><i class="legende-marker-schlag" aria-hidden="true"></i> Schlagziel</span>
+                                <span class="legende-punkt"><span class="legende-marker-zug" aria-hidden="true"></span> Zugfeld</span>
+                                <span class="legende-punkt"><span class="legende-marker-schlag" aria-hidden="true"></span> Schlagziel</span>
                             </div>
                             <label for="figur-start" class="brett-reset-btn">Zurück zur Startaufstellung</label>
                         </div>
 
-                        <!-- Schnellwahl-Leiste (nur 6 Figuren, ohne Redundanz) -->
+                        <!-- Schnellwahl-Leiste -->
                         <div class="figuren-schnellwahl" role="group" aria-label="Schnellwahl der Schachfiguren">
                             <label for="figur-koenig" class="schnellwahl-chip">König</label>
                             <label for="figur-dame" class="schnellwahl-chip">Dame</label>
@@ -215,10 +218,10 @@
                     </div>
 
                     <!-- Rechte Spalte: Figur-Name + Icon + Erklärung -->
-                    <div class="figur-info-spalte">
+                    <div>
                         <article class="figur-info-karte info-start">
                             <div class="figur-info-kopf">
-                                <h4>Figur auf dem Brett auswählen</h4>
+                                <h3>Figur auf dem Brett auswählen</h3>
                                 <span class="figur-icon-badge figur-weiss" aria-hidden="true">&#9818;</span>
                             </div>
                             <p>
@@ -234,7 +237,7 @@
 
                         <article class="figur-info-karte info-koenig">
                             <div class="figur-info-kopf">
-                                <h4>Der König</h4>
+                                <h3>Der König</h3>
                                 <span class="figur-icon-badge figur-weiss" aria-hidden="true">&#9818;</span>
                             </div>
                             <p>
@@ -250,7 +253,7 @@
 
                         <article class="figur-info-karte info-dame">
                             <div class="figur-info-kopf">
-                                <h4>Die Dame</h4>
+                                <h3>Die Dame</h3>
                                 <span class="figur-icon-badge figur-weiss" aria-hidden="true">&#9819;</span>
                             </div>
                             <p>
@@ -266,7 +269,7 @@
 
                         <article class="figur-info-karte info-turm">
                             <div class="figur-info-kopf">
-                                <h4>Der Turm</h4>
+                                <h3>Der Turm</h3>
                                 <span class="figur-icon-badge figur-weiss" aria-hidden="true">&#9820;</span>
                             </div>
                             <p>
@@ -282,7 +285,7 @@
 
                         <article class="figur-info-karte info-laeufer">
                             <div class="figur-info-kopf">
-                                <h4>Der Läufer</h4>
+                                <h3>Der Läufer</h3>
                                 <span class="figur-icon-badge figur-weiss" aria-hidden="true">&#9821;</span>
                             </div>
                             <p>
@@ -298,7 +301,7 @@
 
                         <article class="figur-info-karte info-springer">
                             <div class="figur-info-kopf">
-                                <h4>Der Springer</h4>
+                                <h3>Der Springer</h3>
                                 <span class="figur-icon-badge figur-weiss" aria-hidden="true">&#9822;</span>
                             </div>
                             <p>
@@ -314,7 +317,7 @@
 
                         <article class="figur-info-karte info-bauer">
                             <div class="figur-info-kopf">
-                                <h4>Der Bauer</h4>
+                                <h3>Der Bauer</h3>
                                 <span class="figur-icon-badge figur-weiss" aria-hidden="true">&#9823;</span>
                             </div>
                             <p>
@@ -332,30 +335,30 @@
             </section>
 
             <!-- ==================== Bereich 2: Wichtige Regeln (Karussell mit < >) ==================== -->
-            <section class="regeln-bereich" aria-labelledby="regeln-titel">
-                <h3 id="regeln-titel" class="lernen-abschnitt-titel">Wichtige Spielregeln &amp; Taktiken</h3>
+            <section aria-labelledby="regeln-titel">
+                <h2 id="regeln-titel" class="lernen-abschnitt-titel">Wichtige Spielregeln &amp; Taktiken</h2>
 
-                <input type="radio" name="regeln-slide" id="regel-1" class="visually-hidden" checked>
-                <input type="radio" name="regeln-slide" id="regel-2" class="visually-hidden">
-                <input type="radio" name="regeln-slide" id="regel-3" class="visually-hidden">
-                <input type="radio" name="regeln-slide" id="regel-4" class="visually-hidden">
+                <input type="radio" name="regeln-slide" id="regel-1" class="visually-hidden" aria-label="Regel 1: Schach, Schachmatt und Patt" checked>
+                <input type="radio" name="regeln-slide" id="regel-2" class="visually-hidden" aria-label="Regel 2: Die Rochade">
+                <input type="radio" name="regeln-slide" id="regel-3" class="visually-hidden" aria-label="Regel 3: Bauernumwandlung und En passant">
+                <input type="radio" name="regeln-slide" id="regel-4" class="visually-hidden" aria-label="Regel 4: Die 3 goldenen Eröffnungsregeln">
 
                 <div class="regeln-karussell">
                     <!-- Slide 1: Schach, Schachmatt & Patt -->
                     <article class="regel-slide slide-1">
                         <div class="regel-visualisierung">
-                            <label for="regel-4" class="karussell-pfeil" aria-label="Vorherige Regel anzeigen">&#10094;</label>
-                            <div class="mini-regelbrett" role="img" aria-label="Darstellung eines Grundreihen-Schachmatts">
-                                <span class="feld-hell"></span><span class="feld-dunkel">&#9820;</span><span class="feld-hell"></span><span class="feld-dunkel">&#9818;</span>
-                                <span class="feld-dunkel"></span><span class="feld-hell"></span><span class="feld-dunkel">&#9823;</span><span class="feld-hell">&#9823;</span>
-                                <span class="feld-hell"></span><span class="feld-dunkel"></span><span class="feld-hell"></span><span class="feld-dunkel"></span>
-                                <span class="feld-dunkel"></span><span class="feld-hell"></span><span class="feld-dunkel"></span><span class="feld-hell"></span>
+                            <label for="regel-4" class="karussell-pfeil" title="Vorherige Regel"><span aria-hidden="true">&#10094;</span></label>
+                            <div class="mini-regelbrett" role="img" aria-label="Darstellung eines Grundreihen-Schachmatts: weißer Turm setzt schwarzen König hinter eigenen Bauern matt">
+                                <span class="feld-hell" aria-hidden="true"></span><span class="feld-dunkel figur-weiss mini-feld-akzent" aria-hidden="true">&#9820;</span><span class="feld-hell" aria-hidden="true"></span><span class="feld-dunkel figur-schwarz" aria-hidden="true">&#9818;</span>
+                                <span class="feld-dunkel" aria-hidden="true"></span><span class="feld-hell" aria-hidden="true"></span><span class="feld-dunkel figur-schwarz" aria-hidden="true">&#9823;</span><span class="feld-hell figur-schwarz" aria-hidden="true">&#9823;</span>
+                                <span class="feld-hell" aria-hidden="true"></span><span class="feld-dunkel" aria-hidden="true"></span><span class="feld-hell" aria-hidden="true"></span><span class="feld-dunkel" aria-hidden="true"></span>
+                                <span class="feld-dunkel" aria-hidden="true"></span><span class="feld-hell" aria-hidden="true"></span><span class="feld-dunkel" aria-hidden="true"></span><span class="feld-hell" aria-hidden="true"></span>
                             </div>
-                            <label for="regel-2" class="karussell-pfeil" aria-label="Nächste Regel anzeigen">&#10095;</label>
+                            <label for="regel-2" class="karussell-pfeil" title="Nächste Regel"><span aria-hidden="true">&#10095;</span></label>
                         </div>
                         <div class="regel-text">
                             <span class="regel-zaehler">1 / 4</span>
-                            <h4>Schach, Schachmatt &amp; Patt</h4>
+                            <h3>Schach, Schachmatt &amp; Patt</h3>
                             <p>
                                 Steht ein König direkt unter Angriff, steht er im <strong>Schach</strong> und muss die
                                 Drohung sofort abwehren (wegziehen, Figur dazwischenstellen oder Angreifer schlagen).
@@ -368,18 +371,18 @@
                     <!-- Slide 2: Die Rochade -->
                     <article class="regel-slide slide-2">
                         <div class="regel-visualisierung">
-                            <label for="regel-1" class="karussell-pfeil" aria-label="Vorherige Regel anzeigen">&#10094;</label>
-                            <div class="mini-regelbrett" role="img" aria-label="Darstellung einer kurzen Rochade">
-                                <span class="feld-hell"></span><span class="feld-dunkel"></span><span class="feld-hell"></span><span class="feld-dunkel"></span>
-                                <span class="feld-dunkel"></span><span class="feld-hell"></span><span class="feld-dunkel"></span><span class="feld-hell"></span>
-                                <span class="feld-hell">&#9823;</span><span class="feld-dunkel">&#9823;</span><span class="feld-hell">&#9823;</span><span class="feld-dunkel">&#9823;</span>
-                                <span class="feld-dunkel"></span><span class="feld-hell">&#9820;</span><span class="feld-dunkel">&#9818;</span><span class="feld-hell"></span>
+                            <label for="regel-1" class="karussell-pfeil" title="Vorherige Regel"><span aria-hidden="true">&#10094;</span></label>
+                            <div class="mini-regelbrett" role="img" aria-label="Darstellung einer kurzen Rochade: weißer König und Turm tauschen hinter der Bauernkette die Plätze">
+                                <span class="feld-hell" aria-hidden="true"></span><span class="feld-dunkel" aria-hidden="true"></span><span class="feld-hell" aria-hidden="true"></span><span class="feld-dunkel" aria-hidden="true"></span>
+                                <span class="feld-dunkel" aria-hidden="true"></span><span class="feld-hell" aria-hidden="true"></span><span class="feld-dunkel" aria-hidden="true"></span><span class="feld-hell" aria-hidden="true"></span>
+                                <span class="feld-hell figur-weiss" aria-hidden="true">&#9823;</span><span class="feld-dunkel figur-weiss" aria-hidden="true">&#9823;</span><span class="feld-hell figur-weiss" aria-hidden="true">&#9823;</span><span class="feld-dunkel figur-weiss" aria-hidden="true">&#9823;</span>
+                                <span class="feld-dunkel" aria-hidden="true"></span><span class="feld-hell figur-weiss mini-feld-akzent" aria-hidden="true">&#9820;</span><span class="feld-dunkel figur-weiss mini-feld-akzent" aria-hidden="true">&#9818;</span><span class="feld-hell" aria-hidden="true"></span>
                             </div>
-                            <label for="regel-3" class="karussell-pfeil" aria-label="Nächste Regel anzeigen">&#10095;</label>
+                            <label for="regel-3" class="karussell-pfeil" title="Nächste Regel"><span aria-hidden="true">&#10095;</span></label>
                         </div>
                         <div class="regel-text">
                             <span class="regel-zaehler">2 / 4</span>
-                            <h4>Die Rochade</h4>
+                            <h3>Die Rochade</h3>
                             <p>
                                 Die einzige Gelegenheit, bei der sich <strong>zwei Figuren gleichzeitig</strong> bewegen:
                                 Der König wandert zwei Felder auf einen Turm zu, der Turm springt auf das Feld daneben.
@@ -392,18 +395,18 @@
                     <!-- Slide 3: Bauernumwandlung & En passant -->
                     <article class="regel-slide slide-3">
                         <div class="regel-visualisierung">
-                            <label for="regel-2" class="karussell-pfeil" aria-label="Vorherige Regel anzeigen">&#10094;</label>
-                            <div class="mini-regelbrett" role="img" aria-label="Darstellung einer Bauernumwandlung zur Dame">
-                                <span class="feld-hell"></span><span class="feld-dunkel">&#9819;</span><span class="feld-hell"></span><span class="feld-dunkel"></span>
-                                <span class="feld-dunkel"></span><span class="feld-hell">&#9823;</span><span class="feld-dunkel"></span><span class="feld-hell"></span>
-                                <span class="feld-hell"></span><span class="feld-dunkel"></span><span class="feld-hell"></span><span class="feld-dunkel"></span>
-                                <span class="feld-dunkel"></span><span class="feld-hell"></span><span class="feld-dunkel"></span><span class="feld-hell"></span>
+                            <label for="regel-2" class="karussell-pfeil" title="Vorherige Regel"><span aria-hidden="true">&#10094;</span></label>
+                            <div class="mini-regelbrett" role="img" aria-label="Darstellung einer Bauernumwandlung: weißer Bauer rückt auf die Grundreihe vor und wird zur Dame">
+                                <span class="feld-hell" aria-hidden="true"></span><span class="feld-dunkel figur-weiss mini-feld-akzent" aria-hidden="true">&#9819;</span><span class="feld-hell" aria-hidden="true"></span><span class="feld-dunkel" aria-hidden="true"></span>
+                                <span class="feld-dunkel" aria-hidden="true"></span><span class="feld-hell mini-pfeil" aria-hidden="true">&#8593;</span><span class="feld-dunkel" aria-hidden="true"></span><span class="feld-hell" aria-hidden="true"></span>
+                                <span class="feld-hell" aria-hidden="true"></span><span class="feld-dunkel figur-weiss" aria-hidden="true">&#9823;</span><span class="feld-hell" aria-hidden="true"></span><span class="feld-dunkel" aria-hidden="true"></span>
+                                <span class="feld-dunkel" aria-hidden="true"></span><span class="feld-hell" aria-hidden="true"></span><span class="feld-dunkel" aria-hidden="true"></span><span class="feld-hell" aria-hidden="true"></span>
                             </div>
-                            <label for="regel-4" class="karussell-pfeil" aria-label="Nächste Regel anzeigen">&#10095;</label>
+                            <label for="regel-4" class="karussell-pfeil" title="Nächste Regel"><span aria-hidden="true">&#10095;</span></label>
                         </div>
                         <div class="regel-text">
                             <span class="regel-zaehler">3 / 4</span>
-                            <h4>Bauernumwandlung &amp; En passant</h4>
+                            <h3>Bauernumwandlung &amp; En passant</h3>
                             <p>
                                 Erreicht ein Bauer die gegnerische Grundreihe, muss er sofort in eine Dame, einen Turm,
                                 einen Läufer oder einen Springer umgewandelt werden. Zieht außerdem ein gegnerischer Bauer
@@ -416,18 +419,18 @@
                     <!-- Slide 4: Die 3 goldenen Eröffnungsregeln -->
                     <article class="regel-slide slide-4">
                         <div class="regel-visualisierung">
-                            <label for="regel-3" class="karussell-pfeil" aria-label="Vorherige Regel anzeigen">&#10094;</label>
+                            <label for="regel-3" class="karussell-pfeil" title="Vorherige Regel"><span aria-hidden="true">&#10094;</span></label>
                             <div class="mini-regelbrett" role="img" aria-label="Zentrumskontrolle und Figurenentwicklung in der Eröffnung">
-                                <span class="feld-hell"></span><span class="feld-dunkel">&#9823;</span><span class="feld-hell">&#9821;</span><span class="feld-dunkel"></span>
-                                <span class="feld-dunkel">&#9822;</span><span class="feld-hell">&#9823;</span><span class="feld-dunkel"></span><span class="feld-hell"></span>
-                                <span class="feld-hell"></span><span class="feld-dunkel"></span><span class="feld-hell">&#9823;</span><span class="feld-dunkel"></span>
-                                <span class="feld-dunkel"></span><span class="feld-hell">&#9822;</span><span class="feld-dunkel">&#9821;</span><span class="feld-hell"></span>
+                                <span class="feld-hell" aria-hidden="true"></span><span class="feld-dunkel figur-schwarz" aria-hidden="true">&#9823;</span><span class="feld-hell figur-schwarz" aria-hidden="true">&#9821;</span><span class="feld-dunkel" aria-hidden="true"></span>
+                                <span class="feld-dunkel figur-schwarz" aria-hidden="true">&#9822;</span><span class="feld-hell figur-schwarz" aria-hidden="true">&#9823;</span><span class="feld-dunkel" aria-hidden="true"></span><span class="feld-hell" aria-hidden="true"></span>
+                                <span class="feld-hell" aria-hidden="true"></span><span class="feld-dunkel" aria-hidden="true"></span><span class="feld-hell figur-weiss" aria-hidden="true">&#9823;</span><span class="feld-dunkel" aria-hidden="true"></span>
+                                <span class="feld-dunkel" aria-hidden="true"></span><span class="feld-hell figur-weiss" aria-hidden="true">&#9822;</span><span class="feld-dunkel figur-weiss" aria-hidden="true">&#9821;</span><span class="feld-hell" aria-hidden="true"></span>
                             </div>
-                            <label for="regel-1" class="karussell-pfeil" aria-label="Nächste Regel anzeigen">&#10095;</label>
+                            <label for="regel-1" class="karussell-pfeil" title="Nächste Regel"><span aria-hidden="true">&#10095;</span></label>
                         </div>
                         <div class="regel-text">
                             <span class="regel-zaehler">4 / 4</span>
-                            <h4>Eröffnung, Mittelspiel &amp; Endspiel</h4>
+                            <h3>Die 3 goldenen Eröffnungsregeln</h3>
                             <p>
                                 Für deinen perfekten Start gelten drei Grundprinzipien: <strong>1. Zentrum besetzen</strong>
                                 (z. B. mit e4/d4 oder c5 in der Sizilianischen Verteidigung), <strong>2. Springer und Läufer
@@ -441,14 +444,14 @@
 
             <!-- ==================== Bereich 3: Externe Lernressourcen ==================== -->
             <section class="lernen-links-bereich" aria-labelledby="lernen-links-titel">
-                <h3 id="lernen-links-titel" class="lernen-abschnitt-titel">Weiterlernen mit externen Ressourcen</h3>
+                <h2 id="lernen-links-titel" class="lernen-abschnitt-titel">Weiterlernen mit externen Ressourcen</h2>
                 <ul class="lernen-linkliste">
                     <li>
-                        <a href="https://www.chess.com/de/schachregeln  " class="recht-link" target="_blank" rel="noopener noreferrer">Chess.com: Schachregeln verstehen</a>
-                        <span>(Deutsch & Englisch) Kompakte Übersicht zu Brettaufbau, Figurenbewegungen, Sonderzügen und Spielziel.</span>
+                        <a href="https://www.chess.com/de/schachregeln" class="recht-link" target="_blank" rel="noopener noreferrer">Chess.com: Schachregeln verstehen</a>
+                        <span>(Deutsch &amp; Englisch) – Kompakte Übersicht zu Brettaufbau, Figurenbewegungen, Sonderzügen und Spielziel.</span>
                     </li>
                     <li>
-                        <a href="https://www.youtube.com/watch?v=OCSbzArwB10" class="recht-link" target="_blank" rel="noopener noreferrer">GothamChess: How To Play Chess (YouTube)</a>
+                        <a href="https://www.youtube.com/watch?v=OCSbzArwB10" class="recht-link" target="_blank" rel="noopener noreferrer"><span lang="en">GothamChess: How To Play Chess</span> (YouTube)</a>
                         <span>(Englisch) – Einsteiger-Guide zu den Grundregeln, Figuren und ersten Eröffnungsprinzipien.</span>
                     </li>
                     <li>
@@ -456,10 +459,18 @@
                         <span>(Deutsch) – Einführung in wichtige Grundprinzipien für die Eröffnung und sicheres Spiel.</span>
                     </li>
                     <li>
-                        <a href="https://www.youtube.com/show/VLPLXoFpqP9YfB0JfdJEvTJqY71LFYapG9FF?sbp=KgtIeHprWk9raHNfRUAB" class="recht-link" target="_blank" rel="noopener noreferrer">The Big Greek: Videoreihe „Schach lernen“ (YouTube)</a>
+                        <a href="https://www.youtube.com/playlist?list=PLXoFpqP9YfB0JfdJEvTJqY71LFYapG9FF" class="recht-link" target="_blank" rel="noopener noreferrer">The Big Greek: Videoreihe „Schach lernen“ (YouTube)</a>
                         <span>(Deutsch) – Strukturierte Videoserie von den Grundlagen bis zu ersten Taktiken.</span>
                     </li>
                 </ul>
+            </section>
+
+            <section class="seiten-cta" aria-labelledby="lernen-cta-titel">
+                <div class="seiten-cta-text">
+                    <h2 id="lernen-cta-titel">Direkt am Brett ausprobieren?</h2>
+                    <p>Komm mittwochs ab 18:00 Uhr in Raum A4.14 vorbei – Bretter und Uhren warten vor Ort, oder bring einfach deinen Laptop mit.</p>
+                </div>
+                <a href="anmeldung.html" class="seiten-cta-btn">Jetzt zum Training anmelden</a>
             </section>
         </section>
     </main>
