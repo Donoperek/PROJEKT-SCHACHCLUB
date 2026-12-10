@@ -18,10 +18,10 @@ Diese Datei enthält die verbindlichen Arbeitsrichtlinien bei der Weiterentwickl
 * **Projekt**: Webplattform für die Schach-Community der DHBW Heidenheim („Schachclub HDH“).
 * **Seitenumfang (9 HTML-Seiten)**: `index.html`, `pages/ueber-uns.html`, `pages/rangliste.html`, `pages/termine.html`, `pages/lernen.html`, `pages/anmeldung.html`, `pages/kontakt.html`, `pages/impressum.html`, `pages/datenschutz.html`.
 * **Kernfunktionen**:
-  * Organisation wöchentlicher Schachtrainings nach der Vorlesung (mittwochs ab 18:00 Uhr in **Raum A4.14**; Theoriephase 1 bis 23.12., Pause in Praxisphase Jan–März, Weiterführung ab April; freie Wahl zwischen 16 Brettern / max. 32 Plätzen vor Ort oder digital am eigenen Laptop).
+  * Organisation wöchentlicher Schachtrainings ausschließlich während der Theoriephasen nach der Vorlesung (mittwochs ab 18:00 Uhr in **Raum A4.14**; Theoriephase 1 bis 23.12., Pause in der Praxisphase Jan–März, Weiterführung ab April; freie Wahl zwischen 16 Brettern / max. 32 Plätzen vor Ort oder digital am eigenen Laptop).
   * Campus-Turniere (Blitz 3+2 / Schnellschach 10+5) und DHBW-Elo-Rangliste mit S/U/N-Form-Badges.
   * Interaktives 8×8-Lernbrett und Regel-Karussell komplett ohne JavaScript.
-* **Zielgruppe (ICP)**: Studierende der DHBW Heidenheim (18–26 Jahre) zwischen Theorie- und Praxisphase, analytisch und technikaffin (Details in `docs/icp-steckbrief.md`).
+* **Zielgruppe (ICP)**: Studierende der DHBW Heidenheim (18–26 Jahre) während ihrer Theoriephasen, analytisch und technikaffin (Details in `docs/icp-steckbrief.md`).
 * **Tonalität**: Motivierend, schachspezifisch, kollegial („Du“-Form).
 * **Inhaltlicher Standard**: **Kein „Lorem Ipsum“ oder beliebiger Fülltext!** Verwende stets schachspezifischen, plausiblen Text (z. B. „Sizilianische Verteidigung“, „Schweizer System“, „Elo 1420“, „Raum A4.14“).
 

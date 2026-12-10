@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Anmeldung zum Schachclub HDH: häufige Fragen, unverbindliches Schnuppertraining und Eintragung für Mitgliedschaft, Turniere und Community-Kanäle.">
 
-    <title>Anmeldung | DHBW Schachclub</title>
+    <title>Anmeldung | Schachclub HDH</title>
 
     <link rel="stylesheet" href="../css/style.css">
 </head>
@@ -50,7 +51,7 @@
                     </svg>
                     <span>Menü</span>
                 </summary>
-                <nav aria-label="Hauptnavigation">
+                <nav aria-label="Hauptmenü">
                     <ul class="nav-list">
                         <li><a href="../index.html">Startseite</a></li>
                         <li><a href="ueber-uns.html">Über uns</a></li>
@@ -85,7 +86,7 @@
     <main id="inhalt">
         <section class="anmeldung-seite" aria-labelledby="anmeldung-haupttitel">
             <header class="seiten-kopf">
-                <p class="seiten-kicker">DHBW Schachclub</p>
+                <p class="seiten-kicker">Schachclub HDH</p>
                 <h1 id="anmeldung-haupttitel" class="seiten-titel">Anmeldung &amp; Schnuppertraining</h1>
                 <p class="seiten-einleitung">
                     Häufige Fragen zum Einstieg, unverbindliches Reinschnuppern sowie die Anmeldung für
@@ -97,8 +98,9 @@
             <section class="anmeldung-block" aria-labelledby="fragen-titel">
                 <h2 id="fragen-titel" class="anmeldung-abschnitt-titel">Häufige Fragen …</h2>
 
+                <!-- Natives FAQ-Akkordeon: name="faq" sorgt dafür, dass jeweils nur eine Antwort gleichzeitig offen bleibt -->
                 <div class="faq-liste">
-                    <details class="faq-eintrag">
+                    <details class="faq-eintrag" name="faq">
                         <summary>Brauche ich schon eine Elo-Zahl oder Turniererfahrung?</summary>
                         <p>
                             Nein! Egal ob du gerade erst die Gangart von Springer und Läufer lernst
@@ -107,7 +109,7 @@
                         </p>
                     </details>
 
-                    <details class="faq-eintrag">
+                    <details class="faq-eintrag" name="faq">
                         <summary>Muss ich ein eigenes Schachbrett oder eine Uhr mitbringen?</summary>
                         <p>
                             Bretter, Figuren und digitale Schachuhren für Blitz- und Schnellschach stehen vor
@@ -116,11 +118,12 @@
                         </p>
                     </details>
 
-                    <details class="faq-eintrag">
+                    <details class="faq-eintrag" name="faq">
                         <summary>Wann und wo treffen wir uns?</summary>
                         <p>
-                            Immer mittwochs nach den Vorlesungen ab 18:00 Uhr in Raum A4.14. Alle Sondertermine
-                            und Turniere findest du in der <a href="termine.html">Termin-Übersicht</a>.
+                            Ausschließlich während der Theoriephasen: jeden Mittwoch nach den Vorlesungen ab 18:00 Uhr
+                            in Raum A4.14 (in den Praxisphasen pausiert der Club). Alle Sondertermine und Turniere
+                            findest du in der <a href="termine.html">Termin-Übersicht</a>.
                         </p>
                     </details>
                 </div>
@@ -132,6 +135,7 @@
 
             <!-- 2. Bereich: Schnuppern? -->
             <section class="anmeldung-block schnuppern-karte" aria-labelledby="schnuppern-titel">
+                <!-- Schnupper-Toggle: Checkbox steht vor .schnupper-bestaetigung; beide <label for="schnupper-toggle"> öffnen/schließen die Box -->
                 <input type="checkbox" id="schnupper-toggle" class="visually-hidden">
                 <h2 id="schnuppern-titel" class="anmeldung-abschnitt-titel">Erst einmal reinschnuppern?</h2>
                 <p>
@@ -146,7 +150,7 @@
                 <div class="anmeldung-bestaetigung schnupper-bestaetigung" role="status">
                     <p>
                         <strong>Stark, wir freuen uns auf dich!</strong> Du musst nichts weiter ausfüllen –
-                        schau einfach beim nächsten Mittwochstraining vorbei.
+                        schau einfach beim nächsten Mittwochstraining in der Theoriephase vorbei.
                     </p>
                     <label for="schnupper-toggle" class="bestaetigung-schliessen">Hinweis schließen</label>
                 </div>
@@ -160,6 +164,7 @@
                     einen festen Platz reservieren oder sich für das nächste Turnier anmelden möchten.
                 </p>
 
+                <!-- Nach Browser-Prüfung (required / type="email") springt action="#anmeldung-bestaetigung" zur Box unten und aktiviert dort CSS :target -->
                 <form class="anmelde-formular" action="#anmeldung-bestaetigung" method="get">
                     <p class="formular-pflicht-hinweis">
                         Felder mit <span class="pflichtfeld" aria-hidden="true">*</span> sind Pflichtfelder.
@@ -201,11 +206,11 @@
                         </select>
                     </div>
 
-                    <div class="formular-feld">
-                        <p id="kanaele-label" class="formular-gruppen-label">
+                    <fieldset class="formular-fieldset">
+                        <legend class="formular-gruppen-label">
                             Aufnahme in unsere Community-Kanäle (für Mitglieder &amp; Turnier-Updates)
-                        </p>
-                        <div class="formular-fieldset checkbox-gruppe" role="group" aria-labelledby="kanaele-label">
+                        </legend>
+                        <div class="checkbox-gruppe">
                             <label class="checkbox-label" for="kanal-whatsapp">
                                 <input type="checkbox" id="kanal-whatsapp" name="kanal" value="whatsapp">
                                 <span>WhatsApp Gruppe</span>
@@ -219,7 +224,7 @@
                                 <span>E-Mail-Verteiler</span>
                             </label>
                         </div>
-                    </div>
+                    </fieldset>
 
                     <div class="formular-zeile">
                         <div class="formular-feld">
@@ -256,7 +261,7 @@
                     <button type="submit" class="anmelde-button">Verbindlich eintragen</button>
                 </form>
 
-                <!-- CSS-only Bestätigung ohne JavaScript über :target -->
+                <!-- Bestätigungshinweis über CSS :target -->
                 <div id="anmeldung-bestaetigung" class="anmeldung-bestaetigung" role="status">
                     <p>
                         <strong>Hinweis zur Vorschau:</strong> Die serverseitige Speicherung für Verteiler,
@@ -270,7 +275,7 @@
     <footer class="site-footer">
         <p>© 2026 Projektarbeit | Adrian, Jeremy, Nicolas &amp; Nils | DHBW Heidenheim</p>
 
-        <nav aria-label="Footer-Navigation">
+        <nav aria-label="Rechtliches &amp; Kontakt">
             <ul class="footer-links">
                 <li><a href="impressum.html">Impressum</a></li>
                 <li><a href="datenschutz.html">Datenschutz</a></li>

@@ -3,10 +3,10 @@
     "configurations": [
         {
             "name": "Open in Brave",
-            "type": "pwa-chrome",
+            "type": "node-terminal",
             "request": "launch",
-            "runtimeExecutable": "${env:LOCALAPPDATA}\\BraveSoftware\\Brave-Browser\\Application\\brave.exe",
-            "file": "${workspaceFolder}\\index.html"
+            "command": "cmd.exe /c start \"\" \"${env:LOCALAPPDATA}\\BraveSoftware\\Brave-Browser\\Application\\brave.exe\" \"${workspaceFolder}\\index.html\"",
+            "cwd": "${workspaceFolder}"
         },
         {
             "name": "Open in default browser",

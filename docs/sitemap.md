@@ -23,10 +23,10 @@ Jede Seite dient dem Ziel der Website (Besucher zum Schnuppertraining bzw. zur A
 | Seite | Zweck (ein Satz) | Call to Action | Layout (Wireframe) |
 |---|---|---|---|
 | **Startseite** (`index.html`) | Führt mit großem Titelbild, Einleitung und Treffpunkt-Badge (Brett oder Laptop) in den Club ein und leitet über 4 Kacheln zu den Bereichen sowie zum Anmelde-CTA weiter. | „Jetzt anmelden“ (`pages/anmeldung.html`) | **A** (Vollflächiges Titelbild + Einleitung/Badge + 2×2-Kachelgrid + CTA) |
-| **Über uns** (`pages/ueber-uns.html`) | Baut Vertrauen auf, indem sie Clubkultur, Trainingsablauf (16 Bretter oder eigener Laptop), Analyse und Campus-Turniere für alle Spielstärken vorstellt. | „Zur Anmeldung & Community“ (`pages/anmeldung.html`) sowie Querverweise zu Terminen/Rangliste | **B** (Alternierendes 2-Spalten-Zickzack: Grafik & Text) |
+| **Über uns** (`pages/ueber-uns.html`) | Baut Vertrauen auf, indem sie Clubkultur, Trainingsablauf (16 Bretter oder eigener Laptop), Analyse und Campus-Turniere für alle Spielstärken vorstellt. | „Zur Anmeldung & Community“ (`pages/anmeldung.html`) sowie Querverweise zu Terminen/Rangliste | **B** (Alternierendes 2-Spalten-Zickzack: Foto & Text + Fotogalerie) |
 | **Rangliste** (`pages/rangliste.html`) | Motiviert sportlich orientierte Studierende durch umschaltbare Schnellschach- (10+5) und Blitz-Elo-Tabellen (3+2) inkl. Statistik-Sidebar. | „Für das nächste Turnier anmelden“ (`pages/anmeldung.html#anmelden-formular`) | **C** (Haupttabelle mit Mode-Switch + Statistik-Sidebar) |
 | **Termine** (`pages/termine.html`) | Informiert über Events in Theoriephase 1 (bis 23.12.2026) und Theoriephase 2 (ab April 2027) sowie die Pause während der Praxisphase (Jan–März). | „Für das Blitzturnier anmelden“ / „Infos zum Schnuppern ansehen“ (`pages/anmeldung.html`) | **D** (2×2-Terminkarten-Raster + chronologische Liste) |
-| **Schach lernen** (`pages/lernen.html`) | Nimmt Einsteigern die Hemmschwelle durch ein interaktives 8×8-Brett (0 % JS), ein 4-teiliges Regel-Karussell und kuratierte Lernlinks. | „Jetzt zum Training anmelden“ (`pages/anmeldung.html`) | **E** (2-Spalten-Brettbühne + Karussell + Linkliste + CTA) |
+| **Schach lernen** (`pages/lernen.html`) | Nimmt Einsteigern die Hemmschwelle durch ein interaktives 8×8-Brett, ein 4-teiliges Regel-Karussell und kuratierte Lernlinks. | „Jetzt zum Training anmelden“ (`pages/anmeldung.html`) | **E** (2-Spalten-Brettbühne + Karussell + Linkliste + CTA) |
 | **Anmeldung** (`pages/anmeldung.html`) | Beantwortet Einstiegsfragen im FAQ-Akkordeon, ermöglicht unverbindliches Schnuppern sowie die verbindliche Turnier-/Clubanmeldung. | „Ich komme zum Schnuppern“ / „Verbindlich eintragen“ (`#anmeldung-bestaetigung`) | **F** (Einspaltiger Flow: FAQ → Schnuppern-Box → Formular) |
 | **Kontakt** (`pages/kontakt.html`) | Stellt das vierköpfige Orga-Team mit Fotos, Rollen und direkten E-Mail-Adressen vor und bietet ein Kontaktformular für Rückfragen. | „Nachricht absenden“ (`#kontakt-bestaetigung`) | **G** (2×2-Teamkarten-Raster + 2-Spalten-Info/Formular) |
 | **Impressum** (`pages/impressum.html`) | Erfüllt die Kennzeichnungspflicht (§ 5 DDG, § 18 Abs. 2 MStV) mit Beispieldaten und weist transparent auf das Studienprojekt hin. | „Kontakt- und Teamseite“ / „Datenschutzerklärung“ | **H** (Einspaltige Hinweisbox + gestapelte Rechtskarten) |
@@ -34,7 +34,7 @@ Jede Seite dient dem Ziel der Website (Besucher zum Schnuppertraining bzw. zur A
 
 ## Wireframes
 
-- [x] Layouts in 7 eindeutige Grundmuster (A–H, davon 8 Seitenlayouts + Rechtstext-Muster H) gegliedert
+- [x] Layouts in 8 eindeutige Layouts (A–H, davon 7 eigenständige Inhaltslayouts A–G sowie das gemeinsame Rechtsseiten-Layout H) gegliedert
 - [ ] Je Layout ein Wireframe, breit (Desktop) und schmal (Smartphone) – *für die PDF-Projektabgabe exportieren/zeichnen*
 - [ ] Mindestens zwei Iterationen je Wireframe dokumentieren (z. B. Startseite: Einleitung ohne Badge → Titelbild + Treffpunkt-Badge + Kacheln + ein klarer CTA unten; Schachbrett: Listenansicht → 8×8-Grid mit Schnellwahl)
 - [x] Jede Seite der Tabelle hat ein definiertes Layout

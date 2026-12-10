@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Kontakt zum Team des Schachclub HDH an der DHBW Heidenheim: Ansprechpersonen, Treffpunkt Raum A4.14 und direktes Kontaktformular.">
 
-    <title>Kontakt | DHBW Schachclub</title>
+    <title>Kontakt | Schachclub HDH</title>
 
     <link rel="stylesheet" href="../css/style.css">
 </head>
@@ -50,7 +51,7 @@
                     </svg>
                     <span>Menü</span>
                 </summary>
-                <nav aria-label="Hauptnavigation">
+                <nav aria-label="Hauptmenü">
                     <ul class="nav-list">
                         <li><a href="../index.html">Startseite</a></li>
                         <li><a href="ueber-uns.html">Über uns</a></li>
@@ -85,7 +86,7 @@
     <main id="inhalt">
         <section class="kontakt-seite" aria-labelledby="kontakt-titel">
             <header class="seiten-kopf">
-                <p class="seiten-kicker">DHBW Schachclub</p>
+                <p class="seiten-kicker">Schachclub HDH</p>
                 <h1 id="kontakt-titel" class="seiten-titel">Kontakt &amp; Ansprechpersonen</h1>
                 <p class="seiten-einleitung">
                     Du hast Fragen zum Training, möchtest als Einsteiger reinschnuppern oder interessierst
@@ -101,16 +102,16 @@
                 <div class="team-raster">
                     <article class="team-karte">
                         <figure class="team-bild">
-                            <img src="../assets/img/team/jeremy.png" alt="Porträt von Jeremy – Clubleiter" width="161" height="149" loading="lazy">
+                            <img src="../assets/img/team/adrian.png" alt="Porträt von Adrian – Visionär des Schachclubs" width="122" height="112" loading="lazy">
                         </figure>
                         <div class="team-info">
-                            <h3>Jeremy</h3>
-                            <p class="team-rolle">Clubleiter</p>
+                            <h3>Adrian</h3>
+                            <p class="team-rolle">Visionär</p>
                             <p class="team-beschreibung">
-                                Leitet den DHBW Schachclub, hält alle Fäden im Hintergrund zusammen und
-                                koordiniert unsere Trainingsabende sowie Turniere gegen andere Standorte.
+                                Gibt dem DHBW Schachclub die Richtung vor, hält alle Fäden im Hintergrund zusammen
+                                und koordiniert unsere Trainingsabende sowie Turniere gegen andere Standorte.
                             </p>
-                            <a href="mailto:korosj.wwi26@student.dhbw-heidenheim.de" class="team-mail">korosj.wwi26@student.dhbw-heidenheim.de</a>
+                            <a href="mailto:stanaszeka.wwi26@student.dhbw-heidenheim.de" class="team-mail">stanaszeka.wwi26@student.dhbw-heidenheim.de</a>
                         </div>
                     </article>
 
@@ -146,28 +147,28 @@
 
                     <article class="team-karte">
                         <figure class="team-bild">
-                            <img src="../assets/img/team/adrian.png" alt="Porträt von Adrian – Technik und Webportal" width="122" height="112" loading="lazy">
+                            <img src="../assets/img/team/jeremy.jpg" alt="Porträt von Jeremy – Technik und Webportal" width="360" height="360" loading="lazy">
                         </figure>
                         <div class="team-info">
-                            <h3>Adrian</h3>
+                            <h3>Jeremy</h3>
                             <p class="team-rolle">Technik</p>
                             <p class="team-beschreibung">
                                 Kümmert sich um die technische Umsetzung unseres Webportals sowie um
                                 Schachuhren, Bretter und die benötigte Technik bei unseren Club-Treffen.
                             </p>
-                            <a href="mailto:stanaszeka.wwi26@student.dhbw-heidenheim.de" class="team-mail">stanaszeka.wwi26@student.dhbw-heidenheim.de</a>
+                            <a href="mailto:korosj.wwi26@student.dhbw-heidenheim.de" class="team-mail">korosj.wwi26@student.dhbw-heidenheim.de</a>
                         </div>
                     </article>
                 </div>
             </section>
 
-            <!-- Bereich 2: Kontaktdaten (Beispieldaten) & Direktnachricht -->
+            <!-- Bereich 2: Kontaktdaten & Direktnachricht -->
             <section class="kontakt-unten" aria-labelledby="kontakt-daten-titel">
                 <div class="kontakt-info-box">
                     <h2 id="kontakt-daten-titel">Kontaktdaten</h2>
                     <dl class="kontakt-datenliste">
                         <div>
-                            <dt>Treffpunkt (Theoriephase)</dt>
+                            <dt>Treffpunkt (nur Theoriephasen)</dt>
                             <dd>Mittwochs ab 18:00 Uhr · Raum A4.14 (DHBW Heidenheim)</dd>
                         </div>
                         <div>
@@ -180,13 +181,14 @@
                         </div>
                         <div>
                             <dt>Telefon</dt>
-                            <dd>+49 176 88488586</dd>
+                            <dd>+49 7321 000000</dd>
                         </div>
                     </dl>
                 </div>
 
                 <div id="kontakt-formular" class="kontakt-formular-box">
                     <h2>Kurze Nachricht schreiben</h2>
+                    <!-- Nach Browser-Prüfung springt action="#kontakt-bestaetigung" zur Hinweisbox unten und blendet sie über CSS :target ein -->
                     <form class="anmelde-formular" action="#kontakt-bestaetigung" method="get">
                         <p class="formular-pflicht-hinweis">
                             Felder mit <span class="pflichtfeld" aria-hidden="true">*</span> sind Pflichtfelder.
@@ -222,9 +224,9 @@
                             <label for="kontakt-empfaenger">Ansprechperson / Thema</label>
                             <select id="kontakt-empfaenger" name="empfaenger">
                                 <option value="nils">Neumitglieder &amp; Einstieg (Nils)</option>
-                                <option value="jeremy">Clubleitung &amp; Turniere (Jeremy)</option>
+                                <option value="adrian">Vision, Clubleitung &amp; Turniere (Adrian)</option>
                                 <option value="nicolas">Organisation &amp; Design (Nicolas)</option>
-                                <option value="adrian">Technik &amp; Website (Adrian)</option>
+                                <option value="jeremy">Technik &amp; Website (Jeremy)</option>
                             </select>
                         </div>
 
@@ -242,13 +244,13 @@
                         <button type="submit" class="anmelde-button">Nachricht absenden</button>
                     </form>
 
-                    <!-- CSS-only Bestätigung ohne JavaScript über :target -->
+                    <!-- Bestätigungshinweis über CSS :target -->
                     <div id="kontakt-bestaetigung" class="anmeldung-bestaetigung" role="status">
                         <p>
                             <strong>Hinweis zur Vorschau:</strong> Da diese Website ohne Backend läuft, wird
                             deine Nachricht noch nicht versendet. Schreib uns alternativ direkt per
                             <a href="mailto:stanaszeka.wwi26@student.dhbw-heidenheim.de" class="recht-link">stanaszeka.wwi26@student.dhbw-heidenheim.de</a>
-                            oder komm mittwochs in Raum A4.14 vorbei!
+                            oder komm während der Theoriephasen mittwochs in Raum A4.14 vorbei!
                         </p>
                         <a href="#kontakt-formular" class="bestaetigung-schliessen">Hinweis schließen</a>
                     </div>
@@ -259,7 +261,7 @@
     <footer class="site-footer">
         <p>© 2026 Projektarbeit | Adrian, Jeremy, Nicolas &amp; Nils | DHBW Heidenheim</p>
 
-        <nav aria-label="Footer-Navigation">
+        <nav aria-label="Rechtliches &amp; Kontakt">
             <ul class="footer-links">
                 <li><a href="impressum.html">Impressum</a></li>
                 <li><a href="datenschutz.html">Datenschutz</a></li>

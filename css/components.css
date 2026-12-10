@@ -127,6 +127,7 @@
 .seiten-cta-text {
   display: grid;
   gap: 0.35rem;
+  min-width: 0;
   max-width: 60ch;
 }
 
@@ -168,6 +169,8 @@
 
   .seiten-cta-btn {
     width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 }
 

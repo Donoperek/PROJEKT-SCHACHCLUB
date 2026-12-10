@@ -8,6 +8,9 @@
   display: block;
   width: 100%;
   height: auto;
+  max-height: clamp(220px, 44vh, 460px);
+  object-fit: cover;
+  object-position: center;
 }
 
 .interessen-bereich {
@@ -48,7 +51,7 @@
   color: var(--theme-akzent-kontrast);
 }
 
-.interessen-bereich > h2 {
+.interessen-bereich h2 {
   margin: 2.5rem 0 2rem;
   font-size: clamp(1.75rem, 4vw, 2.5rem);
 }
@@ -85,17 +88,16 @@
   color: var(--theme-text-gedaempft);
 }
 
-/* CSS-only Switch zwischen Standard- und Blitz-Rangliste */
-#modus-standard,
-#modus-blitz {
-  position: fixed;
-  top: 0;
-  left: 0;
-}
-
+/* Modus-Switch zwischen Standard- und Blitz-Rangliste:
+   Beide Radio-Buttons liegen im <fieldset class="ranglisten-switch">.
+   Über ~ färbt der aktive Radio-Button sein Label, über :has() zeigt .rangliste-seite
+   nur das zugehörige .rangliste-panel an. */
 .ranglisten-switch {
+  position: relative;
   display: inline-flex;
   gap: 0.35rem;
+  margin: 0;
+  min-inline-size: 0;
   padding: 0.35rem;
   border: 1px solid var(--theme-rahmen-eingabe);
   border-radius: 0.5rem;
@@ -120,14 +122,14 @@
   color: var(--theme-text);
 }
 
-#modus-standard:checked ~ .rangliste-kopf label[for="modus-standard"],
-#modus-blitz:checked ~ .rangliste-kopf label[for="modus-blitz"] {
+#modus-standard:checked ~ label[for="modus-standard"],
+#modus-blitz:checked ~ label[for="modus-blitz"] {
   background-color: var(--farbe-rot);
   color: var(--farbe-weiss);
 }
 
-#modus-standard:focus-visible ~ .rangliste-kopf label[for="modus-standard"],
-#modus-blitz:focus-visible ~ .rangliste-kopf label[for="modus-blitz"] {
+#modus-standard:focus-visible ~ label[for="modus-standard"],
+#modus-blitz:focus-visible ~ label[for="modus-blitz"] {
   outline: 3px solid var(--theme-akzent-kontrast);
   outline-offset: 2px;
 }
@@ -139,8 +141,8 @@
   min-width: 0;
 }
 
-#modus-standard:checked ~ .rangliste-panel-standard,
-#modus-blitz:checked ~ .rangliste-panel-blitz {
+.rangliste-seite:has(#modus-standard:checked) .rangliste-panel-standard,
+.rangliste-seite:has(#modus-blitz:checked) .rangliste-panel-blitz {
   display: block;
 }
 
@@ -176,6 +178,12 @@
   overflow-x: auto;
 }
 
+.tabelle-scroll:focus-visible {
+  outline: 3px solid var(--theme-akzent-kontrast);
+  outline-offset: -3px;
+  border-radius: 0.25rem;
+}
+
 .ranglisten-tabelle table {
   width: 100%;
   min-width: 900px;
@@ -185,12 +193,12 @@
 }
 
 /* Feste Spaltenbreiten verhindern das Verrutschen beim Wechsel zwischen Standard und Blitz */
-.ranglisten-tabelle th:nth-child(1) { width: 13%; }
-.ranglisten-tabelle th:nth-child(2) { width: 29%; }
-.ranglisten-tabelle th:nth-child(3) { width: 14%; }
-.ranglisten-tabelle th:nth-child(4) { width: 12%; }
-.ranglisten-tabelle th:nth-child(5) { width: 15%; }
-.ranglisten-tabelle th:nth-child(6) { width: 17%; }
+.ranglisten-tabelle thead th:nth-child(1) { width: 13%; }
+.ranglisten-tabelle thead th:nth-child(2) { width: 29%; }
+.ranglisten-tabelle thead th:nth-child(3) { width: 14%; }
+.ranglisten-tabelle thead th:nth-child(4) { width: 12%; }
+.ranglisten-tabelle thead th:nth-child(5) { width: 15%; }
+.ranglisten-tabelle thead th:nth-child(6) { width: 17%; }
 
 .ranglisten-tabelle th,
 .ranglisten-tabelle td {
@@ -203,11 +211,16 @@
   font-variant-numeric: tabular-nums;
 }
 
-.ranglisten-tabelle th {
+.ranglisten-tabelle thead th {
   color: var(--theme-text-rangliste-grau);
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.ranglisten-tabelle tbody th {
+  font-weight: 400;
+  color: var(--theme-text);
 }
 
 .ranglisten-tabelle abbr {
@@ -496,7 +509,7 @@
   text-underline-offset: 3px;
 }
 
-/* FAQ Akkordeon (CSS-only über details/summary) */
+/* FAQ Akkordeon (über details/summary) */
 .faq-liste {
   display: grid;
   gap: 0.75rem;
@@ -529,6 +542,7 @@
 
 /* Schnuppern-Box */
 .schnuppern-karte {
+  position: relative;
   padding: 1.5rem;
   border: 1px solid var(--theme-rahmen);
   border-radius: 0.75rem;
@@ -560,6 +574,8 @@
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
+/* Versteckte Checkbox #schnupper-toggle öffnet/schließt per ~ die Bestätigungsbox
+   und leitet :focus-visible bei Tastaturnavigation auf den Button weiter. */
 #schnupper-toggle:checked ~ .schnupper-bestaetigung {
   display: grid;
 }
@@ -577,12 +593,15 @@
 
 .formular-gruppen-label {
   margin: 0;
+  padding: 0 0.4rem;
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--theme-text);
 }
 
 .formular-fieldset {
+  margin: 0;
+  min-inline-size: 0;
   padding: 0.95rem 1.1rem;
   border: 1.5px solid var(--theme-rahmen-eingabe);
   border-radius: 0.6rem;
@@ -685,9 +704,12 @@
   border-color: var(--theme-akzent-kontrast);
 }
 
+/* :user-invalid greift erst nach einer fehlerhaften Eingabe (nicht beim ersten Laden der leeren Seite). */
 .formular-feld input:user-invalid,
 .formular-feld textarea:user-invalid {
   border-color: var(--theme-akzent-kontrast);
+  border-left-width: 4px;
+  padding-left: calc(1.1rem - 2.5px);
 }
 
 .anmelde-button {
@@ -714,9 +736,11 @@
   outline-offset: 3px;
 }
 
-/* CSS-only Hinweisbox über :target */
+/* Hinweisbox über :target: Das Formular sendet an #anmeldung-bestaetigung (bzw.
+   #kontakt-bestaetigung), wodurch die Box sichtbar wird, bis ein Schließen-Link den Anker ändert. */
 .anmeldung-bestaetigung {
   display: none;
+  grid-template-columns: minmax(0, 1fr);
   padding: 1.15rem 1.35rem;
   border-radius: 0.75rem;
   background-color: var(--theme-oberflaeche-tief);
@@ -797,11 +821,15 @@
   text-transform: uppercase;
 }
 
-.ueber-uns-svg {
+/* Clubfotos: einheitliches 3:2-Format, abgerundet passend zur Karte */
+.ueber-uns-foto {
   display: block;
   width: 100%;
-  max-width: 340px;
   height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  background-color: var(--theme-oberflaeche-tief);
 }
 
 .ueber-uns-grafik-unterschrift {
@@ -843,6 +871,61 @@
   /* Auf schmalen Bildschirmen immer zuerst das Bild, dann der Text */
   .ueber-uns-reihe-umgekehrt .ueber-uns-bild {
     order: -1;
+  }
+}
+
+/* Galerie „Eindrücke vom Clubabend“ */
+.ueber-uns-galerie {
+  display: grid;
+  gap: 1rem;
+}
+
+.ueber-uns-galerie h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  color: var(--theme-text);
+}
+
+.galerie-einleitung {
+  margin: 0;
+  color: var(--theme-text-sekundaer);
+  line-height: 1.65;
+}
+
+.galerie-raster {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.galerie-bild {
+  margin: 0;
+  border: 1px solid var(--theme-rahmen);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background-color: var(--theme-oberflaeche);
+}
+
+.galerie-bild img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background-color: var(--theme-oberflaeche-tief);
+}
+
+.galerie-bild figcaption {
+  padding: 0.75rem 1rem;
+  color: var(--theme-text-sekundaer);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .galerie-raster {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1008,6 +1091,7 @@
   margin: 0 auto;
   padding: 3rem 1rem 4rem;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
 }
 
@@ -1026,6 +1110,7 @@
 
 .recht-liste {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
 }
 
@@ -1035,6 +1120,7 @@
   border-radius: 0.75rem;
   background-color: var(--theme-oberflaeche);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.65rem;
 }
 
@@ -1065,6 +1151,7 @@
   color: var(--theme-akzent-kontrast);
   font-weight: 600;
   text-underline-offset: 3px;
+  overflow-wrap: anywhere;
 }
 
 /* ==================== Kontakt ==================== */
@@ -1169,6 +1256,7 @@
   border-radius: 0.75rem;
   background-color: var(--theme-oberflaeche-tief);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 
@@ -1205,6 +1293,7 @@
   border-radius: 0.75rem;
   background-color: var(--theme-oberflaeche);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.15rem;
 }
 
@@ -1236,6 +1325,17 @@
   color: var(--theme-text);
 }
 
+.radio-gruppe-versteckt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
 .figuren-buehne {
   display: grid;
   grid-template-columns: minmax(280px, 440px) minmax(0, 1fr);
@@ -1244,11 +1344,12 @@
 }
 
 .brett-spalte {
+  position: relative;
   display: grid;
   gap: 0.9rem;
 }
 
-/* 8x8 CSS-Grid Schachbrett (ohne Bilder) */
+/* 8x8 CSS-Grid Schachbrett (ohne Bilder): aspect-ratio 1 / 1 hält Brett und Felder quadratisch. */
 .schachbrett {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
@@ -1274,7 +1375,9 @@
   background-color: var(--farbe-icon);
 }
 
-/* Koordinaten-Beschriftung (1-8 am linken Rand, a-h am unteren Rand) */
+/* Koordinaten-Beschriftung ohne extra HTML:
+   8n + 1 wählt jedes erste Feld jeder Reihe (1, 9, 17 … = linke Spalte -> 8 bis 1),
+   n + 57 wählt alle Felder ab Nummer 57 (57–64 = unterste Reihe -> a bis h). */
 .brett-feld:nth-child(8n + 1)::before,
 .brett-feld:nth-child(n + 57)::after {
   position: absolute;
@@ -1354,7 +1457,10 @@
   background-color: rgba(139, 0, 0, 0.35);
 }
 
-#figur-start:checked ~ .figuren-buehne .start-figur {
+/* Startaufstellung ist nur sichtbar, solange #figur-start aktiv ist. Sobald eine Einzelfigur
+   gewählt wird, zeigen die folgenden :has()-Regeln Mittelpunkt d4 (.feld-mitte), Figur (.ist-*),
+   Zugpunkte (.zug-*), Schlagziele (.ziel-*), Reset-Button und passende Info-Karte (.info-*). */
+.figuren-sektion:has(#figur-start:checked) .start-figur {
   display: grid;
 }
 
@@ -1365,21 +1471,21 @@
 }
 
 /* Mittelpunkt d4 markieren, sobald eine einzelne Figur gewählt ist */
-#figur-koenig:checked ~ .figuren-buehne .feld-mitte,
-#figur-dame:checked ~ .figuren-buehne .feld-mitte,
-#figur-turm:checked ~ .figuren-buehne .feld-mitte,
-#figur-laeufer:checked ~ .figuren-buehne .feld-mitte,
-#figur-springer:checked ~ .figuren-buehne .feld-mitte,
-#figur-bauer:checked ~ .figuren-buehne .feld-mitte {
+.figuren-sektion:has(#figur-koenig:checked) .feld-mitte,
+.figuren-sektion:has(#figur-dame:checked) .feld-mitte,
+.figuren-sektion:has(#figur-turm:checked) .feld-mitte,
+.figuren-sektion:has(#figur-laeufer:checked) .feld-mitte,
+.figuren-sektion:has(#figur-springer:checked) .feld-mitte,
+.figuren-sektion:has(#figur-bauer:checked) .feld-mitte {
   background-color: var(--farbe-rot);
 }
 
-#figur-koenig:checked ~ .figuren-buehne .ist-koenig,
-#figur-dame:checked ~ .figuren-buehne .ist-dame,
-#figur-turm:checked ~ .figuren-buehne .ist-turm,
-#figur-laeufer:checked ~ .figuren-buehne .ist-laeufer,
-#figur-springer:checked ~ .figuren-buehne .ist-springer,
-#figur-bauer:checked ~ .figuren-buehne .ist-bauer {
+.figuren-sektion:has(#figur-koenig:checked) .ist-koenig,
+.figuren-sektion:has(#figur-dame:checked) .ist-dame,
+.figuren-sektion:has(#figur-turm:checked) .ist-turm,
+.figuren-sektion:has(#figur-laeufer:checked) .ist-laeufer,
+.figuren-sektion:has(#figur-springer:checked) .ist-springer,
+.figuren-sektion:has(#figur-bauer:checked) .ist-bauer {
   display: grid;
 }
 
@@ -1395,41 +1501,41 @@
   background-color: var(--farbe-rot-kontrast);
 }
 
-#figur-turm:checked ~ .figuren-buehne .zug-ortho .zug-punkt,
-#figur-laeufer:checked ~ .figuren-buehne .zug-diag .zug-punkt,
-#figur-dame:checked ~ .figuren-buehne .zug-ortho .zug-punkt,
-#figur-dame:checked ~ .figuren-buehne .zug-diag .zug-punkt,
-#figur-koenig:checked ~ .figuren-buehne .zug-koenig .zug-punkt,
-#figur-springer:checked ~ .figuren-buehne .zug-springer .zug-punkt,
-#figur-bauer:checked ~ .figuren-buehne .zug-bauer .zug-punkt {
+.figuren-sektion:has(#figur-turm:checked) .zug-ortho .zug-punkt,
+.figuren-sektion:has(#figur-laeufer:checked) .zug-diag .zug-punkt,
+.figuren-sektion:has(#figur-dame:checked) .zug-ortho .zug-punkt,
+.figuren-sektion:has(#figur-dame:checked) .zug-diag .zug-punkt,
+.figuren-sektion:has(#figur-koenig:checked) .zug-koenig .zug-punkt,
+.figuren-sektion:has(#figur-springer:checked) .zug-springer .zug-punkt,
+.figuren-sektion:has(#figur-bauer:checked) .zug-bauer .zug-punkt {
   display: block;
 }
 
 /* Schlagziel-Markierung: helles Feld = Dunkelrot (7.5:1), dunkles Feld = Hellrot (4.16:1) */
-#figur-turm:checked ~ .figuren-buehne .feld-hell.ziel-turm,
-#figur-laeufer:checked ~ .figuren-buehne .feld-hell.ziel-laeufer,
-#figur-dame:checked ~ .figuren-buehne .feld-hell.ziel-dame,
-#figur-koenig:checked ~ .figuren-buehne .feld-hell.ziel-koenig,
-#figur-springer:checked ~ .figuren-buehne .feld-hell.ziel-springer,
-#figur-bauer:checked ~ .figuren-buehne .feld-hell.ziel-bauer {
+.figuren-sektion:has(#figur-turm:checked) .feld-hell.ziel-turm,
+.figuren-sektion:has(#figur-laeufer:checked) .feld-hell.ziel-laeufer,
+.figuren-sektion:has(#figur-dame:checked) .feld-hell.ziel-dame,
+.figuren-sektion:has(#figur-koenig:checked) .feld-hell.ziel-koenig,
+.figuren-sektion:has(#figur-springer:checked) .feld-hell.ziel-springer,
+.figuren-sektion:has(#figur-bauer:checked) .feld-hell.ziel-bauer {
   box-shadow: inset 0 0 0 3px var(--farbe-rot);
 }
 
-#figur-turm:checked ~ .figuren-buehne .feld-dunkel.ziel-turm,
-#figur-laeufer:checked ~ .figuren-buehne .feld-dunkel.ziel-laeufer,
-#figur-dame:checked ~ .figuren-buehne .feld-dunkel.ziel-dame,
-#figur-koenig:checked ~ .figuren-buehne .feld-dunkel.ziel-koenig,
-#figur-springer:checked ~ .figuren-buehne .feld-dunkel.ziel-springer,
-#figur-bauer:checked ~ .figuren-buehne .feld-dunkel.ziel-bauer {
+.figuren-sektion:has(#figur-turm:checked) .feld-dunkel.ziel-turm,
+.figuren-sektion:has(#figur-laeufer:checked) .feld-dunkel.ziel-laeufer,
+.figuren-sektion:has(#figur-dame:checked) .feld-dunkel.ziel-dame,
+.figuren-sektion:has(#figur-koenig:checked) .feld-dunkel.ziel-koenig,
+.figuren-sektion:has(#figur-springer:checked) .feld-dunkel.ziel-springer,
+.figuren-sektion:has(#figur-bauer:checked) .feld-dunkel.ziel-bauer {
   box-shadow: inset 0 0 0 3px var(--farbe-rot-kontrast);
 }
 
-#figur-turm:checked ~ .figuren-buehne .ziel-turm .ziel-gegner,
-#figur-laeufer:checked ~ .figuren-buehne .ziel-laeufer .ziel-gegner,
-#figur-dame:checked ~ .figuren-buehne .ziel-dame .ziel-gegner,
-#figur-koenig:checked ~ .figuren-buehne .ziel-koenig .ziel-gegner,
-#figur-springer:checked ~ .figuren-buehne .ziel-springer .ziel-gegner,
-#figur-bauer:checked ~ .figuren-buehne .ziel-bauer .ziel-gegner {
+.figuren-sektion:has(#figur-turm:checked) .ziel-turm .ziel-gegner,
+.figuren-sektion:has(#figur-laeufer:checked) .ziel-laeufer .ziel-gegner,
+.figuren-sektion:has(#figur-dame:checked) .ziel-dame .ziel-gegner,
+.figuren-sektion:has(#figur-koenig:checked) .ziel-koenig .ziel-gegner,
+.figuren-sektion:has(#figur-springer:checked) .ziel-springer .ziel-gegner,
+.figuren-sektion:has(#figur-bauer:checked) .ziel-bauer .ziel-gegner {
   display: grid;
   place-items: center;
 }
@@ -1492,12 +1598,12 @@
   background-color: var(--farbe-rot-hell);
 }
 
-#figur-koenig:checked ~ .figuren-buehne .brett-reset-btn,
-#figur-dame:checked ~ .figuren-buehne .brett-reset-btn,
-#figur-turm:checked ~ .figuren-buehne .brett-reset-btn,
-#figur-laeufer:checked ~ .figuren-buehne .brett-reset-btn,
-#figur-springer:checked ~ .figuren-buehne .brett-reset-btn,
-#figur-bauer:checked ~ .figuren-buehne .brett-reset-btn {
+.figuren-sektion:has(#figur-koenig:checked) .brett-reset-btn,
+.figuren-sektion:has(#figur-dame:checked) .brett-reset-btn,
+.figuren-sektion:has(#figur-turm:checked) .brett-reset-btn,
+.figuren-sektion:has(#figur-laeufer:checked) .brett-reset-btn,
+.figuren-sektion:has(#figur-springer:checked) .brett-reset-btn,
+.figuren-sektion:has(#figur-bauer:checked) .brett-reset-btn {
   visibility: visible;
   opacity: 1;
   pointer-events: auto;
@@ -1530,25 +1636,25 @@
   color: var(--theme-text);
 }
 
-#figur-koenig:checked ~ .figuren-buehne label[for="figur-koenig"].schnellwahl-chip,
-#figur-dame:checked ~ .figuren-buehne label[for="figur-dame"].schnellwahl-chip,
-#figur-turm:checked ~ .figuren-buehne label[for="figur-turm"].schnellwahl-chip,
-#figur-laeufer:checked ~ .figuren-buehne label[for="figur-laeufer"].schnellwahl-chip,
-#figur-springer:checked ~ .figuren-buehne label[for="figur-springer"].schnellwahl-chip,
-#figur-bauer:checked ~ .figuren-buehne label[for="figur-bauer"].schnellwahl-chip {
+.figuren-sektion:has(#figur-koenig:checked) label[for="figur-koenig"].schnellwahl-chip,
+.figuren-sektion:has(#figur-dame:checked) label[for="figur-dame"].schnellwahl-chip,
+.figuren-sektion:has(#figur-turm:checked) label[for="figur-turm"].schnellwahl-chip,
+.figuren-sektion:has(#figur-laeufer:checked) label[for="figur-laeufer"].schnellwahl-chip,
+.figuren-sektion:has(#figur-springer:checked) label[for="figur-springer"].schnellwahl-chip,
+.figuren-sektion:has(#figur-bauer:checked) label[for="figur-bauer"].schnellwahl-chip {
   background-color: var(--farbe-rot);
   border-color: var(--farbe-rot);
   color: var(--farbe-weiss);
 }
 
-#figur-koenig:focus-visible ~ .figuren-buehne label[for="figur-koenig"].schnellwahl-chip,
-#figur-dame:focus-visible ~ .figuren-buehne label[for="figur-dame"].schnellwahl-chip,
-#figur-turm:focus-visible ~ .figuren-buehne label[for="figur-turm"].schnellwahl-chip,
-#figur-laeufer:focus-visible ~ .figuren-buehne label[for="figur-laeufer"].schnellwahl-chip,
-#figur-springer:focus-visible ~ .figuren-buehne label[for="figur-springer"].schnellwahl-chip,
-#figur-bauer:focus-visible ~ .figuren-buehne label[for="figur-bauer"].schnellwahl-chip,
-#figur-start:focus-visible ~ .figuren-buehne .schachbrett,
-#figur-start:focus-visible ~ .figuren-buehne .brett-reset-btn {
+.figuren-sektion:has(#figur-koenig:focus-visible) label[for="figur-koenig"].schnellwahl-chip,
+.figuren-sektion:has(#figur-dame:focus-visible) label[for="figur-dame"].schnellwahl-chip,
+.figuren-sektion:has(#figur-turm:focus-visible) label[for="figur-turm"].schnellwahl-chip,
+.figuren-sektion:has(#figur-laeufer:focus-visible) label[for="figur-laeufer"].schnellwahl-chip,
+.figuren-sektion:has(#figur-springer:focus-visible) label[for="figur-springer"].schnellwahl-chip,
+.figuren-sektion:has(#figur-bauer:focus-visible) label[for="figur-bauer"].schnellwahl-chip,
+.figuren-sektion:has(#figur-start:focus-visible) .schachbrett,
+.figuren-sektion:has(#figur-start:focus-visible) .brett-reset-btn {
   outline: 2px solid var(--theme-akzent-kontrast);
   outline-offset: 3px;
 }
@@ -1563,13 +1669,13 @@
   gap: 1rem;
 }
 
-#figur-start:checked ~ .figuren-buehne .info-start,
-#figur-koenig:checked ~ .figuren-buehne .info-koenig,
-#figur-dame:checked ~ .figuren-buehne .info-dame,
-#figur-turm:checked ~ .figuren-buehne .info-turm,
-#figur-laeufer:checked ~ .figuren-buehne .info-laeufer,
-#figur-springer:checked ~ .figuren-buehne .info-springer,
-#figur-bauer:checked ~ .figuren-buehne .info-bauer {
+.figuren-sektion:has(#figur-start:checked) .info-start,
+.figuren-sektion:has(#figur-koenig:checked) .info-koenig,
+.figuren-sektion:has(#figur-dame:checked) .info-dame,
+.figuren-sektion:has(#figur-turm:checked) .info-turm,
+.figuren-sektion:has(#figur-laeufer:checked) .info-laeufer,
+.figuren-sektion:has(#figur-springer:checked) .info-springer,
+.figuren-sektion:has(#figur-bauer:checked) .info-bauer {
   display: grid;
 }
 
@@ -1612,7 +1718,12 @@
   gap: 0.45rem;
 }
 
-/* Bereich 2: Regeln-Karussell (CSS-only) */
+/* Bereich 2: Regeln-Karussell – alle 4 Slides sind ausgeblendet; nur die
+   zum gewählten Radio-Button (#regel-1 bis #regel-4) passende Slide wird auf display: grid geschaltet. */
+.regeln-karussell {
+  position: relative;
+}
+
 .regel-slide {
   display: none;
   grid-template-columns: minmax(250px, 340px) minmax(0, 1fr);
@@ -1624,17 +1735,17 @@
   background-color: var(--theme-oberflaeche);
 }
 
-#regel-1:checked ~ .regeln-karussell .slide-1,
-#regel-2:checked ~ .regeln-karussell .slide-2,
-#regel-3:checked ~ .regeln-karussell .slide-3,
-#regel-4:checked ~ .regeln-karussell .slide-4 {
+.regeln-sektion:has(#regel-1:checked) .slide-1,
+.regeln-sektion:has(#regel-2:checked) .slide-2,
+.regeln-sektion:has(#regel-3:checked) .slide-3,
+.regeln-sektion:has(#regel-4:checked) .slide-4 {
   display: grid;
 }
 
-#regel-1:focus-visible ~ .regeln-karussell,
-#regel-2:focus-visible ~ .regeln-karussell,
-#regel-3:focus-visible ~ .regeln-karussell,
-#regel-4:focus-visible ~ .regeln-karussell {
+.regeln-sektion:has(#regel-1:focus-visible) .regeln-karussell,
+.regeln-sektion:has(#regel-2:focus-visible) .regeln-karussell,
+.regeln-sektion:has(#regel-3:focus-visible) .regeln-karussell,
+.regeln-sektion:has(#regel-4:focus-visible) .regeln-karussell {
   outline: 2px solid var(--theme-akzent-kontrast);
   outline-offset: 4px;
   border-radius: 0.75rem;
@@ -1682,7 +1793,7 @@
   display: grid;
   place-items: center;
   aspect-ratio: 1 / 1;
-  font-size: 2rem;
+  font-size: clamp(1.25rem, 5vw, 2rem);
   line-height: 1;
 }
 

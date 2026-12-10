@@ -10,14 +10,14 @@
 
 | Merkmal | Beschreibung |
 |---|---|
-| Wer (Alter, Beruf, Lebenssituation) | Duale Studierende der DHBW Heidenheim (18–26 Jahre, z. B. Wirtschaftsinformatik, BWL, Data Science & KI), im regelmäßigen Wechsel zwischen Theorie- und Praxisphase. |
+| Wer (Alter, Beruf, Lebenssituation) | Duale Studierende der DHBW Heidenheim (18–26 Jahre) während ihrer Theoriephasen am Campus. |
 | Problem oder Bedürfnis | Wunsch nach einem analytischen, aber unkomplizierten Ausgleich nach den Vorlesungen, sozialer Vernetzung über Studiengänge hinweg sowie regelmäßigem Vergleich in Blitz- und Schnellschachpartien. |
-| Kontext (wann, wo, wie viel Zeit) | Nach Vorlesungsschluss am Campus Heidenheim (mittwochs ab 18:00 Uhr in Raum A4.14 – am Brett oder am eigenen Laptop) oder unterwegs in der Bahn zwischen Praxisunternehmen und Hochschule; wenig Zeit, möchte Informationen in unter 30 Sekunden erfassen. |
+| Kontext (wann, wo, wie viel Zeit) | Nach Vorlesungsschluss am Campus Heidenheim oder unterwegs in der Bahn während der Theoriephase – wenig Zeit, möchte Informationen in unter 30 Sekunden erfassen. |
 | Wichtigstes Gerät | Gleichwertig **Smartphone** (unterwegs/schnelles Nachsehen von Terminen und Raum) und **Laptop** (im Hörsaal/Wohnheim für Rangliste, Regelbrett, Anmeldung sowie zur digitalen Teilnahme an den Schachabenden). |
-| Was überzeugt (Preis, Qualität, Tempo, Vertrauen …) | Niedrigschwelliger Einstieg („ohne Anmeldung vorbeikommen“), freie Wahl zwischen 16 Turnierbrettern vor Ort und digitalem Spiel am Laptop, konkrete Campus-Verortung (Raum A4.14, DHBW-Kurse), sportlicher Anreiz durch Elo-Rangliste, schnelle Ladezeit (0 % JS, schlanke Assets) und persönliche Ansprechpersonen. |
+| Was überzeugt (Preis, Qualität, Tempo, Vertrauen …) | Niedrigschwelliger Einstieg („ohne Anmeldung vorbeikommen“), freie Wahl zwischen 16 Turnierbrettern vor Ort und digitalem Spiel am Laptop, konkrete Campus-Verortung (Raum A4.14, DHBW-Kurse), sportlicher Anreiz durch Elo-Rangliste, schnelle Ladezeit (schlanke Assets) und persönliche Ansprechpersonen. |
 | Schlagwörter (Begriffe, nach denen die Zielgruppe sucht) | *DHBW Heidenheim Schachclub*, *Schach Campus Heidenheim*, *Schnellschach Turnier Studenten*, *Blitz Elo DHBW*, *Schach lernen Regeln*, *Freizeitangebot DHBW Heidenheim*. |
 
-**ICP in einem Satz:** Das DHBW-Schachportal richtet sich an analytische, technikaffine Studierende der DHBW Heidenheim (18–26 Jahre) zwischen Theorie- und Praxisphase, die einen unkomplizierten Ausgleich nach der Vorlesung suchen und Wert auf schnelle Orientierung, faire Spielstärke-Transparenz (Elo-Rangliste) sowie eine kollegiale Campus-Community legen.
+**ICP in einem Satz:** Das DHBW-Schachportal richtet sich an analytische, technikaffine Studierende der DHBW Heidenheim (18–26 Jahre) während ihrer Theoriephasen, die einen unkomplizierten Ausgleich nach der Vorlesung suchen und Wert auf schnelle Orientierung, faire Spielstärke-Transparenz (Elo-Rangliste) sowie eine kollegiale Campus-Community legen.
 
 ## Entscheidungen aus dem ICP
 
@@ -26,7 +26,7 @@ Jede Entscheidung braucht eine Begründung aus dem ICP. Fehlt sie, ist das ICP z
 | Frage | Entscheidung | Begründung aus dem ICP |
 |---|---|---|
 | Gestaltung (hell oder dunkel, ruhig oder kräftig) | Dunkler Standardmodus (`#2f2e2b` / `#242321`) mit DHBW-inspiriertem Dunkelrot (`#8b0000`) und manueller sowie automatischer Light-Mode-Umschaltung (`light-dark()`). | Technikaffine Studierende arbeiten häufig im Dark Mode am Laptop/Smartphone; gleichzeitig garantiert die Light-Mode-Option gute Lesbarkeit bei Tageslicht (z. B. unterwegs auf dem Campus oder im Zug). |
-| Erster Inhalt der Startseite | Großes, atmosphärisches Titelbild eines Schachbretts oben, direkt gefolgt von Einleitung, Treffpunkt-Badge („Mittwochs ab 18:00 Uhr · Raum A4.14 · am Brett oder Laptop“), den 4 Bereichskacheln und einem einzigen klaren CTA („Jetzt anmelden“) am Seitenende. | Visueller Einstieg weckt sofort Interesse am Schachspiel; die direkt darunter platzierte Einleitung beantwortet ohne Ablenkung alle Kernfragen und führt strukturiert zur Anmeldung. |
+| Erster Inhalt der Startseite | Großes, atmosphärisches Titelbild eines Schachbretts oben, direkt gefolgt von Einleitung, Treffpunkt-Badge („Treffpunkt (nur Theoriephasen): Mittwochs ab 18:00 Uhr · Raum A4.14 · ohne Anmeldung · am Brett oder Laptop“), den 4 Bereichskacheln und einem einzigen klaren CTA („Jetzt anmelden“) am Seitenende. | Visueller Einstieg weckt sofort Interesse am Schachspiel; die direkt darunter platzierte Einleitung beantwortet ohne Ablenkung alle Kernfragen und führt strukturiert zur Anmeldung. |
 | Ansprache (du oder Sie) | Durchgehend kollegiales **„Du“** mit schachspezifischer Fachsprache (z. B. *10+5 Schnellschach*, *Schweizer System*, *Sizilianische Verteidigung*). | Studierende kommunizieren untereinander auf Augenhöhe; ein steifes „Sie“ würde wie eine formelle Behörde wirken und die Einstiegshürde erhöhen. |
 | Zuerst gestaltetes Gerät | Responsive Auslegung von **320 px (Smartphone)** bis **1920 px (Desktop)** mit einspaltigen Karten/Menüs mobil und zweispaltigen Rastern/Sidebar am Laptop. | Unterwegs werden Termine und Raumnummern auf dem Smartphone geprüft; am Laptop analysieren Studierende Ranglisten, spielen am interaktiven Lernbrett und füllen das Anmeldeformular aus. |
 

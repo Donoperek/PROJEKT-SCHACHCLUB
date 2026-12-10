@@ -34,6 +34,7 @@
   max-width: 100%;
 }
 
+/* Beide Logo-Varianten (hell/dunkel) liegen im HTML; CSS blendet je nach Theme das passende ein. */
 .logo .logo-dark {
   display: block;
 }
@@ -76,7 +77,9 @@
   flex-shrink: 0;
 }
 
-/* ==================== CSS-only Theme-Schalter ==================== */
+/* ==================== Theme-Schalter ==================== */
+/* #theme-toggle ist eine unsichtbare Checkbox; der Nutzer klickt auf das verknüpfte
+   <label class="header-theme-btn">. */
 
 .header-theme-wrap {
   position: relative;
@@ -101,6 +104,8 @@
   background-color: var(--theme-oberflaeche-hover);
 }
 
+/* Der Nachbar-Selektor (+) überträgt den Tastatur-Fokusring von der unsichtbaren Checkbox
+   direkt auf den sichtbaren Button dahinter. */
 #theme-toggle:focus-visible + .header-theme-btn {
   outline: 3px solid var(--theme-akzent-kontrast);
   outline-offset: -4px;
@@ -163,7 +168,20 @@
   }
 }
 
+/* Fallback für ältere Browser ohne light-dark(): dunkles Logo erzwingen, nicht nutzbaren Schalter ausblenden */
+@supports not (color: light-dark(white, black)) {
+  .logo .logo-dark {
+    display: block;
+  }
+
+  .logo .logo-light,
+  .header-theme-wrap {
+    display: none;
+  }
+}
+
 /* ==================== Navigation ==================== */
+/* Natives HTML5-Klappmenü über <details class="site-menu"> und <summary>. */
 
 .site-menu {
   position: relative;
@@ -204,6 +222,7 @@
   background-color: var(--farbe-rot-dunkel);
 }
 
+/* Blendet den kleinen Standard-Aufklapp-Pfeil des Browsers beim <summary> aus. */
 .site-menu summary::-webkit-details-marker {
   display: none;
 }
@@ -294,6 +313,7 @@
   color: var(--theme-text-gedaempft);
 }
 
+/* Markiert per :has() die aktuell gewählte Sprache über ihren Radio-Button (#lang-de / #lang-en). */
 :root:has(#lang-de:checked) .sprache-de,
 :root:has(#lang-en:checked) .sprache-en {
   color: var(--theme-akzent-kontrast);
@@ -319,6 +339,7 @@
   text-align: center;
 }
 
+/* Sobald Englisch (#lang-en) gewählt ist, wird der Hinweisbanner unter dem Header sichtbar. */
 :root:has(#lang-en:checked) .sprache-hinweis {
   display: block;
 }
@@ -481,6 +502,8 @@
     font-size: 0.78rem;
   }
 
+  /* Auf schmalen Smartphones werden "Deutsch / English" optisch ausgeblendet (für Screenreader
+     aber weiter lesbar) und stattdessen "DE / EN" (.sprache-kurz) angezeigt. */
   .sprache-voll {
     position: absolute;
     width: 1px;

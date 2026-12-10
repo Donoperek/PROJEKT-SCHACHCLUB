@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Über den Schachclub HDH an der DHBW Heidenheim: Gemeinschaft für alle Spielstärken, Trainingsformat am Brett oder Laptop und Spielbetrieb in der Theoriephase.">
 
-    <title>Über uns | DHBW Schachclub</title>
+    <title>Über uns | Schachclub HDH</title>
 
     <link rel="stylesheet" href="../css/style.css">
 </head>
@@ -50,7 +51,7 @@
                     </svg>
                     <span>Menü</span>
                 </summary>
-                <nav aria-label="Hauptnavigation">
+                <nav aria-label="Hauptmenü">
                     <ul class="nav-list">
                         <li><a href="../index.html">Startseite</a></li>
                         <li><a href="ueber-uns.html" aria-current="page">Über uns</a></li>
@@ -85,7 +86,7 @@
     <main id="inhalt">
         <section class="ueber-uns-seite" aria-labelledby="ueber-uns-titel">
             <header class="seiten-kopf">
-                <p class="seiten-kicker">DHBW Schachclub</p>
+                <p class="seiten-kicker">Schachclub HDH</p>
                 <h1 id="ueber-uns-titel" class="seiten-titel">Über uns</h1>
                 <p class="seiten-einleitung">
                     Wir sind die Schach-Community der DHBW Heidenheim: Studierende aus
@@ -94,23 +95,19 @@
                 </p>
             </header>
 
-            <!-- Reihe 1: Grafik links, Text rechts -->
+            <!-- Reihe 1: Foto links, Text rechts -->
             <article class="ueber-uns-reihe">
                 <figure class="ueber-uns-bild">
-                    <span class="ueber-uns-grafik-kicker">Mittwochs · 18:00 Uhr · Raum A4.14</span>
-                    <svg class="ueber-uns-svg" viewBox="0 0 320 140" role="img" aria-label="Digitale Schachuhr mit 10+5-Bedenkzeit beim Trainingsabend">
-                        <rect x="35" y="14" width="70" height="10" rx="4" fill="#8b0000"/>
-                        <rect x="215" y="18" width="70" height="6" rx="3" fill="#64748b"/>
-                        <rect x="20" y="24" width="280" height="96" rx="12" fill="#1c1b19" stroke="#3a3936" stroke-width="2"/>
-                        <rect x="34" y="38" width="112" height="54" rx="6" fill="#292725" stroke="#8b0000" stroke-width="1.5"/>
-                        <rect x="174" y="38" width="112" height="54" rx="6" fill="#292725" stroke="#3a3936" stroke-width="1.5"/>
-                        <text x="90" y="73" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="26" font-weight="700">10:00</text>
-                        <text x="230" y="73" text-anchor="middle" fill="#d7e0ed" font-family="monospace" font-size="26" font-weight="700">10:00</text>
-                        <circle cx="160" cy="65" r="11" fill="#8b0000"/>
-                        <text x="160" y="69" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">10+5</text>
-                        <text x="160" y="108" text-anchor="middle" fill="#f5a900" font-size="11" font-weight="700">DHBW SCHACHCLUB · A4.14</text>
-                    </svg>
-                    <figcaption class="ueber-uns-grafik-unterschrift">16 Turnierbretter &amp; digitale Schachuhren vor Ort</figcaption>
+                    <span class="ueber-uns-grafik-kicker">Theoriephasen · Mittwochs · 18:00 Uhr · A4.14</span>
+                    <!-- srcset: Der Browser lädt je nach Bildschirmbreite und Pixeldichte nur die passende Bildgröße -->
+                    <img
+                        src="../assets/img/ueber-uns/training-fenster-600.jpg"
+                        srcset="../assets/img/ueber-uns/training-fenster-600.jpg 600w,
+                                ../assets/img/ueber-uns/training-fenster-1200.jpg 1200w"
+                        sizes="(max-width: 768px) calc(100vw - 5rem), 460px"
+                        alt="Zwei Studierende spielen am Fenster eine Partie Schach, im Hintergrund liegt Heidenheim"
+                        width="1200" height="800" class="ueber-uns-foto" decoding="async">
+                    <figcaption class="ueber-uns-grafik-unterschrift">Konzentrierte Partie mit Blick über Heidenheim</figcaption>
                 </figure>
                 <div class="ueber-uns-text">
                     <h2>Schach nach der Vorlesung</h2>
@@ -119,13 +116,13 @@
                         bei uns steht der Spaß am Spiel im Mittelpunkt. Vor Ort stehen 16 Turnierbretter mit
                         Uhren als Option bereit – wer lieber digital bleiben möchte, kann genauso gut am eigenen
                         Laptop mitspielen. Du brauchst weder Vereinsspieler-Erfahrung noch eine feste Elo-Zahl,
-                        um mittwochs ab 18:00 Uhr in Raum A4.14 einzusteigen.
+                        um während der Theoriephasen mittwochs ab 18:00 Uhr in Raum A4.14 einzusteigen.
                     </p>
                     <a href="termine.html" class="ueber-uns-link">Trainingszeiten ansehen</a>
                 </div>
             </article>
 
-            <!-- Reihe 2: Text links, Grafik rechts -->
+            <!-- Reihe 2: Text links, Foto rechts -->
             <article class="ueber-uns-reihe ueber-uns-reihe-umgekehrt">
                 <div class="ueber-uns-text">
                     <h2>Von Einsteigern bis Turnierspieler</h2>
@@ -138,54 +135,28 @@
                 </div>
                 <figure class="ueber-uns-bild">
                     <span class="ueber-uns-grafik-kicker">Eröffnungs- &amp; Partieanalyse</span>
-                    <svg class="ueber-uns-svg" viewBox="0 0 320 140" role="img" aria-label="Analysebrett der Sizilianischen Verteidigung 1. e4 c5">
-                        <rect x="20" y="12" width="116" height="116" rx="8" fill="#1c1b19" stroke="#3a3936" stroke-width="2"/>
-                        <rect x="26" y="18" width="26" height="26" fill="#d7e0ed"/>
-                        <rect x="52" y="18" width="26" height="26" fill="#3a3936"/>
-                        <rect x="78" y="18" width="26" height="26" fill="#d7e0ed"/>
-                        <rect x="104" y="18" width="26" height="26" fill="#3a3936"/>
-                        <rect x="26" y="44" width="26" height="26" fill="#3a3936"/>
-                        <rect x="52" y="44" width="26" height="26" fill="#8b0000"/>
-                        <rect x="78" y="44" width="26" height="26" fill="#3a3936"/>
-                        <rect x="104" y="44" width="26" height="26" fill="#d7e0ed"/>
-                        <rect x="26" y="70" width="26" height="26" fill="#d7e0ed"/>
-                        <rect x="52" y="70" width="26" height="26" fill="#3a3936"/>
-                        <rect x="78" y="70" width="26" height="26" fill="#8b0000"/>
-                        <rect x="104" y="70" width="26" height="26" fill="#3a3936"/>
-                        <rect x="26" y="96" width="26" height="26" fill="#3a3936"/>
-                        <rect x="52" y="96" width="26" height="26" fill="#d7e0ed"/>
-                        <rect x="78" y="96" width="26" height="26" fill="#3a3936"/>
-                        <rect x="104" y="96" width="26" height="26" fill="#d7e0ed"/>
-                        <circle cx="65" cy="57" r="8" fill="#1c1b19" stroke="#ffffff" stroke-width="1.5"/>
-                        <circle cx="91" cy="83" r="8" fill="#ffffff" stroke-width="1.5" stroke="#1c1b19"/>
-                        <path d="M117 109 L96 62" stroke="#f5a900" stroke-width="3" stroke-linecap="round"/>
-                        <circle cx="96" cy="62" r="4" fill="#f5a900"/>
-                        <rect x="152" y="22" width="148" height="96" rx="8" fill="#1c1b19" stroke="#3a3936" stroke-width="1.5"/>
-                        <text x="166" y="46" fill="#f5a900" font-size="11" font-weight="700">1. e4 c5</text>
-                        <text x="166" y="66" fill="#ffffff" font-size="12" font-weight="700">Sizilianisch</text>
-                        <text x="166" y="86" fill="#d7e0ed" font-size="10">2. Sf3 d6  3. d4 cxd4</text>
-                        <text x="166" y="104" fill="#10b981" font-size="10" font-weight="700">▲ Zentrumskontrolle</text>
-                    </svg>
+                    <img
+                        src="../assets/img/ueber-uns/analyse-jeremy-600.jpg"
+                        srcset="../assets/img/ueber-uns/analyse-jeremy-600.jpg 600w,
+                                ../assets/img/ueber-uns/analyse-jeremy-1200.jpg 1200w"
+                        sizes="(max-width: 768px) calc(100vw - 5rem), 460px"
+                        alt="Jeremy sitzt vor einem Schachbrett in Grundstellung und erklärt gestikulierend eine Eröffnungsidee"
+                        width="1200" height="800" class="ueber-uns-foto" loading="lazy" decoding="async">
                     <figcaption class="ueber-uns-grafik-unterschrift">Taktikmotive, Eröffnungen &amp; gemeinsame Auswertung</figcaption>
                 </figure>
             </article>
 
-            <!-- Reihe 3: Grafik links, Text rechts -->
+            <!-- Reihe 3: Foto links, Text rechts -->
             <article class="ueber-uns-reihe">
                 <figure class="ueber-uns-bild">
-                    <span class="ueber-uns-grafik-kicker">Schweizer System · Standort-Match</span>
-                    <svg class="ueber-uns-svg" viewBox="0 0 320 140" role="img" aria-label="Turnierpokal und Standortvergleich Heidenheim gegen Stuttgart">
-                        <rect x="22" y="34" width="92" height="72" rx="10" fill="#1c1b19" stroke="#8b0000" stroke-width="2"/>
-                        <text x="68" y="65" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">DHBW HDH</text>
-                        <text x="68" y="86" text-anchor="middle" fill="#f5a900" font-size="11" font-weight="700">Heimteam</text>
-                        <path d="M144 36 h32 v22 c0 10 -7 18 -16 18 s-16 -8 -16 -18 z" fill="#f5a900"/>
-                        <rect x="155" y="76" width="10" height="16" fill="#f5a900"/>
-                        <rect x="144" y="92" width="32" height="8" rx="3" fill="#d96512"/>
-                        <text x="160" y="118" text-anchor="middle" fill="#d7e0ed" font-size="10" font-weight="700">VS.</text>
-                        <rect x="206" y="34" width="92" height="72" rx="10" fill="#1c1b19" stroke="#3a3936" stroke-width="2"/>
-                        <text x="252" y="65" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700">DHBW S</text>
-                        <text x="252" y="86" text-anchor="middle" fill="#d7e0ed" font-size="11" font-weight="600">Stuttgart</text>
-                    </svg>
+                    <span class="ueber-uns-grafik-kicker">Clubabend · Gemeinschaft</span>
+                    <img
+                        src="../assets/img/ueber-uns/gemeinschaft-partie-600.jpg"
+                        srcset="../assets/img/ueber-uns/gemeinschaft-partie-600.jpg 600w,
+                                ../assets/img/ueber-uns/gemeinschaft-partie-1200.jpg 1200w"
+                        sizes="(max-width: 768px) calc(100vw - 5rem), 460px"
+                        alt="Drei Studierende an einem Tisch: Zwei spielen eine Partie, der dritte verfolgt das Brett aufmerksam"
+                        width="1200" height="800" class="ueber-uns-foto" loading="lazy" decoding="async">
                     <figcaption class="ueber-uns-grafik-unterschrift">Semester-Openings, Blitzturniere &amp; Hochschulliga</figcaption>
                 </figure>
                 <div class="ueber-uns-text">
@@ -198,12 +169,53 @@
                     <a href="anmeldung.html" class="ueber-uns-link">Zur Anmeldung &amp; Community</a>
                 </div>
             </article>
+
+            <!-- Galerie: weitere Eindrücke vom Clubabend -->
+            <section class="ueber-uns-galerie" aria-labelledby="galerie-titel">
+                <h2 id="galerie-titel">Eindrücke vom Clubabend</h2>
+                <p class="galerie-einleitung">
+                    Ein paar Momente aus unseren Treffen an der DHBW Heidenheim – so sieht Schach nach der
+                    Vorlesung bei uns aus.
+                </p>
+                <div class="galerie-raster">
+                    <figure class="galerie-bild">
+                        <img
+                            src="../assets/img/ueber-uns/galerie-draufsicht-480.jpg"
+                            srcset="../assets/img/ueber-uns/galerie-draufsicht-480.jpg 480w,
+                                    ../assets/img/ueber-uns/galerie-draufsicht-960.jpg 960w"
+                            sizes="(max-width: 768px) calc(100vw - 2rem), 340px"
+                            alt="Blick von schräg oben auf eine laufende Partie: Ein Spieler zieht eine Figur, sein Gegenüber beobachtet das Brett"
+                            width="960" height="640" loading="lazy" decoding="async">
+                        <figcaption>Mitten in der Partie</figcaption>
+                    </figure>
+                    <figure class="galerie-bild">
+                        <img
+                            src="../assets/img/ueber-uns/galerie-kiebitzen-480.jpg"
+                            srcset="../assets/img/ueber-uns/galerie-kiebitzen-480.jpg 480w,
+                                    ../assets/img/ueber-uns/galerie-kiebitzen-960.jpg 960w"
+                            sizes="(max-width: 768px) calc(100vw - 2rem), 340px"
+                            alt="Zwei Studierende spielen am Fenster Schach, ein dritter sitzt daneben und schaut zu"
+                            width="960" height="640" loading="lazy" decoding="async">
+                        <figcaption>Kiebitzen ausdrücklich erlaubt</figcaption>
+                    </figure>
+                    <figure class="galerie-bild">
+                        <img
+                            src="../assets/img/ueber-uns/galerie-konzentration-480.jpg"
+                            srcset="../assets/img/ueber-uns/galerie-konzentration-480.jpg 480w,
+                                    ../assets/img/ueber-uns/galerie-konzentration-960.jpg 960w"
+                            sizes="(max-width: 768px) calc(100vw - 2rem), 340px"
+                            alt="Zwei Spieler sitzen sich am Fenster gegenüber, einer stützt nachdenklich den Kopf in die Hand"
+                            width="960" height="640" loading="lazy" decoding="async">
+                        <figcaption>Volle Konzentration vor dem nächsten Zug</figcaption>
+                    </figure>
+                </div>
+            </section>
         </section>
     </main>
     <footer class="site-footer">
         <p>© 2026 Projektarbeit | Adrian, Jeremy, Nicolas &amp; Nils | DHBW Heidenheim</p>
 
-        <nav aria-label="Footer-Navigation">
+        <nav aria-label="Rechtliches &amp; Kontakt">
             <ul class="footer-links">
                 <li><a href="impressum.html">Impressum</a></li>
                 <li><a href="datenschutz.html">Datenschutz</a></li>

@@ -1,4 +1,6 @@
 /* ==================== Lokale Schriftarten ==================== */
+/* Lädt Montserrat lokal aus assets/fonts/ (kein Google-Fonts-CDN, datenschutzfreundlich);
+   font-display: swap zeigt sofort eine Ersatzschrift an, bis die Datei geladen ist. */
 
 @font-face {
   font-family: "Montserrat";
@@ -25,6 +27,8 @@
 }
 
 /* ==================== Reset & Box-Model ==================== */
+/* border-box rechnet Innenabstand (padding) und Rahmen (border) in width/height ein,
+   damit Elemente auch bei 100%-Breiten nicht seitlich überlaufen. */
 
 *,
 *::before,
@@ -58,7 +62,8 @@
   --farbe-form-remis-bg: #526071;
   --farbe-form-niederlage: #a61b1b;
 
-  /* Theme-Variablen über light-dark() (Standard: Dark Mode) */
+  /* Theme-Variablen über light-dark(hell, dunkel): wählt je nach color-scheme automatisch
+     den ersten Wert (Light Mode) oder den zweiten Wert (Dark Mode; Standard). */
   --theme-hintergrund: light-dark(#f5f4f0, #2f2e2b);
   --theme-oberflaeche: light-dark(#ffffff, #242321);
   --theme-oberflaeche-alt: light-dark(#efede8, #292725);
@@ -84,7 +89,8 @@
   --font-main: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-/* Manuelles Umschalten in den Light Mode bei dunklem System-Standard */
+/* Manuelles Umschalten: :has() prüft am Dokument-Wurzelelement (:root), ob die
+   versteckte Checkbox #theme-toggle im Header angehakt ist, und setzt color-scheme um. */
 :root:has(#theme-toggle:checked) {
   color-scheme: light;
 }
@@ -100,9 +106,10 @@
   }
 }
 
-/* Fallback für ältere Browser ohne CSS light-dark()-Unterstützung */
+/* Fallback für ältere Browser ohne light-dark()-Unterstützung: feste Dark-Mode-Farben */
 @supports not (color: light-dark(white, black)) {
   :root {
+    color-scheme: dark;
     --theme-hintergrund: #2f2e2b;
     --theme-oberflaeche: #242321;
     --theme-oberflaeche-alt: #292725;
@@ -129,10 +136,18 @@
 
 body {
   margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   background-color: var(--theme-hintergrund);
   color: var(--theme-text);
   font-family: var(--font-main);
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+main {
+  flex: 1 0 auto;
+  min-width: 0;
 }
 
 /* ==================== Barrierefreiheit ==================== */
@@ -140,19 +155,22 @@ body {
 /* Der Sprunglink bleibt unsichtbar, ist aber als erster Tab-Stopp erreichbar. */
 .skip-link {
   position: absolute;
-  left: -9999px;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
   padding: 0.7rem 1rem;
+  border-radius: 4px;
   background-color: var(--farbe-rot);
   color: var(--farbe-weiss);
   font-weight: 600;
   text-align: center;
   text-decoration: none;
+  translate: 0 -250%;
 }
 
-.skip-link:focus {
-  position: static;
-  display: block;
-  width: 100%;
+.skip-link:focus,
+.skip-link:focus-visible {
+  translate: none;
 }
 
 .skip-link:focus-visible {

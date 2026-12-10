@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Schach lernen mit dem DHBW Schachclub: interaktives 8×8-Schachbrett mit Zug- und Schlagmustern, kompaktes Regel-Karussell und kuratierte Lernressourcen.">
 
-    <title>Schach lernen | DHBW Schachclub</title>
+    <title>Schach lernen | Schachclub HDH</title>
 
     <link rel="stylesheet" href="../css/style.css">
 </head>
@@ -50,7 +51,7 @@
                     </svg>
                     <span>Menü</span>
                 </summary>
-                <nav aria-label="Hauptnavigation">
+                <nav aria-label="Hauptmenü">
                     <ul class="nav-list">
                         <li><a href="../index.html">Startseite</a></li>
                         <li><a href="ueber-uns.html">Über uns</a></li>
@@ -85,7 +86,7 @@
     <main id="inhalt">
         <section class="lernen-seite" aria-labelledby="lernen-titel">
             <header class="seiten-kopf">
-                <p class="seiten-kicker">DHBW Schachclub</p>
+                <p class="seiten-kicker">Schachclub HDH</p>
                 <h1 id="lernen-titel" class="seiten-titel">Schach lernen</h1>
                 <p class="seiten-einleitung">
                     Lerne die Gangarten aller Figuren direkt am interaktiven Brett kennen, entdecke die
@@ -94,21 +95,28 @@
             </header>
 
             <!-- ==================== Bereich 1: Die Figuren ==================== -->
-            <section aria-labelledby="figuren-titel">
+            <section class="figuren-sektion" aria-labelledby="figuren-titel">
                 <h2 id="figuren-titel" class="lernen-abschnitt-titel">Die Figuren</h2>
-
-                <!-- CSS-only Zustandssteuerung über Radio-Buttons (kein JavaScript) -->
-                <input type="radio" name="schachfigur" id="figur-start" class="visually-hidden" aria-label="Startaufstellung anzeigen" checked>
-                <input type="radio" name="schachfigur" id="figur-koenig" class="visually-hidden" aria-label="König auswählen">
-                <input type="radio" name="schachfigur" id="figur-dame" class="visually-hidden" aria-label="Dame auswählen">
-                <input type="radio" name="schachfigur" id="figur-turm" class="visually-hidden" aria-label="Turm auswählen">
-                <input type="radio" name="schachfigur" id="figur-laeufer" class="visually-hidden" aria-label="Läufer auswählen">
-                <input type="radio" name="schachfigur" id="figur-springer" class="visually-hidden" aria-label="Springer auswählen">
-                <input type="radio" name="schachfigur" id="figur-bauer" class="visually-hidden" aria-label="Bauer auswählen">
 
                 <div class="figuren-buehne">
                     <!-- Linke Spalte: CSS-Grid 8x8 Schachbrett + Legende + Schnellwahl -->
                     <div class="brett-spalte">
+                        <!-- Zustandssteuerung im semantischen <fieldset>:
+                             CSS reagiert über .figuren-sektion:has(#figur-...:checked) auf die Auswahl
+                             und schaltet Brett, Zugfelder, Schlagziele, Reset-Button und Info-Karten um. -->
+                        <fieldset class="radio-gruppe-versteckt">
+                            <legend class="visually-hidden">Schachfigur für Zugvorschau wählen</legend>
+                            <input type="radio" name="schachfigur" id="figur-start" aria-label="Startaufstellung anzeigen" checked>
+                            <input type="radio" name="schachfigur" id="figur-koenig" aria-label="König auswählen">
+                            <input type="radio" name="schachfigur" id="figur-dame" aria-label="Dame auswählen">
+                            <input type="radio" name="schachfigur" id="figur-turm" aria-label="Turm auswählen">
+                            <input type="radio" name="schachfigur" id="figur-laeufer" aria-label="Läufer auswählen">
+                            <input type="radio" name="schachfigur" id="figur-springer" aria-label="Springer auswählen">
+                            <input type="radio" name="schachfigur" id="figur-bauer" aria-label="Bauer auswählen">
+                        </fieldset>
+
+                        <!-- Jedes der 64 Felder hat Klassen für mögliche Zugpunkte (.zug-*), Schlagziele (.ziel-*)
+                             sowie in der Mitte d4 (.feld-mitte). Klicks auf <label for="figur-..."> schalten die Radio-Buttons um. -->
                         <div class="schachbrett" role="group" aria-label="Interaktives Schachbrett zur Figurenauswahl">
                             <!-- Reihe 8 (Schwarz Grundreihe) -->
                             <div class="brett-feld feld-hell"><label for="figur-turm" class="start-figur figur-schwarz" title="Turm auswählen"><span aria-hidden="true">&#9820;</span></label></div>
@@ -198,6 +206,8 @@
                             <div class="brett-feld feld-hell"><label for="figur-turm" class="start-figur figur-weiss" title="Turm auswählen"><span aria-hidden="true">&#9820;</span></label></div>
                         </div>
 
+                        <!-- Reset-Button (<label for="figur-start">) setzt zurück auf die Startaufstellung;
+                             die Schnellwahl-Chips schalten dieselben Radio-Buttons wie die Figuren auf dem Brett. -->
                         <div class="brett-steuerung">
                             <div class="brett-legende">
                                 <span class="legende-punkt"><span class="legende-marker-zug" aria-hidden="true"></span> Zugfeld</span>
@@ -335,15 +345,19 @@
             </section>
 
             <!-- ==================== Bereich 2: Wichtige Regeln (Karussell mit < >) ==================== -->
-            <section aria-labelledby="regeln-titel">
+            <section class="regeln-sektion" aria-labelledby="regeln-titel">
                 <h2 id="regeln-titel" class="lernen-abschnitt-titel">Wichtige Spielregeln &amp; Taktiken</h2>
 
-                <input type="radio" name="regeln-slide" id="regel-1" class="visually-hidden" aria-label="Regel 1: Schach, Schachmatt und Patt" checked>
-                <input type="radio" name="regeln-slide" id="regel-2" class="visually-hidden" aria-label="Regel 2: Die Rochade">
-                <input type="radio" name="regeln-slide" id="regel-3" class="visually-hidden" aria-label="Regel 3: Bauernumwandlung und En passant">
-                <input type="radio" name="regeln-slide" id="regel-4" class="visually-hidden" aria-label="Regel 4: Die 3 goldenen Eröffnungsregeln">
-
                 <div class="regeln-karussell">
+                    <!-- 4 Radio-Buttons im semantischen <fieldset> steuern per :has(), welche Slide sichtbar ist;
+                         die Pfeile (< / >) sind <label for="regel-...">-Buttons zum endlosen Blättern. -->
+                    <fieldset class="radio-gruppe-versteckt">
+                        <legend class="visually-hidden">Spielregel im Karussell wählen</legend>
+                        <input type="radio" name="regeln-slide" id="regel-1" aria-label="Regel 1: Schach, Schachmatt und Patt" checked>
+                        <input type="radio" name="regeln-slide" id="regel-2" aria-label="Regel 2: Die Rochade">
+                        <input type="radio" name="regeln-slide" id="regel-3" aria-label="Regel 3: Bauernumwandlung und En passant">
+                        <input type="radio" name="regeln-slide" id="regel-4" aria-label="Regel 4: Die 3 goldenen Eröffnungsregeln">
+                    </fieldset>
                     <!-- Slide 1: Schach, Schachmatt & Patt -->
                     <article class="regel-slide slide-1">
                         <div class="regel-visualisierung">
@@ -468,7 +482,7 @@
             <section class="seiten-cta" aria-labelledby="lernen-cta-titel">
                 <div class="seiten-cta-text">
                     <h2 id="lernen-cta-titel">Direkt am Brett ausprobieren?</h2>
-                    <p>Komm mittwochs ab 18:00 Uhr in Raum A4.14 vorbei – Bretter und Uhren warten vor Ort, oder bring einfach deinen Laptop mit.</p>
+                    <p>Komm während der Theoriephasen mittwochs ab 18:00 Uhr in Raum A4.14 vorbei – Bretter und Uhren warten vor Ort, oder bring einfach deinen Laptop mit.</p>
                 </div>
                 <a href="anmeldung.html" class="seiten-cta-btn">Jetzt zum Training anmelden</a>
             </section>
@@ -477,7 +491,7 @@
     <footer class="site-footer">
         <p>© 2026 Projektarbeit | Adrian, Jeremy, Nicolas &amp; Nils | DHBW Heidenheim</p>
 
-        <nav aria-label="Footer-Navigation">
+        <nav aria-label="Rechtliches &amp; Kontakt">
             <ul class="footer-links">
                 <li><a href="impressum.html">Impressum</a></li>
                 <li><a href="datenschutz.html">Datenschutz</a></li>
