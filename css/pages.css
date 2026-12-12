@@ -1227,6 +1227,11 @@
   object-position: top center;
 }
 
+.team-bild img[src$="/jeremy.jpg"] {
+  transform: scale(1.43);
+  transform-origin: center 28%;
+}
+
 .team-info {
   display: grid;
   gap: 0.45rem;
