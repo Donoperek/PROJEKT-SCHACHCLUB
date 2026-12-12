@@ -103,7 +103,7 @@ Direkt am Anfang von `.brett-spalte` liegen im semantischen `<fieldset class="ra
 Die gesamte Sektion trägt die Klasse `.figuren-sektion`. Mit `:has()` prüft CSS auf Ebene der Sektion, welcher Radio-Button aktiv ist (z. B. `.figuren-sektion:has(#figur-springer:checked)`), und kann damit sowohl das Brett (linke Spalte) als auch die Erklärkarte (rechte Spalte) steuern – bei voller Screenreader-Gruppierung über `<fieldset>` + `<legend>`.
 
 ### 3. Was passiert genau beim Klick auf eine Figur? (Beispiel „Springer“)
-Auf den Startfeldern (Reihen 8, 7, 2, 1) liegt jeweils ein `<label for="figur-...">` (z. B. `<label for="figur-springer">`). Auch die 6 Chips in `.figuren-schnellwahl` unter dem Brett sind genau solche `<label>`-Elemente.
+Für jeden Figurentyp gibt es ein einziges Label. Es enthält den Namen in der Schnellwahl und die passenden Symbole in `.start-positionen`. Ein zweites CSS-Raster legt diese Symbole genau auf ihre Startfelder. Ein Klick auf einen der vier Springer oder auf den Text „Springer“ wählt dadurch dasselbe Radiofeld.
 
 Klickt jemand auf einen Springer (oder auf den Chip „Springer“), passiert in genau diesem Moment Folgendes:
 
@@ -112,7 +112,7 @@ Klickt jemand auf einen Springer (oder auf den Chip „Springer“), passiert in
 3. **Mittelpunkt `d4` erscheint:** Das Feld `d4` hat im HTML die Klasse `.feld-mitte`. Sobald eine Einzelfigur aktiv ist, färbt `.figuren-sektion:has(#figur-springer:checked) .feld-mitte` dieses Feld rot ein und schaltet darin `<span class="mitte-figur ist-springer">` auf `display: grid`.
 4. **Zugfelder leuchten auf:** Jedes leere Feld, das der Springer von `d4` aus erreichen darf, trägt im HTML die Klasse `.zug-springer` und enthält einen Punkt `<span class="zug-punkt">`. Die Regel `.figuren-sektion:has(#figur-springer:checked) .zug-springer .zug-punkt { display: block; }` macht genau diese Punkte sichtbar.
 5. **Schlagziele werden markiert:** Das Feld `e6` trägt die Klasse `.ziel-springer` und enthält einen gegnerischen Bauern (`<span class="schlag-ziel ziel-gegner">&#9823;</span>`). Per CSS bekommt das Feld einen roten Innenrahmen (`box-shadow: inset 0 0 0 3px ...`) und der gegnerische Bauer wird eingeblendet.
-6. **Reset-Button wird sichtbar:** Der Button `.brett-reset-btn` ist eigentlich ein `<label for="figur-start">`. Bei einer Einzelfigur wechselt er von `visibility: hidden; opacity: 0;` auf `visibility: visible; opacity: 1;`. Ein Klick darauf hakt wieder `#figur-start` an – alles kehrt zur Startaufstellung zurück.
+6. **Zurück zur Startaufstellung** · Das Label `.brett-reset-btn` bleibt sichtbar. Ein Klick darauf wählt `#figur-start` und stellt die Ausgangsposition wieder her.
 7. **Schnellwahl-Chip & rechte Info-Karte aktualisieren sich:** Der Chip `label[for="figur-springer"].schnellwahl-chip` wird rot markiert, und in der rechten Spalte wird nur `.info-springer` auf `display: grid` geschaltet (alle anderen `.figur-info-karte` bleiben `display: none`).
 
 **Tastaturbedienung:** Springt man mit `Tab` auf die Radio-Gruppe und wählt per Pfeiltasten eine Figur, sorgt `.figuren-sektion:has(#figur-...:focus-visible)` für sichtbare Umrandungen um den aktiven Schnellwahl-Chip bzw. das Brett.
@@ -134,7 +134,7 @@ Klickt jemand auf einen Springer (oder auf den Chip „Springer“), passiert in
      display: grid;
    }
    ```
-4. **Endlos-Blättern mit Pfeilen:** Die Pfeil-Buttons links (`&#10094;`) und rechts (`&#10095;`) sind `<label>`-Elemente. In Slide 1 verweist der linke Pfeil auf `for="regel-4"` und der rechte auf `for="regel-2"`; in Slide 4 verweist der rechte Pfeil wieder auf `for="regel-1"`. So kann man unendlich im Kreis blättern.
+4. **Regelwahl** · Jede Regel hat ein Label mit Nummer und Titel. Im Label liegen außerdem die beiden möglichen Pfeilsymbole. CSS zeigt jeweils nur den Pfeil zur vorherigen und zur nächsten Regel. Nach Regel 4 folgt wieder Regel 1. Per Tastatur wählt man die Regel direkt mit den Pfeiltasten.
 5. **4×4-Mini-Bretter (`.mini-regelbrett`):** Statt Bildern nutzen die Diagramme ein kleines 4×4-CSS-Grid (`grid-template-columns: repeat(4, minmax(0, 1fr))`) mit 16 `<span>`-Zellen, den Klassen `.feld-hell`/`.feld-dunkel` und Unicode-Schachzeichen (`&#9818;` bis `&#9823;`).
 
 ---
@@ -146,7 +146,7 @@ Klickt jemand auf einen Springer (oder auf den Chip „Springer“), passiert in
 1. **Zwei-Tabellen-Switch:** Im `<fieldset class="ranglisten-switch">` liegen `#modus-standard` (`checked`) und `#modus-blitz`. Beide Tabellen-Container (`.rangliste-panel-standard` und `.rangliste-panel-blitz`) sind standardmäßig `display: none`. Das aktive `<label>` wird per `~` rot gefärbt, während `.rangliste-seite:has(#modus-standard:checked) .rangliste-panel-standard` bzw. `:has(#modus-blitz:checked)` das passende Panel einblendet.
 2. **Kein Springen beim Klicken:** Durch `position: relative` auf `.ranglisten-switch` bleiben die versteckten Inputs direkt am Schalter – andernfalls würden Browser beim Anklicken eines Labels nach oben scrollen.
 3. **Stabile Spalten ohne Wackeln:** Beide Tabellen nutzen `table-layout: fixed;` und identische Prozentbreiten für die 6 Spalten (`th:nth-child(1)` bis `th:nth-child(6)`). So springt beim Umschalten zwischen Schnellschach und Blitz keine Spalte hin und her.
-4. **Responsives Tabellen-Scrollen:** Die Tabelle hat `min-width: 900px` und liegt in `<div class="tabelle-scroll">` mit `overflow-x: auto;`. Auf schmalen Handys lässt sich daher nur die Tabelle sauber seitlich wischen, ohne dass die gesamte Webseite überläuft.
+4. **Seitlich scrollen** · Die Tabelle ist mindestens 900 Pixel breit. Der umgebende Bereich nutzt `overflow-x: auto`. Auf schmalen Bildschirmen erreicht Tab den Link „Zur Zeichenerklärung“. Pfeil rechts und links verschieben die Tabelle. Enter springt zur Legende unter der jeweiligen Tabelle.
 5. **Farbenblindheits-sichere Form-Badges (`S / U / N`):** Nach WCAG-Kriterium 1.4.1 darf Farbe nie die einzige Information sein. Neben Grün/Grau/Rot tragen die Kästchen deshalb immer die Buchstaben `S` (Sieg), `U` (Unentschieden) oder `N` (Niederlage) sowie einen beschreibenden `aria-label`-Text für Screenreader.
 
 ---
@@ -158,10 +158,10 @@ Klickt jemand auf einen Springer (oder auf den Chip „Springer“), passiert in
 ### 1. FAQ-Akkordeon (`.faq-liste`)
 Jede Frage auf `pages/anmeldung.html` ist ein natives `<details class="faq-eintrag">` mit `<summary>` als Überschrift. Auf- und Zuklappen übernimmt der Browser automatisch.
 
-### 2. Unverbindlicher Schnupper-Button (`#schnupper-toggle`)
-In `<section class="schnuppern-karte">` liegt direkt am Anfang eine versteckte Checkbox `#schnupper-toggle`.
-- Ein Klick auf `<label for="schnupper-toggle" class="schnuppern-button">` („Infos zum ersten Besuch anzeigen“) hakt die Checkbox an.
-- `#schnupper-toggle:checked ~ .schnupper-bestaetigung { display: grid; }` zeigt die Bestätigungsmeldung an.
+### 2. Hinweise zum ersten Besuch (`#schnupper-toggle`)
+Die sichtbare Checkbox `#schnupper-toggle` steht direkt im Label „Infos zum ersten Besuch anzeigen“.
+- Klick oder Leertaste schaltet die Checkbox um. `aria-controls="besuch-info"` benennt den zugehörigen Bereich.
+- `.schnuppern-karte:has(#schnupper-toggle:checked) .schnupper-bestaetigung` blendet die Informationen mit `display: grid` ein.
 - Erneutes Betätigen desselben Felds blendet den Hinweis wieder aus.
 
 ### 3. Formular-Bestätigung mit Validierung über `:target`
@@ -176,7 +176,7 @@ Da kein Server-Backend angeschlossen ist, laufen die Formulare als statische Vor
 
 ## 9. Funktion 7: Barrierefreiheit (Ziel: WCAG 2.2 AA) & Responsive Design
 
-- **Skip-Link (`.skip-link`):** Steht als allererstes Element im `<body>` jeder Seite. Mit der `Tab`-Taste erscheint er oben auf dem Bildschirm und springt direkt zu `#inhalt` (so müssen Tastaturnutzer nicht jedes Mal durch den gesamten Header tabben).
+- **Sprunglink (`.skip-link`)** · Er steht am Anfang des Headers. Die erste Tab-Taste macht ihn sichtbar. Enter springt zum Hauptinhalt `#inhalt`.
 - **`.visually-hidden`:** Blendet Hilfsinputs (Checkboxen/Radios) oder Zusatztexte optisch aus (`1×1 px` zugeschnitten), belässt sie aber für Screenreader im Dokumentbaum.
 - **Sichtbare Fokus-Ringe (`:focus-visible`):** Zeigen bei Tastaturbedienung klare Umrandungen – auch wenn das eigentliche `<input>` unsichtbar ist (dann wird das zugehörige `<label>` per `+` oder `~` umrandet).
 - **Bewegungsreduktion (`@media (prefers-reduced-motion: reduce)`):** Hat ein Nutzer am Betriebssystem „Bewegung reduzieren“ aktiviert, verkürzt `css/base.css` alle Übergänge auf `0.01ms` und deaktiviert das Anheben von Startseiten-Kacheln.

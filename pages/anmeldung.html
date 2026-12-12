@@ -11,9 +11,8 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
-
     <header class="site-header">
+        <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
         <div class="header-marke">
             <a href="../index.html" class="logo">
                 <img src="../assets/icons/logo_transparent_weiss.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-dark">
@@ -66,8 +65,8 @@
         </div>
     </header>
 
-    <aside class="projekt-hinweis" aria-label="Hinweis zum Projekt">
-        Hinweis: Dies ist ein fiktives Websiteprojekt im Rahmen der
+    <aside class="projekt-hinweis" aria-labelledby="projekt-titel">
+        <strong id="projekt-titel">Projekt-Hinweis:</strong> Dies ist ein fiktives Websiteprojekt im Rahmen der
         Wirtschaftsinformatik-Vorlesung an der DHBW Heidenheim.
     </aside>
 
@@ -123,24 +122,23 @@
 
             <!-- 2. Bereich: Schnuppern? -->
             <section class="anmeldung-block schnuppern-karte" aria-labelledby="schnuppern-titel">
-                <!-- Schnupper-Toggle: Checkbox steht vor .schnupper-bestaetigung; das zugehörige Label öffnet und schließt die Box -->
-                <input type="checkbox" id="schnupper-toggle" class="visually-hidden">
                 <h2 id="schnuppern-titel" class="anmeldung-abschnitt-titel">Erst einmal reinschnuppern?</h2>
                 <p>
                     Dein erster Abend ist kostenlos. Du brauchst keine Anmeldung. Komm einfach vorbei,
                     probier unsere Bretter aus oder spiel digital am eigenen Laptop eine lockere
                     Kennenlern-Partie gegen andere DHBW-Studierende.
                 </p>
-                <div class="schnuppern-aktionen">
-                    <label for="schnupper-toggle" class="schnuppern-button">Infos zum ersten Besuch anzeigen</label>
-                </div>
+                <label class="schnuppern-button" for="schnupper-toggle">
+                    <input type="checkbox" id="schnupper-toggle" aria-controls="besuch-info">
+                    Infos zum ersten Besuch anzeigen
+                </label>
 
-                <div class="anmeldung-bestaetigung schnupper-bestaetigung" role="status">
+                <div id="besuch-info" class="anmeldung-bestaetigung schnupper-bestaetigung" role="status">
                     <p>
                         <strong>Stark, wir freuen uns auf dich!</strong> Du musst nichts weiter ausfüllen –
                         schau einfach beim nächsten Mittwochstraining in der Theoriephase vorbei.
                     </p>
-                    <p>Treffpunkt ist Raum A4.14 um 18 Uhr. Zum Ausblenden erneut auf „Infos zum ersten Besuch anzeigen“ drücken.</p>
+                    <p>Treffpunkt ist Raum A4.14 um 18 Uhr.</p>
                 </div>
             </section>
 
@@ -158,40 +156,43 @@
                         Felder mit <span class="pflichtfeld" aria-hidden="true">*</span> sind Pflichtfelder.
                     </p>
 
-                    <div class="formular-zeile">
-                        <div class="formular-feld">
-                            <label for="anmeldung-name">Name und Kurs <span class="pflichtfeld" aria-hidden="true">*</span></label>
-                            <input
-                                type="text"
-                                id="anmeldung-name"
-                                placeholder="z. B. Max, WWI26"
-                                autocomplete="name"
-                                required
-                            >
+                    <fieldset class="formular-gruppe">
+                        <legend>Kontaktdaten und Anlass</legend>
+                        <div class="formular-zeile">
+                            <div class="formular-feld">
+                                <label for="anmeldung-name">Name und Kurs <span class="pflichtfeld" aria-hidden="true">*</span></label>
+                                <input
+                                    type="text"
+                                    id="anmeldung-name"
+                                    placeholder="z. B. Max, WWI26"
+                                    autocomplete="name"
+                                    required
+                                >
+                            </div>
+
+                            <div class="formular-feld">
+                                <label for="anmeldung-email">E-Mail-Adresse <span class="pflichtfeld" aria-hidden="true">*</span></label>
+                                <input
+                                    type="email"
+                                    id="anmeldung-email"
+                                    placeholder="name@example.org"
+                                    autocomplete="email"
+                                    required
+                                >
+                            </div>
                         </div>
 
                         <div class="formular-feld">
-                            <label for="anmeldung-email">E-Mail-Adresse <span class="pflichtfeld" aria-hidden="true">*</span></label>
-                            <input
-                                type="email"
-                                id="anmeldung-email"
-                                placeholder="name@example.org"
-                                autocomplete="email"
-                                required
-                            >
+                            <label for="anmeldung-zweck">Wofür interessierst du dich? <span class="pflichtfeld" aria-hidden="true">*</span></label>
+                            <select id="anmeldung-zweck" required>
+                                <option value="">Bitte auswählen</option>
+                                <option value="mitgliedschaft">Mitgliedschaft</option>
+                                <option value="turnier">Turnier</option>
+                                <option value="hochschulliga">Hochschulteam</option>
+                                <option value="platzplanung">Brett reservieren</option>
+                            </select>
                         </div>
-                    </div>
-
-                    <div class="formular-feld">
-                        <label for="anmeldung-zweck">Wofür interessierst du dich? <span class="pflichtfeld" aria-hidden="true">*</span></label>
-                        <select id="anmeldung-zweck" required>
-                            <option value="">Bitte auswählen</option>
-                            <option value="mitgliedschaft">Mitgliedschaft</option>
-                            <option value="turnier">Turnier</option>
-                            <option value="hochschulliga">Hochschulteam</option>
-                            <option value="platzplanung">Brett reservieren</option>
-                        </select>
-                    </div>
+                    </fieldset>
 
                     <fieldset class="formular-fieldset">
                         <legend class="formular-gruppen-label">
@@ -213,34 +214,37 @@
                         </div>
                     </fieldset>
 
-                    <div class="formular-zeile">
-                        <div class="formular-feld">
-                            <label for="anmeldung-rating">Spielstärke / Online-Rating (optional)</label>
-                            <input
-                                type="text"
-                                id="anmeldung-rating"
-                                placeholder="z. B. 1360"
-                            >
+                    <fieldset class="formular-gruppe">
+                        <legend>Weitere Angaben (optional)</legend>
+                        <div class="formular-zeile">
+                            <div class="formular-feld">
+                                <label for="anmeldung-rating">Spielstärke / Online-Rating (optional)</label>
+                                <input
+                                    type="text"
+                                    id="anmeldung-rating"
+                                    placeholder="z. B. 1360"
+                                >
+                            </div>
+
+                            <div class="formular-feld">
+                                <label for="anmeldung-verfuegbarkeit">Verfügbarkeit, z. B. für Liga (optional)</label>
+                                <input
+                                    type="text"
+                                    id="anmeldung-verfuegbarkeit"
+                                    placeholder="z. B. mittwochs"
+                                >
+                            </div>
                         </div>
 
                         <div class="formular-feld">
-                            <label for="anmeldung-verfuegbarkeit">Verfügbarkeit, z. B. für Liga (optional)</label>
-                            <input
-                                type="text"
-                                id="anmeldung-verfuegbarkeit"
-                                placeholder="z. B. mittwochs"
-                            >
+                            <label for="anmeldung-nachricht">Turnierwunsch, Wunschtermin oder Anmerkung (optional)</label>
+                            <textarea
+                                id="anmeldung-nachricht"
+                                rows="3"
+                                placeholder="z. B. Anmeldung für das Match Heidenheim vs. Stuttgart oder Platzreservierung für nächsten Mittwoch."
+                            ></textarea>
                         </div>
-                    </div>
-
-                    <div class="formular-feld">
-                        <label for="anmeldung-nachricht">Turnierwunsch, Wunschtermin oder Anmerkung (optional)</label>
-                        <textarea
-                            id="anmeldung-nachricht"
-                            rows="3"
-                            placeholder="z. B. Anmeldung für das Match Heidenheim vs. Stuttgart oder Platzreservierung für nächsten Mittwoch."
-                        ></textarea>
-                    </div>
+                    </fieldset>
 
                     <button type="submit" class="anmelde-button">Eingaben prüfen</button>
                 </form>

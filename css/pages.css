@@ -181,9 +181,16 @@
   overflow-x: auto;
 }
 
-.tabelle-scroll:focus-visible {
+.scroll-hilfe a {
+  display: inline-block;
+  padding-block: 0.25rem;
+  color: var(--theme-akzent-kontrast);
+  font-weight: 600;
+}
+
+.scroll-hilfe a:focus-visible {
   outline: 3px solid var(--theme-akzent-kontrast);
-  outline-offset: -3px;
+  outline-offset: 3px;
   border-radius: 0.25rem;
 }
 
@@ -371,7 +378,7 @@
   }
 
   .rangliste-statistik {
-    grid-template-rows: repeat(4, 1fr);
+    grid-template-rows: auto repeat(4, 1fr);
   }
 
   .rangliste-statistik .stat-eintrag {
@@ -396,6 +403,14 @@
 .rangliste-seite .seiten-cta {
   grid-column: 1;
   margin-top: 2rem;
+}
+
+.rangliste-statistik h2 {
+  grid-column: 1 / -1;
+  font-size: 1.1rem;
+  margin: 0;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--theme-rahmen);
 }
 
 .stat-eintrag {
@@ -455,7 +470,7 @@
   .rangliste-statistik {
     grid-column: 1;
     grid-row: 3;
-    padding-block: 1.75rem;
+    padding-bottom: 1.75rem;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
   }
@@ -470,7 +485,7 @@
     border-top: 0;
   }
 
-  .stat-eintrag:nth-child(n + 3) {
+  .stat-eintrag:nth-of-type(n + 3) {
     padding-top: 1.5rem;
     border-top: 1px solid var(--theme-rahmen);
   }
@@ -551,6 +566,10 @@
   border-radius: 4px;
 }
 
+.faq-eintrag:not([open]) > p {
+  display: none;
+}
+
 .faq-eintrag p {
   margin: 0.75rem 0 0.25rem;
   color: var(--theme-text-sekundaer);
@@ -572,15 +591,11 @@
   line-height: 1.6;
 }
 
-.schnuppern-aktionen {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1.25rem;
-}
-
 .schnuppern-button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  justify-self: start;
   padding: 0.7rem 1.25rem;
   border: 2px solid var(--theme-akzent-kontrast);
   border-radius: 0.5rem;
@@ -591,13 +606,18 @@
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-/* Versteckte Checkbox #schnupper-toggle öffnet/schließt per ~ die Bestätigungsbox
-   und leitet :focus-visible bei Tastaturnavigation auf den Button weiter. */
-#schnupper-toggle:checked ~ .schnupper-bestaetigung {
+.schnuppern-button input {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+  accent-color: var(--farbe-rot);
+}
+
+.schnuppern-karte:has(#schnupper-toggle:checked) .schnupper-bestaetigung {
   display: grid;
 }
 
-#schnupper-toggle:focus-visible ~ .schnuppern-aktionen .schnuppern-button {
+.schnuppern-button:has(:focus-visible) {
   outline: 3px solid var(--theme-akzent-kontrast);
   outline-offset: 3px;
 }
@@ -662,6 +682,20 @@
 }
 
 /* Anmelde-Formular */
+.formular-gruppe {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.formular-gruppe legend {
+  padding: 0 0 0.8rem;
+  font-weight: 700;
+}
+
 .anmelde-formular {
   display: grid;
   gap: 1.25rem;
@@ -1297,8 +1331,10 @@
 
 .kontakt-datenliste {
   margin: 0;
-  display: grid;
-  gap: 0.85rem;
+}
+
+.kontakt-datenliste dd + dt {
+  margin-top: 0.85rem;
 }
 
 .kontakt-datenliste dt {
@@ -1472,7 +1508,19 @@
   text-shadow: 0 0 2px var(--farbe-weiss);
 }
 
+/* Die Figuren teilen sich mit ihrem Auswahltext genau ein Label. */
+.start-positionen {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 1;
+  display: grid;
+  grid-template: repeat(8, 1fr) / repeat(8, 1fr);
+  pointer-events: none;
+  font-weight: 400;
+}
+
 .start-figur {
+  pointer-events: auto;
   display: none;
   width: 100%;
   height: 100%;
@@ -1609,9 +1657,6 @@
   display: inline-flex;
   align-items: center;
   min-height: 36px;
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
   padding: 0.5rem 0.9rem;
   border-radius: 0.45rem;
   background-color: var(--farbe-rot);
@@ -1626,15 +1671,10 @@
   background-color: var(--farbe-rot-hell);
 }
 
-.figuren-sektion:has(#figur-koenig:checked) .brett-reset-btn,
-.figuren-sektion:has(#figur-dame:checked) .brett-reset-btn,
-.figuren-sektion:has(#figur-turm:checked) .brett-reset-btn,
-.figuren-sektion:has(#figur-laeufer:checked) .brett-reset-btn,
-.figuren-sektion:has(#figur-springer:checked) .brett-reset-btn,
-.figuren-sektion:has(#figur-bauer:checked) .brett-reset-btn {
-  visibility: visible;
-  opacity: 1;
-  pointer-events: auto;
+.figuren-sektion:has(#figur-start:checked) .brett-reset-btn {
+  background: var(--theme-oberflaeche-tief);
+  color: var(--theme-text);
+  border: 1px solid var(--theme-rahmen-eingabe);
 }
 
 .figuren-schnellwahl {
@@ -1783,13 +1823,68 @@
 
 .regel-visualisierung {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.65rem;
+  place-items: center;
+}
+
+.regel-wahl {
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+  position: relative;
+  padding-inline: 2.7rem;
+  max-width: 20rem;
+  margin: 0 auto 1rem;
+}
+
+.regel-wahl label:hover { text-decoration: underline; }
+
+.regel-wahl label {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  min-height: 2.5rem;
+  border: 1px solid var(--theme-rahmen-eingabe);
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.regeln-sektion:has(#regel-1:checked) [for="regel-1"],
+.regeln-sektion:has(#regel-2:checked) [for="regel-2"],
+.regeln-sektion:has(#regel-3:checked) [for="regel-3"],
+.regeln-sektion:has(#regel-4:checked) [for="regel-4"] {
+  background-color: var(--farbe-rot);
+  color: var(--farbe-weiss);
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+.regeln-sektion:has(#regel-1:focus-visible) [for="regel-1"],
+.regeln-sektion:has(#regel-2:focus-visible) [for="regel-2"],
+.regeln-sektion:has(#regel-3:focus-visible) [for="regel-3"],
+.regeln-sektion:has(#regel-4:focus-visible) [for="regel-4"] {
+  outline: 3px solid var(--theme-akzent-kontrast);
+  outline-offset: 2px;
+}
+
+.karussell-pfeil.zurueck { left: 0; }
+.karussell-pfeil.weiter { right: 0; }
+
+.regeln-sektion:has(#regel-1:checked) [for="regel-4"] .zurueck,
+.regeln-sektion:has(#regel-1:checked) [for="regel-2"] .weiter,
+.regeln-sektion:has(#regel-2:checked) [for="regel-1"] .zurueck,
+.regeln-sektion:has(#regel-2:checked) [for="regel-3"] .weiter,
+.regeln-sektion:has(#regel-3:checked) [for="regel-2"] .zurueck,
+.regeln-sektion:has(#regel-3:checked) [for="regel-4"] .weiter,
+.regeln-sektion:has(#regel-4:checked) [for="regel-3"] .zurueck,
+.regeln-sektion:has(#regel-4:checked) [for="regel-1"] .weiter {
+  display: grid;
 }
 
 .karussell-pfeil {
-  display: grid;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: none;
   place-items: center;
   width: 2.35rem;
   height: 2.35rem;
@@ -1809,6 +1904,7 @@
 }
 
 .mini-regelbrett {
+  max-width: 15rem;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-rows: repeat(4, minmax(0, 1fr));
@@ -1931,25 +2027,16 @@
   top: min(calc(50vw - 1rem), 220px);
 }
 
-#schnupper-toggle {
-  position: absolute;
-  clip-path: inset(50%);
-  grid-row: 3;
-  grid-column: 1;
-  align-self: center;
-}
-
-.schnuppern-aktionen {
-  grid-row: 3;
-  grid-column: 1;
-}
-
 .scroll-hilfe {
   display: none;
 }
 
-@media (max-width: 936px) {
+/* 900 px Tabelle, Rahmen, Seitenabstand und Platz für die Scrollleiste.
+   Über 1180 px nimmt zusätzlich die Statistik rechts Platz ein. */
+@media (max-width: calc(922px + 2rem)), (1180px < width <= calc(1172px + 3.75rem)) {
   .scroll-hilfe {
+    position: sticky;
+    left: 0;
     display: block;
     margin: 0;
     padding: 0.8rem 1rem;
@@ -1978,7 +2065,9 @@
 }
 
 @media (forced-colors: active) {
-  .zug-punkt {
+  .zug-punkt,
+  .legende-marker-zug {
+    forced-color-adjust: none;
     background: CanvasText;
   }
 
@@ -1993,5 +2082,17 @@
 
   .figur-schwarz {
     text-decoration: underline;
+  }
+
+  .start-figur,
+  .mitte-figur,
+  .mini-regelbrett span {
+    text-shadow: none;
+  }
+
+  .schnellwahl-chip,
+  .brett-reset-btn,
+  .switch-option {
+    border: 1px solid ButtonText;
   }
 }

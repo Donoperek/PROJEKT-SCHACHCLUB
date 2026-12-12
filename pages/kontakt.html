@@ -11,9 +11,8 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
-
     <header class="site-header">
+        <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
         <div class="header-marke">
             <a href="../index.html" class="logo">
                 <img src="../assets/icons/logo_transparent_weiss.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-dark">
@@ -66,8 +65,8 @@
         </div>
     </header>
 
-    <aside class="projekt-hinweis" aria-label="Hinweis zum Projekt">
-        Hinweis: Dies ist ein fiktives Websiteprojekt im Rahmen der
+    <aside class="projekt-hinweis" aria-labelledby="projekt-titel">
+        <strong id="projekt-titel">Projekt-Hinweis:</strong> Dies ist ein fiktives Websiteprojekt im Rahmen der
         Wirtschaftsinformatik-Vorlesung an der DHBW Heidenheim.
     </aside>
 
@@ -88,12 +87,12 @@
                 <h2 id="team-titel" class="kontakt-abschnitt-titel">Deine Ansprechpersonen im Club</h2>
 
                 <div class="team-raster">
-                    <article class="team-karte">
-                        <figure class="team-bild">
+                    <article aria-labelledby="kontakt-karte-1" class="team-karte">
+                        <div class="team-bild">
                             <img src="../assets/img/team/adrian.png" alt="Porträt von Adrian – Visionär des Schachclubs" width="122" height="112" loading="lazy">
-                        </figure>
+                        </div>
                         <div class="team-info">
-                            <h3>Adrian</h3>
+                            <h3 id="kontakt-karte-1">Adrian</h3>
                             <p class="team-rolle">Visionär</p>
                             <p class="team-beschreibung">
                                 Gibt dem DHBW Schachclub die Richtung vor, hält alle Fäden im Hintergrund zusammen
@@ -103,12 +102,12 @@
                         </div>
                     </article>
 
-                    <article class="team-karte">
-                        <figure class="team-bild">
+                    <article aria-labelledby="kontakt-karte-2" class="team-karte">
+                        <div class="team-bild">
                             <img src="../assets/img/team/nils.png" alt="Porträt von Nils – Ansprechpartner für Neumitglieder" width="203" height="202" loading="lazy">
-                        </figure>
+                        </div>
                         <div class="team-info">
-                            <h3>Nils</h3>
+                            <h3 id="kontakt-karte-2">Nils</h3>
                             <p class="team-rolle">Ansprechpartner für Neumitglieder</p>
                             <p class="team-beschreibung">
                                 Deine erste Anlaufstelle, wenn du neu dabei bist: Er beantwortet Fragen zum
@@ -118,12 +117,12 @@
                         </div>
                     </article>
 
-                    <article class="team-karte">
-                        <figure class="team-bild">
+                    <article aria-labelledby="kontakt-karte-3" class="team-karte">
+                        <div class="team-bild">
                             <img src="../assets/img/team/nicolas.png" alt="Porträt von Nicolas – Organisation und Design" width="103" height="103" loading="lazy">
-                        </figure>
+                        </div>
                         <div class="team-info">
-                            <h3>Nicolas</h3>
+                            <h3 id="kontakt-karte-3">Nicolas</h3>
                             <p class="team-rolle">Organisation / Design</p>
                             <p class="team-beschreibung">
                                 Plant die Abläufe rund um Events und Clubabende und sorgt dafür, dass der
@@ -133,12 +132,12 @@
                         </div>
                     </article>
 
-                    <article class="team-karte">
-                        <figure class="team-bild">
+                    <article aria-labelledby="kontakt-karte-4" class="team-karte">
+                        <div class="team-bild">
                             <img src="../assets/img/team/jeremy.jpg" alt="Porträt von Jeremy – Technik und Webportal" width="360" height="360" loading="lazy">
-                        </figure>
+                        </div>
                         <div class="team-info">
-                            <h3>Jeremy</h3>
+                            <h3 id="kontakt-karte-4">Jeremy</h3>
                             <p class="team-rolle">Technik</p>
                             <p class="team-beschreibung">
                                 Kümmert sich um die technische Umsetzung unseres Webportals sowie um
@@ -155,22 +154,14 @@
                 <div class="kontakt-info-box">
                     <h2 id="kontakt-daten-titel">Kontaktdaten</h2>
                     <dl class="kontakt-datenliste">
-                        <div>
-                            <dt>Treffpunkt (nur Theoriephasen)</dt>
-                            <dd>Mittwochs ab 18:00 Uhr · Raum A4.14 (DHBW Heidenheim)</dd>
-                        </div>
-                        <div>
-                            <dt>Adresse</dt>
-                            <dd>Hanns-Voith-Campus 1, 89520 Heidenheim an der Brenz</dd>
-                        </div>
-                        <div>
-                            <dt>E-Mail</dt>
-                            <dd><a href="mailto:stanaszeka.wwi26@student.dhbw-heidenheim.de" class="recht-link">stanaszeka.wwi26@student.dhbw-heidenheim.de</a></dd>
-                        </div>
-                        <div>
-                            <dt>Telefon</dt>
-                            <dd>+49 7321 000000</dd>
-                        </div>
+                        <dt>Treffpunkt (nur Theoriephasen)</dt>
+                        <dd>Mittwochs ab 18:00 Uhr · Raum A4.14 (DHBW Heidenheim)</dd>
+                        <dt>Adresse</dt>
+                        <dd>Hanns-Voith-Campus 1, 89520 Heidenheim an der Brenz</dd>
+                        <dt>E-Mail</dt>
+                        <dd><a href="mailto:stanaszeka.wwi26@student.dhbw-heidenheim.de" class="recht-link">stanaszeka.wwi26@student.dhbw-heidenheim.de</a></dd>
+                        <dt>Telefon</dt>
+                        <dd>+49 7321 000000</dd>
                     </dl>
                 </div>
 
@@ -183,49 +174,52 @@
                             Felder mit <span class="pflichtfeld" aria-hidden="true">*</span> sind Pflichtfelder.
                         </p>
 
-                        <div class="formular-zeile">
-                            <div class="formular-feld">
-                                <label for="kontakt-name">Dein Name <span class="pflichtfeld" aria-hidden="true">*</span></label>
-                                <input
-                                    type="text"
-                                    id="kontakt-name"
-                                    placeholder="z. B. Lukas Meyer"
-                                    autocomplete="name"
-                                    required
-                                >
+                        <fieldset class="formular-gruppe">
+                            <legend>Kontakt und Nachricht</legend>
+                            <div class="formular-zeile">
+                                <div class="formular-feld">
+                                    <label for="kontakt-name">Dein Name <span class="pflichtfeld" aria-hidden="true">*</span></label>
+                                    <input
+                                        type="text"
+                                        id="kontakt-name"
+                                        placeholder="z. B. Lukas Meyer"
+                                        autocomplete="name"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="formular-feld">
+                                    <label for="kontakt-email">Deine E-Mail-Adresse <span class="pflichtfeld" aria-hidden="true">*</span></label>
+                                    <input
+                                        type="email"
+                                        id="kontakt-email"
+                                        placeholder="name@example.org"
+                                        autocomplete="email"
+                                        required
+                                    >
+                                </div>
                             </div>
 
                             <div class="formular-feld">
-                                <label for="kontakt-email">Deine E-Mail-Adresse <span class="pflichtfeld" aria-hidden="true">*</span></label>
-                                <input
-                                    type="email"
-                                    id="kontakt-email"
-                                    placeholder="name@example.org"
-                                    autocomplete="email"
-                                    required
-                                >
+                                <label for="kontakt-empfaenger">Ansprechperson / Thema</label>
+                                <select id="kontakt-empfaenger">
+                                    <option value="nils">Einstieg (Nils)</option>
+                                    <option value="adrian">Turniere (Adrian)</option>
+                                    <option value="nicolas">Design (Nicolas)</option>
+                                    <option value="jeremy">Technik (Jeremy)</option>
+                                </select>
                             </div>
-                        </div>
 
-                        <div class="formular-feld">
-                            <label for="kontakt-empfaenger">Ansprechperson / Thema</label>
-                            <select id="kontakt-empfaenger">
-                                <option value="nils">Einstieg (Nils)</option>
-                                <option value="adrian">Turniere (Adrian)</option>
-                                <option value="nicolas">Design (Nicolas)</option>
-                                <option value="jeremy">Technik (Jeremy)</option>
-                            </select>
-                        </div>
-
-                        <div class="formular-feld">
-                            <label for="kontakt-nachricht">Deine Nachricht <span class="pflichtfeld" aria-hidden="true">*</span></label>
-                            <textarea
-                                id="kontakt-nachricht"
-                                rows="4"
-                                placeholder="Schreib uns kurz dein Anliegen …"
-                                required
-                            ></textarea>
-                        </div>
+                            <div class="formular-feld">
+                                <label for="kontakt-nachricht">Deine Nachricht <span class="pflichtfeld" aria-hidden="true">*</span></label>
+                                <textarea
+                                    id="kontakt-nachricht"
+                                    rows="4"
+                                    placeholder="Schreib uns kurz dein Anliegen …"
+                                    required
+                                ></textarea>
+                            </div>
+                        </fieldset>
 
                         <button type="submit" class="anmelde-button">Eingaben prüfen</button>
                     </form>

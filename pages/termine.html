@@ -11,9 +11,8 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
-
     <header class="site-header">
+        <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
         <div class="header-marke">
             <a href="../index.html" class="logo">
                 <img src="../assets/icons/logo_transparent_weiss.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-dark">
@@ -66,8 +65,8 @@
         </div>
     </header>
 
-    <aside class="projekt-hinweis" aria-label="Hinweis zum Projekt">
-        Hinweis: Dies ist ein fiktives Websiteprojekt im Rahmen der
+    <aside class="projekt-hinweis" aria-labelledby="projekt-titel">
+        <strong id="projekt-titel">Projekt-Hinweis:</strong> Dies ist ein fiktives Websiteprojekt im Rahmen der
         Wirtschaftsinformatik-Vorlesung an der DHBW Heidenheim.
     </aside>
 
@@ -84,7 +83,7 @@
 
             <!-- Zweispaltige Termin-Karten mit Datum links und Beschreibung rechts -->
             <div class="termine-raster">
-                <article class="termin-karte">
+                <article aria-labelledby="termine-karte-1" class="termin-karte">
                     <div class="termin-datum">
                         <time datetime="2026-12-16">
                             <span class="datum-tag">16</span>
@@ -93,7 +92,7 @@
                         <span class="datum-wochentag">Mittwoch</span>
                     </div>
                     <div class="termin-inhalt">
-                        <h2>Offener Schachabend &amp; Schnuppertraining</h2>
+                        <h2 id="termine-karte-1">Offener Schachabend &amp; Schnuppertraining</h2>
                         <p class="termin-meta">18:00 Uhr · Raum A4.14</p>
                         <p>
                             Lockere 10+5-Schnellschachpartien nach der Vorlesung – ideal für Einsteiger
@@ -104,7 +103,7 @@
                     </div>
                 </article>
 
-                <article class="termin-karte">
+                <article aria-labelledby="termine-karte-2" class="termin-karte">
                     <div class="termin-datum">
                         <time datetime="2026-12-23">
                             <span class="datum-tag">23</span>
@@ -113,7 +112,7 @@
                         <span class="datum-wochentag">Mittwoch</span>
                     </div>
                     <div class="termin-inhalt">
-                        <h2>Abschluss-Blitzturnier Theoriephase 1 (3+2)</h2>
+                        <h2 id="termine-karte-2">Abschluss-Blitzturnier Theoriephase 1 (3+2)</h2>
                         <p class="termin-meta">18:15 Uhr · Raum A4.14</p>
                         <p>
                             5 bis 7 Runden im Schweizer System mit offizieller Wertung für unsere Blitz-Elo-Rangliste.
@@ -124,7 +123,7 @@
                     </div>
                 </article>
 
-                <article class="termin-karte">
+                <article aria-labelledby="termine-karte-3" class="termin-karte">
                     <div class="termin-datum">
                         <time datetime="2027-04-07">
                             <span class="datum-tag">07</span>
@@ -133,7 +132,7 @@
                         <span class="datum-wochentag">Mittwoch</span>
                     </div>
                     <div class="termin-inhalt">
-                        <h2>Semester-Opening &amp; Eröffnungs-Workshop: Sizilianische Verteidigung</h2>
+                        <h2 id="termine-karte-3">Semester-Opening &amp; Eröffnungs-Workshop: Sizilianische Verteidigung</h2>
                         <p class="termin-meta">18:00 Uhr · Raum A4.14</p>
                         <p>
                             Auftakt in die Theoriephase 2 mit gemeinsamer Analyse typischer Bauernstrukturen und
@@ -143,7 +142,7 @@
                     </div>
                 </article>
 
-                <article class="termin-karte">
+                <article aria-labelledby="termine-karte-4" class="termin-karte">
                     <div class="termin-datum">
                         <time datetime="2027-04-24">
                             <span class="datum-tag">24</span>
@@ -152,7 +151,7 @@
                         <span class="datum-wochentag">Samstag</span>
                     </div>
                     <div class="termin-inhalt">
-                        <h2>DHBW-Standortvergleich: Heidenheim vs. Stuttgart</h2>
+                        <h2 id="termine-karte-4">DHBW-Standortvergleich: Heidenheim vs. Stuttgart</h2>
                         <p class="termin-meta">14:00 Uhr · Club vor Ort in Raum A4.14 (Match online)</p>
                         <p>
                             Wir treffen uns gemeinsam vor Ort am Campus und treten online gegen die Teams

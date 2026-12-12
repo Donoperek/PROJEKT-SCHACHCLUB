@@ -11,9 +11,8 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
-
     <header class="site-header">
+        <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
         <div class="header-marke">
             <a href="../index.html" class="logo">
                 <img src="../assets/icons/logo_transparent_weiss.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-dark">
@@ -66,8 +65,8 @@
         </div>
     </header>
 
-    <aside class="projekt-hinweis" aria-label="Hinweis zum Projekt">
-        Hinweis: Dies ist ein fiktives Websiteprojekt im Rahmen der
+    <aside class="projekt-hinweis" aria-labelledby="projekt-titel">
+        <strong id="projekt-titel">Projekt-Hinweis:</strong> Dies ist ein fiktives Websiteprojekt im Rahmen der
         Wirtschaftsinformatik-Vorlesung an der DHBW Heidenheim.
     </aside>
 
@@ -84,7 +83,7 @@
             </header>
 
             <!-- Reihe 1: Foto links, Text rechts -->
-            <article class="ueber-uns-reihe">
+            <article aria-labelledby="ueber-uns-karte-1" class="ueber-uns-reihe">
                 <figure class="ueber-uns-bild">
                     <span class="ueber-uns-grafik-kicker">Theoriephasen · Mittwochs · 18:00 Uhr · A4.14</span>
                     <!-- srcset: Der Browser lädt je nach Bildschirmbreite und Pixeldichte nur die passende Bildgröße -->
@@ -98,7 +97,7 @@
                     <figcaption class="ueber-uns-grafik-unterschrift">Konzentrierte Partie mit Blick über Heidenheim</figcaption>
                 </figure>
                 <div class="ueber-uns-text">
-                    <h2>Schach nach der Vorlesung</h2>
+                    <h2 id="ueber-uns-karte-1">Schach nach der Vorlesung</h2>
                     <p>
                         Ob klassisches Training, lockere 10+5-Schnellschachpartien oder spannende Blitz-Duelle,
                         bei uns steht der Spaß am Spiel im Mittelpunkt. Vor Ort stehen 16 Turnierbretter mit
@@ -111,9 +110,9 @@
             </article>
 
             <!-- Reihe 2: Text links, Foto rechts -->
-            <article class="ueber-uns-reihe ueber-uns-reihe-umgekehrt">
+            <article aria-labelledby="ueber-uns-karte-2" class="ueber-uns-reihe ueber-uns-reihe-umgekehrt">
                 <div class="ueber-uns-text">
-                    <h2>Von Einsteigern bis Turnierspieler</h2>
+                    <h2 id="ueber-uns-karte-2">Von Einsteigern bis Turnierspieler</h2>
                     <p>
                         In unseren Abenden treffen neugierige Anfänger auf erfahrene Vereinsspieler. Wir teilen
                         Tipps zu taktischen Motiven wie der Sizilianischen Verteidigung, werten Partien gemeinsam
@@ -135,7 +134,7 @@
             </article>
 
             <!-- Reihe 3: Foto links, Text rechts -->
-            <article class="ueber-uns-reihe">
+            <article aria-labelledby="ueber-uns-karte-3" class="ueber-uns-reihe">
                 <figure class="ueber-uns-bild">
                     <span class="ueber-uns-grafik-kicker">Clubabend · Gemeinschaft</span>
                     <img
@@ -148,7 +147,7 @@
                     <figcaption class="ueber-uns-grafik-unterschrift">Semester-Openings, Blitzturniere &amp; Hochschulliga</figcaption>
                 </figure>
                 <div class="ueber-uns-text">
-                    <h2>Campus-Turniere &amp; Gemeinschaft</h2>
+                    <h2 id="ueber-uns-karte-3">Campus-Turniere &amp; Gemeinschaft</h2>
                     <p>
                         Neben den wöchentlichen Treffen organisieren wir Semester-Openings, interne Blitzturniere
                         im Schweizer System sowie Vergleiche gegen andere DHBW-Standorte. Wenn du dauerhaft

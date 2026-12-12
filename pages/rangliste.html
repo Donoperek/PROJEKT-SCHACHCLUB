@@ -11,9 +11,8 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
-
     <header class="site-header">
+        <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
         <div class="header-marke">
             <a href="../index.html" class="logo">
                 <img src="../assets/icons/logo_transparent_weiss.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-dark">
@@ -66,8 +65,8 @@
         </div>
     </header>
 
-    <aside class="projekt-hinweis" aria-label="Hinweis zum Projekt">
-        Hinweis: Dies ist ein fiktives Websiteprojekt im Rahmen der
+    <aside class="projekt-hinweis" aria-labelledby="projekt-titel">
+        <strong id="projekt-titel">Projekt-Hinweis:</strong> Dies ist ein fiktives Websiteprojekt im Rahmen der
         Wirtschaftsinformatik-Vorlesung an der DHBW Heidenheim.
     </aside>
 
@@ -97,8 +96,8 @@
                     <div class="ranglisten-tabelle-kopf">
                         <h2>Schnellschach-Elo-Rangliste</h2>
                     </div>
-                    <p class="scroll-hilfe">Weitere Spalten durch seitliches Wischen oder mit Tab und den Pfeiltasten anzeigen.</p>
-                    <div class="tabelle-scroll" tabindex="0" role="region" aria-label="Schnellschach-Elo-Rangliste">
+                    <div class="tabelle-scroll" role="region" aria-label="Schnellschach-Elo-Rangliste">
+                        <p class="scroll-hilfe">Seitlich wischen oder hier mit den Pfeiltasten scrollen. <a href="#legende-schnellschach">Zur Zeichenerklärung</a></p>
                         <table>
                             <caption class="visually-hidden">Schnellschach-Elo-Rangliste des DHBW Schachclubs</caption>
                             <thead>
@@ -193,7 +192,7 @@
                         </table>
                     </div>
                 </div>
-                <p class="ranglisten-fussnote">Schnellschach-Elo-Rating (10+5) · ▲ gestiegen, ▼ gefallen, – unverändert gegenüber der Vorwoche · S = Sieg, U = Unentschieden, N = Niederlage (fiktive Beispielwerte, neueste Partie rechts).</p>
+                <p class="ranglisten-fussnote" id="legende-schnellschach" tabindex="-1">Schnellschach-Elo-Rating (10+5) · ▲ gestiegen, ▼ gefallen, – unverändert gegenüber der Vorwoche · S = Sieg, U = Unentschieden, N = Niederlage (fiktive Beispielwerte, neueste Partie rechts).</p>
             </div>
 
             <!-- Panel 2: sichtbar bei #modus-blitz:checked -->
@@ -202,8 +201,8 @@
                     <div class="ranglisten-tabelle-kopf">
                         <h2>Blitz-Elo-Rangliste</h2>
                     </div>
-                    <p class="scroll-hilfe">Weitere Spalten durch seitliches Wischen oder mit Tab und den Pfeiltasten anzeigen.</p>
-                    <div class="tabelle-scroll" tabindex="0" role="region" aria-label="Blitz-Elo-Rangliste">
+                    <div class="tabelle-scroll" role="region" aria-label="Blitz-Elo-Rangliste">
+                        <p class="scroll-hilfe">Seitlich wischen oder hier mit den Pfeiltasten scrollen. <a href="#legende-blitz">Zur Zeichenerklärung</a></p>
                         <table>
                             <caption class="visually-hidden">Blitz-Elo-Rangliste des DHBW Schachclubs</caption>
                             <thead>
@@ -298,10 +297,11 @@
                         </table>
                     </div>
                 </div>
-                <p class="ranglisten-fussnote">Blitz-Elo-Rating (3+2) · ▲ gestiegen, ▼ gefallen, – unverändert gegenüber der Vorwoche · S = Sieg, U = Unentschieden, N = Niederlage (fiktive Beispielwerte, neueste Partie rechts).</p>
+                <p class="ranglisten-fussnote" id="legende-blitz" tabindex="-1">Blitz-Elo-Rating (3+2) · ▲ gestiegen, ▼ gefallen, – unverändert gegenüber der Vorwoche · S = Sieg, U = Unentschieden, N = Niederlage (fiktive Beispielwerte, neueste Partie rechts).</p>
             </div>
 
-            <aside class="rangliste-statistik" aria-label="Club-Statistiken">
+            <aside class="rangliste-statistik" aria-labelledby="statistik-titel">
+                <h2 id="statistik-titel">Club-Statistiken</h2>
                 <div class="stat-eintrag">
                     <svg class="stat-icon stat-icon-bauer" width="48" height="48" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <circle cx="12" cy="6" r="3"/>
