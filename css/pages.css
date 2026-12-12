@@ -126,6 +126,8 @@
 #modus-blitz:checked ~ label[for="modus-blitz"] {
   background-color: var(--farbe-rot);
   color: var(--farbe-weiss);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 #modus-standard:focus-visible ~ label[for="modus-standard"],
@@ -668,6 +670,8 @@
 }
 
 .formular-feld {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
   display: grid;
   gap: 0.45rem;
 }
@@ -681,6 +685,7 @@
 .formular-feld input,
 .formular-feld select,
 .formular-feld textarea {
+  min-width: 0;
   width: 100%;
   padding: 0.95rem 1.1rem;
   border: 1.5px solid var(--theme-rahmen-eingabe);
@@ -693,7 +698,8 @@
 
 .formular-feld input::placeholder,
 .formular-feld textarea::placeholder {
-  color: var(--theme-text-gedaempft);
+  color: var(--theme-text-sekundaer);
+  opacity: 1;
 }
 
 .formular-feld input:focus-visible,
@@ -705,6 +711,7 @@
 }
 
 /* :user-invalid greift erst nach einer fehlerhaften Eingabe (nicht beim ersten Laden der leeren Seite). */
+.formular-feld select:user-invalid,
 .formular-feld input:user-invalid,
 .formular-feld textarea:user-invalid {
   border-color: var(--theme-akzent-kontrast);
@@ -749,6 +756,7 @@
 }
 
 .anmeldung-bestaetigung:target {
+  scroll-margin-block: 1.5rem;
   display: grid;
 }
 
@@ -1645,6 +1653,8 @@
   background-color: var(--farbe-rot);
   border-color: var(--farbe-rot);
   color: var(--farbe-weiss);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .figuren-sektion:has(#figur-koenig:focus-visible) label[for="figur-koenig"].schnellwahl-chip,
@@ -1653,7 +1663,7 @@
 .figuren-sektion:has(#figur-laeufer:focus-visible) label[for="figur-laeufer"].schnellwahl-chip,
 .figuren-sektion:has(#figur-springer:focus-visible) label[for="figur-springer"].schnellwahl-chip,
 .figuren-sektion:has(#figur-bauer:focus-visible) label[for="figur-bauer"].schnellwahl-chip,
-.figuren-sektion:has(#figur-start:focus-visible) .schachbrett,
+.figuren-sektion:has(input:focus-visible) .schachbrett,
 .figuren-sektion:has(#figur-start:focus-visible) .brett-reset-btn {
   outline: 2px solid var(--theme-akzent-kontrast);
   outline-offset: 3px;
@@ -1893,5 +1903,75 @@
 
   .figuren-schnellwahl {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Fokus an der Brettmitte positionieren, damit die Auswahl im Blick bleibt. */
+.brett-spalte .radio-gruppe-versteckt {
+  top: min(calc(50vw - 1rem), 220px);
+}
+
+#schnupper-toggle {
+  position: absolute;
+  clip-path: inset(50%);
+  grid-row: 3;
+  grid-column: 1;
+  align-self: center;
+}
+
+.schnuppern-aktionen {
+  grid-row: 3;
+  grid-column: 1;
+}
+
+.scroll-hilfe {
+  display: none;
+}
+
+@media (max-width: 936px) {
+  .scroll-hilfe {
+    display: block;
+    margin: 0;
+    padding: 0.8rem 1rem;
+    color: var(--theme-text-sekundaer);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+}
+
+/* Hinweise stehen vor der Eingabe und bleiben bei schmalem Sichtfenster lesbar. */
+.demo-hinweis {
+  margin: 0;
+  padding: 1rem;
+  border-inline-start: 4px solid var(--theme-akzent-kontrast);
+  border-radius: 0.25rem;
+  background: var(--theme-oberflaeche-tief);
+  color: var(--theme-text);
+  line-height: 1.6;
+}
+
+.bedienhilfe {
+  max-width: 70ch;
+  margin: 0 0 1.25rem;
+  color: var(--theme-text-sekundaer);
+  line-height: 1.6;
+}
+
+@media (forced-colors: active) {
+  .zug-punkt {
+    background: CanvasText;
+  }
+
+  .schlag-ziel {
+    outline: 2px solid CanvasText;
+    outline-offset: -2px;
+  }
+
+  .feld-dunkel {
+    border: 1px dashed CanvasText;
+  }
+
+  .figur-schwarz {
+    text-decoration: underline;
   }
 }

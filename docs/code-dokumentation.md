@@ -13,7 +13,7 @@ Für dieses Studienprojekt wird bewusst auf JavaScript verzichtet. Stattdessen n
 Alle HTML-Seiten laden nur eine einzige Datei: [`css/style.css`](../css/style.css). Diese importiert vier spezialisierte Module in einer festen Reihenfolge:
 
 1. [`css/base.css`](../css/base.css) – **Das Fundament:** Lädt die lokale Schriftart *Montserrat*, definiert alle zentralen Farbvariablen (Design-Tokens), schaltet Dark/Light Mode und regelt Barrierefreiheit (`.skip-link`, `.visually-hidden`).
-2. [`css/layout.css`](../css/layout.css) – **Der Rahmen:** Gestaltet Kopfbereich (Header), Logo-Wechsel, Hauptmenü, Sprachschalter, Projekt-Hinweis und Fußzeile (Footer) für alle 9 Seiten einheitlich.
+2. [`css/layout.css`](../css/layout.css) – **Der Rahmen:** Gestaltet Kopfbereich (Header), Logo-Wechsel, Hauptmenü, Projekt-Hinweis und Fußzeile (Footer) für alle 9 Seiten einheitlich.
 3. [`css/components.css`](../css/components.css) – **Wiederverwendbare Bausteine:** Enthält die Seitenköpfe (`.seiten-kopf`), die 4 Bereichskacheln der Startseite (`.kategorien`) und die Abschluss-Boxen mit Button (`.seiten-cta`).
 4. [`css/pages.css`](../css/pages.css) – **Seitenspezialisten:** Enthält das Layout und die Interaktionen für die einzelnen Unterseiten (Rangliste, Anmeldung, Über uns, Termine, Kontakt, Schach lernen).
 
@@ -68,7 +68,7 @@ Ganz alte Browser kennen `light-dark(...)` noch nicht. Der Block `@supports not 
 
 ---
 
-## 4. Funktion 2: Header-Menü & Sprachschalter (`DE / EN`)
+## 4. Funktion 2: Header-Menü
 
 **Dateien:** [`css/layout.css`](../css/layout.css), Header in allen HTML-Seiten
 
@@ -78,12 +78,6 @@ Das Menü nutzt natives HTML5:
 - `<summary class="menue">` ist der rote „Menü“-Button. Der Browser-Standardpfeil wird über `.site-menu summary::-webkit-details-marker { display: none; }` und `list-style: none;` ausgeblendet.
 - Sobald das Menü geöffnet ist, setzt der Browser automatisch das Attribut `[open]` auf `<details>`. CSS nutzt `.site-menu[open] .menue`, um den Button dunkelrot einzufärben.
 - Die aktuell besuchte Seite trägt im Link `aria-current="page"`. CSS hebt diesen Eintrag mit einem gelben linken Rand (`border-left: 4px solid var(--farbe-gelb)`) hervor.
-
-### Sprachschalter (`#lang-de` / `#lang-en`)
-Im `<fieldset class="header-sprache">` liegen zwei unsichtbare Radio-Buttons (`#lang-de` und `#lang-en`) mit dem gemeinsamen `name="sprache"`.
-- Durch `:root:has(#lang-de:checked) .sprache-de` bzw. `:root:has(#lang-en:checked) .sprache-en` wird die jeweils aktive Sprache rot und unterstrichen dargestellt.
-- Sobald `#lang-en` gewählt ist, aktiviert `:root:has(#lang-en:checked) .sprache-hinweis { display: block; }` den Hinweisbanner unter dem Header (*„English version coming soon…“*).
-- **Responsive Trick ab `<= 480 px`:** Auf schmalen Smartphones blendet CSS `.sprache-voll` („Deutsch“ / „English“) per Clipping optisch aus (Screenreader können die vollen Wörter trotzdem vorlesen!) und zeigt stattdessen `.sprache-kurz` (`DE` / `EN`) an.
 
 ---
 
@@ -166,21 +160,21 @@ Jede Frage auf `pages/anmeldung.html` ist ein natives `<details class="faq-eintr
 
 ### 2. Unverbindlicher Schnupper-Button (`#schnupper-toggle`)
 In `<section class="schnuppern-karte">` liegt direkt am Anfang eine versteckte Checkbox `#schnupper-toggle`.
-- Ein Klick auf `<label for="schnupper-toggle" class="schnuppern-button">` („Ich komme zum Schnuppern“) hakt die Checkbox an.
+- Ein Klick auf `<label for="schnupper-toggle" class="schnuppern-button">` („Infos zum ersten Besuch anzeigen“) hakt die Checkbox an.
 - `#schnupper-toggle:checked ~ .schnupper-bestaetigung { display: grid; }` zeigt die Bestätigungsmeldung an.
-- Der Schließen-Button in der Box ist ebenfalls ein `<label for="schnupper-toggle">` – ein erneuter Klick entfernt das Häkchen und versteckt die Box wieder.
+- Erneutes Betätigen desselben Felds blendet den Hinweis wieder aus.
 
 ### 3. Formular-Bestätigung mit Validierung über `:target`
-Da kein Server-Backend angeschlossen ist, laufen die Formulare als statische Vorschau:
+Da kein Server-Backend angeschlossen ist, laufen die Formulare als statische Vorschau. Die Felder besitzen bewusst keine name-Attribute. Beim Aufruf des Ergebnisankers bleiben Eingaben aus der URL heraus.
 1. `<form class="anmelde-formular" action="#anmeldung-bestaetigung" method="get">` (auf `kontakt.html`: `action="#kontakt-bestaetigung"`).
 2. Pflichtfelder besitzen das Attribut `required` und `type="email"` prüft die E-Mail-Syntax. Über `.formular-feld input:user-invalid` werden ungültige Felder erst **nach** einer fehlerhaften Nutzereingabe rot umrandet (und nicht schon beim Öffnen der leeren Seite).
-3. Sind alle Pflichtfelder gültig ausgefüllt, springt der Browser beim Klick auf „Verbindlich eintragen“ / „Nachricht absenden“ zur Ziel-ID `#anmeldung-bestaetigung` (bzw. `#kontakt-bestaetigung`).
+3. Sind alle Pflichtfelder gültig ausgefüllt, springt der Browser beim Klick auf „Eingaben prüfen“ zur Ziel-ID `#anmeldung-bestaetigung` (bzw. `#kontakt-bestaetigung`).
 4. In `css/pages.css` gilt: `.anmeldung-bestaetigung` ist normal `display: none`, aber `.anmeldung-bestaetigung:target { display: grid; }` macht die Hinweisbox sichtbar.
 5. Ein Klick auf `<a href="#anmelden-formular" class="bestaetigung-schliessen">` („Hinweis schließen“) setzt das URL-Ziel auf das Formular zurück – `#anmeldung-bestaetigung` verliert `:target` und verschwindet wieder.
 
 ---
 
-## 9. Funktion 7: Barrierefreiheit (WCAG 2.2 AA) & Responsive Design
+## 9. Funktion 7: Barrierefreiheit (Ziel: WCAG 2.2 AA) & Responsive Design
 
 - **Skip-Link (`.skip-link`):** Steht als allererstes Element im `<body>` jeder Seite. Mit der `Tab`-Taste erscheint er oben auf dem Bildschirm und springt direkt zu `#inhalt` (so müssen Tastaturnutzer nicht jedes Mal durch den gesamten Header tabben).
 - **`.visually-hidden`:** Blendet Hilfsinputs (Checkboxen/Radios) oder Zusatztexte optisch aus (`1×1 px` zugeschnitten), belässt sie aber für Screenreader im Dokumentbaum.
@@ -195,7 +189,7 @@ Da kein Server-Backend angeschlossen ist, laufen die Formulare als statische Vor
   - `<= 860 px`: Kontakt-Team, Kontaktformular, Lernbrett-Bühne und Regel-Slide werden einspaltig.
   - `<= 820 px` / `<= 768 px`: Termin-Karten und Über-uns-Reihen werden einspaltig.
   - `<= 650 px` / `<= 600 px`: Formularzeilen und Startseiten-Kacheln werden einspaltig.
-  - `<= 480 px` / `<= 440 px`: Kompaktes Handy-Layout (`DE / EN`-Kürzel, gestapelte Team-/Terminkarten, 2-spaltige Schnellwahl unterm Schachbrett).
+  - `<= 480 px` / `<= 440 px`: Kompaktes Handy-Layout (gestapelte Team-/Terminkarten, 2-spaltige Schnellwahl unterm Schachbrett).
 
 ---
 

@@ -17,7 +17,7 @@
                 <img src="assets/icons/logo_transparent_weiss.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-dark">
                 <img src="assets/icons/logo_transparent.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-light">
             </a>
-            <p class="site-titel"><span class="titel-schachclub">Schachclub HDH</span></p>
+            <p class="site-titel"><a href="index.html" class="titel-schachclub">Schachclub HDH</a></p>
         </div>
 
         <div class="header-aktionen">
@@ -63,27 +63,14 @@
                     </ul>
                 </nav>
             </details>
-
-            <!-- Sprachschalter: Radio-Buttons steuern Markierung und .sprache-hinweis über :root:has(...) -->
-            <fieldset class="header-sprache">
-                <legend class="visually-hidden">Sprache wählen</legend>
-                <input type="radio" name="sprache" id="lang-de" class="visually-hidden" checked>
-                <input type="radio" name="sprache" id="lang-en" class="visually-hidden">
-                <label for="lang-de" class="sprache-option sprache-de"><span class="sprache-voll">Deutsch</span><span class="sprache-kurz" aria-hidden="true">DE</span></label>
-                <span class="sprache-trenner" aria-hidden="true">/</span>
-                <label for="lang-en" class="sprache-option sprache-en" lang="en"><span class="sprache-voll">English</span><span class="sprache-kurz" aria-hidden="true">EN</span></label>
-            </fieldset>
         </div>
     </header>
-    <p class="sprache-hinweis" role="status" lang="en">
-        English version coming soon – this student project is currently available in German.
-    </p>
 
     <aside class="projekt-hinweis" aria-label="Hinweis zum Projekt">
         Hinweis: Dies ist ein fiktives Websiteprojekt im Rahmen der Wirtschaftsinformatik-Vorlesung an der DHBW Heidenheim.
     </aside>
 
-    <main id="inhalt">
+    <main id="inhalt" tabindex="-1">
         <div class="startbild">
             <img src="assets/img/indexbild.avif" alt="Zwei Spieler an einem Schachbrett während einer Partie" width="3000" height="2000" fetchpriority="high">
         </div>
@@ -93,7 +80,7 @@
                 <h1 id="club-titel">Unser Schachclub</h1>
                 <p>Wir sind der Schachclub der DHBW Heidenheim und verbinden Studierende aller Studiengänge, die gemeinsam Schach spielen, lernen und sich messen möchten. Bei uns treffen Anfängerinnen und Anfänger auf erfahrene Spielerinnen und Spieler – du hast dabei immer die freie Wahl, ob du klassisch am Turnierbrett oder digital an deinem Laptop spielst. Alle Studierenden sind willkommen, unabhängig von ihrem Spielniveau.</p>
                 <p class="treffpunkt-badge">
-                    <strong>Treffpunkt (nur Theoriephasen):</strong> Mittwochs ab 18:00 Uhr · Raum A4.14 (ohne Anmeldung · am Brett oder Laptop)
+                    <strong>Treffpunkt (nur Theoriephasen):</strong> Mittwochs ab 18:00 Uhr · Raum A4.14 (kostenlos schnuppern · ohne Anmeldung · am Brett oder Laptop)
                 </p>
             </section>
             <section aria-labelledby="interessen-titel">
@@ -141,7 +128,7 @@
             </section>
             <section aria-labelledby="anmeldung-titel">
                 <h2 id="anmeldung-titel">Interesse?</h2>
-                <a class="anmeldung-link" href="pages/anmeldung.html">Jetzt anmelden</a>
+                <a class="anmeldung-link" href="pages/anmeldung.html">Einstieg planen</a>
             </section>
         </div>
     </main>

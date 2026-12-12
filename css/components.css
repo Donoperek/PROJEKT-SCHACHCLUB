@@ -179,3 +179,8 @@
     transform: none;
   }
 }
+
+.seiten-titel {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}

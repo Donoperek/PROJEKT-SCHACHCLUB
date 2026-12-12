@@ -19,7 +19,7 @@
                 <img src="../assets/icons/logo_transparent_weiss.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-dark">
                 <img src="../assets/icons/logo_transparent.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-light">
             </a>
-            <p class="site-titel"><span class="titel-schachclub">Schachclub HDH</span></p>
+            <p class="site-titel"><a href="../index.html" class="titel-schachclub">Schachclub HDH</a></p>
         </div>
 
         <div class="header-aktionen">
@@ -63,27 +63,15 @@
                     </ul>
                 </nav>
             </details>
-
-            <fieldset class="header-sprache">
-                <legend class="visually-hidden">Sprache wählen</legend>
-                <input type="radio" name="sprache" id="lang-de" class="visually-hidden" checked>
-                <input type="radio" name="sprache" id="lang-en" class="visually-hidden">
-                <label for="lang-de" class="sprache-option sprache-de"><span class="sprache-voll">Deutsch</span><span class="sprache-kurz" aria-hidden="true">DE</span></label>
-                <span class="sprache-trenner" aria-hidden="true">/</span>
-                <label for="lang-en" class="sprache-option sprache-en" lang="en"><span class="sprache-voll">English</span><span class="sprache-kurz" aria-hidden="true">EN</span></label>
-            </fieldset>
         </div>
     </header>
-    <p class="sprache-hinweis" role="status" lang="en">
-        English version coming soon – this student project is currently available in German.
-    </p>
 
     <aside class="projekt-hinweis" aria-label="Hinweis zum Projekt">
         Hinweis: Dies ist ein fiktives Websiteprojekt im Rahmen der
         Wirtschaftsinformatik-Vorlesung an der DHBW Heidenheim.
     </aside>
 
-    <main id="inhalt">
+    <main id="inhalt" tabindex="-1">
         <section class="lernen-seite" aria-labelledby="lernen-titel">
             <header class="seiten-kopf">
                 <p class="seiten-kicker">Schachclub HDH</p>
@@ -97,6 +85,7 @@
             <!-- ==================== Bereich 1: Die Figuren ==================== -->
             <section class="figuren-sektion" aria-labelledby="figuren-titel">
                 <h2 id="figuren-titel" class="lernen-abschnitt-titel">Die Figuren</h2>
+                <p class="bedienhilfe">Wähle eine Figur auf dem Brett oder darunter. Mit der Tastatur gelangst du per Tab zur Auswahl und wechselst mit den Pfeiltasten. Die Vorschau zeigt beide Farben als <strong>weiße Figur auf d4</strong>.</p>
 
                 <div class="figuren-buehne">
                     <!-- Linke Spalte: CSS-Grid 8x8 Schachbrett + Legende + Schnellwahl -->
@@ -106,7 +95,7 @@
                              und schaltet Brett, Zugfelder, Schlagziele, Reset-Button und Info-Karten um. -->
                         <fieldset class="radio-gruppe-versteckt">
                             <legend class="visually-hidden">Schachfigur für Zugvorschau wählen</legend>
-                            <input type="radio" name="schachfigur" id="figur-start" aria-label="Startaufstellung anzeigen" checked>
+                            <input type="radio" name="schachfigur" id="figur-start" aria-label="Zurück zur Startaufstellung" checked>
                             <input type="radio" name="schachfigur" id="figur-koenig" aria-label="König auswählen">
                             <input type="radio" name="schachfigur" id="figur-dame" aria-label="Dame auswählen">
                             <input type="radio" name="schachfigur" id="figur-turm" aria-label="Turm auswählen">
@@ -227,21 +216,19 @@
                         </div>
                     </div>
 
-                    <!-- Rechte Spalte: Figur-Name + Icon + Erklärung -->
-                    <div>
+                    <!-- Die aktuelle Erklärung steht auch ohne Blick auf das Brett zur Verfügung. -->
+                    <div aria-live="polite" aria-atomic="true">
                         <article class="figur-info-karte info-start">
                             <div class="figur-info-kopf">
                                 <h3>Figur auf dem Brett auswählen</h3>
                                 <span class="figur-icon-badge figur-weiss" aria-hidden="true">&#9818;</span>
                             </div>
                             <p>
-                                Klicke direkt auf dem Schachbrett auf eine beliebige <strong>weiße oder schwarze Figur</strong>
-                                (oder nutze die Auswahl darunter). Die Figur wandert in die Brettmitte (d4) und zeigt
-                                dir sofort ihre erlaubten Züge und was sie schlagen kann.
+                                Ein Punkt markiert ein freies Zugfeld. Ein umrahmter schwarzer Bauer markiert ein Schlagziel. Über „Zurück zur Startaufstellung“ siehst du wieder alle Figuren.
                             </p>
                             <ul class="figur-merkmale">
                                 <li><strong>Brettgröße:</strong> 64 Felder (8×8 im Wechsel hell &amp; dunkel)</li>
-                                <li><strong>Ziel des Spiels:</strong> Den gegnerischen König so angreifen, dass er nicht entkommen kann (Schachmatt)</li>
+                                <li><strong>Ziel des Spiels:</strong> Den gegnerischen König so angreifen, dass kein legaler Zug das Schach abwehrt (Schachmatt)</li>
                             </ul>
                         </article>
 
@@ -337,7 +324,7 @@
                             <ul class="figur-merkmale">
                                 <li><strong>Wert:</strong> 1 Punkt (Basiseinheit).</li>
                                 <li><strong>Schlagen:</strong> Schlägt anders als er zieht: immer <strong>ein Feld diagonal vorwärts</strong> (z. B. auf c5 oder e5), niemals geradeaus.</li>
-                                <li><strong>Besonderheit:</strong> Darf vom Startfeld zwei Felder vorrücken, <em>En passant</em> schlagen und sich auf der letzten Reihe umwandeln.</li>
+                                <li><strong>Besonderheit:</strong> Beim ersten Zug darf er zwei Felder vorrücken, wenn beide frei sind. Auf der letzten Reihe muss er sich umwandeln.</li>
                             </ul>
                         </article>
                     </div>
@@ -347,6 +334,7 @@
             <!-- ==================== Bereich 2: Wichtige Regeln (Karussell mit < >) ==================== -->
             <section class="regeln-sektion" aria-labelledby="regeln-titel">
                 <h2 id="regeln-titel" class="lernen-abschnitt-titel">Wichtige Spielregeln &amp; Taktiken</h2>
+                <p class="bedienhilfe">Nutze die Pfeile neben dem Beispiel oder wechsle nach Tab mit den Pfeiltasten zwischen vier Regeln.</p>
 
                 <div class="regeln-karussell">
                     <!-- 4 Radio-Buttons im semantischen <fieldset> steuern per :has(), welche Slide sichtbar ist;
@@ -376,8 +364,7 @@
                             <p>
                                 Steht ein König direkt unter Angriff, steht er im <strong>Schach</strong> und muss die
                                 Drohung sofort abwehren (wegziehen, Figur dazwischenstellen oder Angreifer schlagen).
-                                Gibt es keine Rettung mehr, ist es <strong>Schachmatt</strong>. Steht ein Spieler am Zug
-                                ohne legales Feld, aber sein König ist nicht bedroht, endet die Partie unentschieden (<strong>Patt</strong>).
+                                Gibt es keine Rettung mehr, ist es <strong>Schachmatt</strong>. <strong>Patt</strong> bedeutet: Wer am Zug ist, hat mit keiner Figur einen legalen Zug und steht nicht im Schach. Die Partie endet unentschieden.
                             </p>
                         </div>
                     </article>
@@ -386,7 +373,7 @@
                     <article class="regel-slide slide-2">
                         <div class="regel-visualisierung">
                             <label for="regel-1" class="karussell-pfeil" title="Vorherige Regel"><span aria-hidden="true">&#10094;</span></label>
-                            <div class="mini-regelbrett" role="img" aria-label="Darstellung einer kurzen Rochade: weißer König und Turm tauschen hinter der Bauernkette die Plätze">
+                            <div class="mini-regelbrett" role="img" aria-label="Nach der kurzen weißen Rochade steht der König auf g1 und der Turm auf f1.">
                                 <span class="feld-hell" aria-hidden="true"></span><span class="feld-dunkel" aria-hidden="true"></span><span class="feld-hell" aria-hidden="true"></span><span class="feld-dunkel" aria-hidden="true"></span>
                                 <span class="feld-dunkel" aria-hidden="true"></span><span class="feld-hell" aria-hidden="true"></span><span class="feld-dunkel" aria-hidden="true"></span><span class="feld-hell" aria-hidden="true"></span>
                                 <span class="feld-hell figur-weiss" aria-hidden="true">&#9823;</span><span class="feld-dunkel figur-weiss" aria-hidden="true">&#9823;</span><span class="feld-hell figur-weiss" aria-hidden="true">&#9823;</span><span class="feld-dunkel figur-weiss" aria-hidden="true">&#9823;</span>
@@ -398,10 +385,7 @@
                             <span class="regel-zaehler">2 / 4</span>
                             <h3>Die Rochade</h3>
                             <p>
-                                Die einzige Gelegenheit, bei der sich <strong>zwei Figuren gleichzeitig</strong> bewegen:
-                                Der König wandert zwei Felder auf einen Turm zu, der Turm springt auf das Feld daneben.
-                                Bedingung: Weder König noch Turm wurden vorher bewegt, alle Felder dazwischen sind frei
-                                und der König steht weder im Schach noch zieht er über ein bedrohtes Feld.
+                                Bei der <strong>kurzen weißen Rochade</strong> zieht der König von e1 nach g1, der Turm von h1 nach f1. Bei der langen Rochade zieht der König von e1 nach c1, der Turm von a1 nach d1. Für Schwarz gilt dasselbe auf der achten Reihe. König und beteiligter Turm dürfen noch nicht gezogen haben. Zwischen ihnen müssen alle Felder frei sein. Start-, Durchgangs- und Zielfeld des Königs dürfen nicht angegriffen sein.
                             </p>
                         </div>
                     </article>
@@ -446,7 +430,7 @@
                             <span class="regel-zaehler">4 / 4</span>
                             <h3>Die 3 goldenen Eröffnungsregeln</h3>
                             <p>
-                                Für deinen perfekten Start gelten drei Grundprinzipien: <strong>1. Zentrum besetzen</strong>
+                                Drei Tipps für die Eröffnung: <strong>1. Das Zentrum kontrollieren</strong>
                                 (z. B. mit e4/d4 oder c5 in der Sizilianischen Verteidigung), <strong>2. Springer und Läufer
                                 früh entwickeln</strong>, statt dieselbe Figur zweimal zu ziehen, und <strong>3. früh rochieren</strong>,
                                 um deinen König in Sicherheit zu bringen.
@@ -484,7 +468,7 @@
                     <h2 id="lernen-cta-titel">Direkt am Brett ausprobieren?</h2>
                     <p>Komm während der Theoriephasen mittwochs ab 18:00 Uhr in Raum A4.14 vorbei – Bretter und Uhren warten vor Ort, oder bring einfach deinen Laptop mit.</p>
                 </div>
-                <a href="anmeldung.html" class="seiten-cta-btn">Jetzt zum Training anmelden</a>
+                <a href="anmeldung.html#schnuppern-titel" class="seiten-cta-btn">Zum kostenlosen Schnuppertraining</a>
             </section>
         </section>
     </main>

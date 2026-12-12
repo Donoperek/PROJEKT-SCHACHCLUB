@@ -19,7 +19,7 @@
                 <img src="../assets/icons/logo_transparent_weiss.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-dark">
                 <img src="../assets/icons/logo_transparent.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-light">
             </a>
-            <p class="site-titel"><span class="titel-schachclub">Schachclub HDH</span></p>
+            <p class="site-titel"><a href="../index.html" class="titel-schachclub">Schachclub HDH</a></p>
         </div>
 
         <div class="header-aktionen">
@@ -63,33 +63,21 @@
                     </ul>
                 </nav>
             </details>
-
-            <fieldset class="header-sprache">
-                <legend class="visually-hidden">Sprache wählen</legend>
-                <input type="radio" name="sprache" id="lang-de" class="visually-hidden" checked>
-                <input type="radio" name="sprache" id="lang-en" class="visually-hidden">
-                <label for="lang-de" class="sprache-option sprache-de"><span class="sprache-voll">Deutsch</span><span class="sprache-kurz" aria-hidden="true">DE</span></label>
-                <span class="sprache-trenner" aria-hidden="true">/</span>
-                <label for="lang-en" class="sprache-option sprache-en" lang="en"><span class="sprache-voll">English</span><span class="sprache-kurz" aria-hidden="true">EN</span></label>
-            </fieldset>
         </div>
     </header>
-    <p class="sprache-hinweis" role="status" lang="en">
-        English version coming soon – this student project is currently available in German.
-    </p>
 
     <aside class="projekt-hinweis" aria-label="Hinweis zum Projekt">
         Hinweis: Dies ist ein fiktives Websiteprojekt im Rahmen der
         Wirtschaftsinformatik-Vorlesung an der DHBW Heidenheim.
     </aside>
 
-    <main id="inhalt">
+    <main id="inhalt" tabindex="-1">
         <section class="rangliste-seite" aria-labelledby="rangliste-titel">
             <div class="rangliste-kopf">
                 <div>
                     <p class="seiten-kicker">Schachclub HDH</p>
-                    <h1 id="rangliste-titel">Offizielle Hochschul-Rangliste</h1>
-                    <p class="rangliste-untertitel">Schnellschach- und Blitz-Elo für Studierende</p>
+                    <h1 id="rangliste-titel">Hochschul-Rangliste</h1>
+                    <p class="rangliste-untertitel">Die besten sieben von 38 Studierenden · Beispieldaten einschließlich der Clubstatistik</p>
                 </div>
 
                 <!-- Modus-Umschalter zwischen Standard- und Blitz-Rangliste im semantischen <fieldset>:
@@ -109,6 +97,7 @@
                     <div class="ranglisten-tabelle-kopf">
                         <h2>Schnellschach-Elo-Rangliste</h2>
                     </div>
+                    <p class="scroll-hilfe">Weitere Spalten durch seitliches Wischen oder mit Tab und den Pfeiltasten anzeigen.</p>
                     <div class="tabelle-scroll" tabindex="0" role="region" aria-label="Schnellschach-Elo-Rangliste">
                         <table>
                             <caption class="visually-hidden">Schnellschach-Elo-Rangliste des DHBW Schachclubs</caption>
@@ -124,7 +113,7 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td><span class="platz platz-gold">1</span><span class="trend trend-auf"><span aria-hidden="true">▲1</span><span class="visually-hidden">1 Platz aufgestiegen</span></span></td>
+                                    <td><span class="platz platz-gold">1</span><span class="trend trend-auf"><span aria-hidden="true">▲1</span><span class="visually-hidden">Vorwoche Platz 2, 1 Platz aufgestiegen</span></span></td>
                                     <th scope="row" class="spieler">
                                         <span class="spieler-avatar" aria-hidden="true">NT</span>
                                         <span><strong>Nils Tögel</strong></span>
@@ -132,10 +121,10 @@
                                     <td><span class="kurs">WWI26</span></td>
                                     <td class="rating">1925</td>
                                     <td class="bilanz"><span class="bilanz-sieg">14</span> / 3 / <span class="bilanz-niederlage">2</span></td>
-                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 4 Siege, 1 Remis"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span></span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte fünf Partien, älteste zuerst: Sieg, Sieg, Remis, Sieg, Sieg"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span></span></td>
                                 </tr>
                                 <tr>
-                                    <td><span class="platz platz-silber">2</span><span class="trend trend-auf"><span aria-hidden="true">▲1</span><span class="visually-hidden">1 Platz aufgestiegen</span></span></td>
+                                    <td><span class="platz platz-silber">2</span><span class="trend trend-ab"><span aria-hidden="true">▼1</span><span class="visually-hidden">Vorwoche Platz 1, 1 Platz abgestiegen</span></span></td>
                                     <th scope="row" class="spieler">
                                         <span class="spieler-avatar" aria-hidden="true">AL</span>
                                         <span><strong>Anna Lindner</strong></span>
@@ -143,10 +132,10 @@
                                     <td><span class="kurs">BWL25</span></td>
                                     <td class="rating">1560</td>
                                     <td class="bilanz"><span class="bilanz-sieg">11</span> / 4 / <span class="bilanz-niederlage">3</span></td>
-                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 3 Siege, 1 Remis, 1 Niederlage"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span></span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte fünf Partien, älteste zuerst: Sieg, Remis, Sieg, Sieg, Niederlage"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span></span></td>
                                 </tr>
                                 <tr>
-                                    <td><span class="platz platz-bronze">3</span><span class="trend trend-ab"><span aria-hidden="true">▼1</span><span class="visually-hidden">1 Platz abgestiegen</span></span></td>
+                                    <td><span class="platz platz-bronze">3</span><span class="trend trend-auf"><span aria-hidden="true">▲1</span><span class="visually-hidden">Vorwoche Platz 4, 1 Platz aufgestiegen</span></span></td>
                                     <th scope="row" class="spieler">
                                         <span class="spieler-avatar" aria-hidden="true">JK</span>
                                         <span><strong>Jeremy Koros</strong></span>
@@ -154,10 +143,10 @@
                                     <td><span class="kurs">WWI26</span></td>
                                     <td class="rating">1515</td>
                                     <td class="bilanz"><span class="bilanz-sieg">10</span> / 3 / <span class="bilanz-niederlage">4</span></td>
-                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 3 Siege, 1 Remis, 1 Niederlage"><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span></span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte fünf Partien, älteste zuerst: Niederlage, Sieg, Sieg, Remis, Sieg"><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span></span></td>
                                 </tr>
                                 <tr>
-                                    <td><span class="platz">4</span><span class="trend trend-auf"><span aria-hidden="true">▲1</span><span class="visually-hidden">1 Platz aufgestiegen</span></span></td>
+                                    <td><span class="platz">4</span><span class="trend trend-ab"><span aria-hidden="true">▼1</span><span class="visually-hidden">Vorwoche Platz 3, 1 Platz abgestiegen</span></span></td>
                                     <th scope="row" class="spieler">
                                         <span class="spieler-avatar" aria-hidden="true">AS</span>
                                         <span><strong>Adrian Stanaszek</strong></span>
@@ -165,10 +154,10 @@
                                     <td><span class="kurs">WWI26</span></td>
                                     <td class="rating">1420</td>
                                     <td class="bilanz"><span class="bilanz-sieg">9</span> / 4 / <span class="bilanz-niederlage">4</span></td>
-                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 3 Siege, 1 Remis, 1 Niederlage"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-sieg" aria-hidden="true">S</span></span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte fünf Partien, älteste zuerst: Sieg, Sieg, Remis, Niederlage, Sieg"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-sieg" aria-hidden="true">S</span></span></td>
                                 </tr>
                                 <tr>
-                                    <td><span class="platz">5</span><span class="trend"><span aria-hidden="true">–</span><span class="visually-hidden">Platzierung unverändert</span></span></td>
+                                    <td><span class="platz">5</span><span class="trend"><span aria-hidden="true">–</span><span class="visually-hidden">Vorwoche Platz 5, Platzierung unverändert</span></span></td>
                                     <th scope="row" class="spieler">
                                         <span class="spieler-avatar" aria-hidden="true">SR</span>
                                         <span><strong>Sophie Richter</strong></span>
@@ -176,10 +165,10 @@
                                     <td><span class="kurs">DS&amp;KI26</span></td>
                                     <td class="rating">1245</td>
                                     <td class="bilanz"><span class="bilanz-sieg">8</span> / 5 / <span class="bilanz-niederlage">5</span></td>
-                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 2 Siege, 2 Remis, 1 Niederlage"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span></span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte fünf Partien, älteste zuerst: Sieg, Niederlage, Remis, Sieg, Remis"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span></span></td>
                                 </tr>
                                 <tr>
-                                    <td><span class="platz">6</span><span class="trend trend-auf"><span aria-hidden="true">▲1</span><span class="visually-hidden">1 Platz aufgestiegen</span></span></td>
+                                    <td><span class="platz">6</span><span class="trend trend-auf"><span aria-hidden="true">▲1</span><span class="visually-hidden">Vorwoche Platz 7, 1 Platz aufgestiegen</span></span></td>
                                     <th scope="row" class="spieler">
                                         <span class="spieler-avatar" aria-hidden="true">NG</span>
                                         <span><strong>Nicolas Grüne</strong></span>
@@ -187,10 +176,10 @@
                                     <td><span class="kurs">WWI26</span></td>
                                     <td class="rating">940</td>
                                     <td class="bilanz"><span class="bilanz-sieg">7</span> / 2 / <span class="bilanz-niederlage">6</span></td>
-                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 3 Siege, 1 Remis, 1 Niederlage"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span></span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte fünf Partien, älteste zuerst: Sieg, Sieg, Niederlage, Remis, Sieg"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span></span></td>
                                 </tr>
                                 <tr>
-                                    <td><span class="platz">7</span><span class="trend trend-ab"><span aria-hidden="true">▼1</span><span class="visually-hidden">1 Platz abgestiegen</span></span></td>
+                                    <td><span class="platz">7</span><span class="trend trend-ab"><span aria-hidden="true">▼1</span><span class="visually-hidden">Vorwoche Platz 6, 1 Platz abgestiegen</span></span></td>
                                     <th scope="row" class="spieler">
                                         <span class="spieler-avatar" aria-hidden="true">TW</span>
                                         <span><strong>Timo Waldmann</strong></span>
@@ -198,13 +187,13 @@
                                     <td><span class="kurs">BWLI25</span></td>
                                     <td class="rating">655</td>
                                     <td class="bilanz"><span class="bilanz-sieg">4</span> / 2 / <span class="bilanz-niederlage">6</span></td>
-                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 1 Sieg, 1 Remis, 3 Niederlagen"><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-niederlage" aria-hidden="true">N</span></span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte fünf Partien, älteste zuerst: Niederlage, Sieg, Niederlage, Remis, Niederlage"><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-niederlage" aria-hidden="true">N</span></span></td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
-                <p class="ranglisten-fussnote">Modus: Schnellschach-Elo-Rating (10+5) · S = Sieg, U = Unentschieden, N = Niederlage (fiktive Beispielwerte, neueste Partie rechts).</p>
+                <p class="ranglisten-fussnote">Schnellschach-Elo-Rating (10+5) · ▲ gestiegen, ▼ gefallen, – unverändert gegenüber der Vorwoche · S = Sieg, U = Unentschieden, N = Niederlage (fiktive Beispielwerte, neueste Partie rechts).</p>
             </div>
 
             <!-- Panel 2: sichtbar bei #modus-blitz:checked -->
@@ -213,6 +202,7 @@
                     <div class="ranglisten-tabelle-kopf">
                         <h2>Blitz-Elo-Rangliste</h2>
                     </div>
+                    <p class="scroll-hilfe">Weitere Spalten durch seitliches Wischen oder mit Tab und den Pfeiltasten anzeigen.</p>
                     <div class="tabelle-scroll" tabindex="0" role="region" aria-label="Blitz-Elo-Rangliste">
                         <table>
                             <caption class="visually-hidden">Blitz-Elo-Rangliste des DHBW Schachclubs</caption>
@@ -228,7 +218,7 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td><span class="platz platz-gold">1</span><span class="trend trend-auf"><span aria-hidden="true">▲2</span><span class="visually-hidden">2 Plätze aufgestiegen</span></span></td>
+                                    <td><span class="platz platz-gold">1</span><span class="trend trend-auf"><span aria-hidden="true">▲2</span><span class="visually-hidden">Vorwoche Platz 3, 2 Plätze aufgestiegen</span></span></td>
                                     <th scope="row" class="spieler">
                                         <span class="spieler-avatar" aria-hidden="true">NT</span>
                                         <span><strong>Nils Tögel</strong></span>
@@ -236,10 +226,10 @@
                                     <td><span class="kurs">WWI26</span></td>
                                     <td class="rating">1890</td>
                                     <td class="bilanz"><span class="bilanz-sieg">26</span> / 3 / <span class="bilanz-niederlage">5</span></td>
-                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 4 Siege, 1 Remis"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span></span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte fünf Partien, älteste zuerst: Sieg, Sieg, Sieg, Sieg, Remis"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span></span></td>
                                 </tr>
                                 <tr>
-                                    <td><span class="platz platz-silber">2</span><span class="trend trend-ab"><span aria-hidden="true">▼1</span><span class="visually-hidden">1 Platz abgestiegen</span></span></td>
+                                    <td><span class="platz platz-silber">2</span><span class="trend trend-ab"><span aria-hidden="true">▼1</span><span class="visually-hidden">Vorwoche Platz 1, 1 Platz abgestiegen</span></span></td>
                                     <th scope="row" class="spieler">
                                         <span class="spieler-avatar" aria-hidden="true">JK</span>
                                         <span><strong>Jeremy Koros</strong></span>
@@ -247,10 +237,10 @@
                                     <td><span class="kurs">WWI26</span></td>
                                     <td class="rating">1534</td>
                                     <td class="bilanz"><span class="bilanz-sieg">20</span> / 4 / <span class="bilanz-niederlage">6</span></td>
-                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 4 Siege, 1 Niederlage"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span></span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte fünf Partien, älteste zuerst: Sieg, Niederlage, Sieg, Sieg, Sieg"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span></span></td>
                                 </tr>
                                 <tr>
-                                    <td><span class="platz platz-bronze">3</span><span class="trend trend-auf"><span aria-hidden="true">▲1</span><span class="visually-hidden">1 Platz aufgestiegen</span></span></td>
+                                    <td><span class="platz platz-bronze">3</span><span class="trend trend-ab"><span aria-hidden="true">▼1</span><span class="visually-hidden">Vorwoche Platz 2, 1 Platz abgestiegen</span></span></td>
                                     <th scope="row" class="spieler">
                                         <span class="spieler-avatar" aria-hidden="true">AL</span>
                                         <span><strong>Anna Lindner</strong></span>
@@ -258,10 +248,10 @@
                                     <td><span class="kurs">BWL25</span></td>
                                     <td class="rating">1488</td>
                                     <td class="bilanz"><span class="bilanz-sieg">16</span> / 2 / <span class="bilanz-niederlage">8</span></td>
-                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 3 Siege, 1 Remis, 1 Niederlage"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-sieg" aria-hidden="true">S</span></span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte fünf Partien, älteste zuerst: Sieg, Sieg, Remis, Niederlage, Sieg"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-sieg" aria-hidden="true">S</span></span></td>
                                 </tr>
                                 <tr>
-                                    <td><span class="platz">4</span><span class="trend trend-auf"><span aria-hidden="true">▲1</span><span class="visually-hidden">1 Platz aufgestiegen</span></span></td>
+                                    <td><span class="platz">4</span><span class="trend trend-auf"><span aria-hidden="true">▲1</span><span class="visually-hidden">Vorwoche Platz 5, 1 Platz aufgestiegen</span></span></td>
                                     <th scope="row" class="spieler">
                                         <span class="spieler-avatar" aria-hidden="true">AS</span>
                                         <span><strong>Adrian Stanaszek</strong></span>
@@ -269,10 +259,10 @@
                                     <td><span class="kurs">WWI26</span></td>
                                     <td class="rating">1395</td>
                                     <td class="bilanz"><span class="bilanz-sieg">15</span> / 3 / <span class="bilanz-niederlage">7</span></td>
-                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 3 Siege, 1 Remis, 1 Niederlage"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span></span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte fünf Partien, älteste zuerst: Sieg, Remis, Sieg, Sieg, Niederlage"><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span></span></td>
                                 </tr>
                                 <tr>
-                                    <td><span class="platz">5</span><span class="trend"><span aria-hidden="true">–</span><span class="visually-hidden">Platzierung unverändert</span></span></td>
+                                    <td><span class="platz">5</span><span class="trend trend-ab"><span aria-hidden="true">▼1</span><span class="visually-hidden">Vorwoche Platz 4, 1 Platz abgestiegen</span></span></td>
                                     <th scope="row" class="spieler">
                                         <span class="spieler-avatar" aria-hidden="true">SR</span>
                                         <span><strong>Sophie Richter</strong></span>
@@ -280,10 +270,10 @@
                                     <td><span class="kurs">DS&amp;KI26</span></td>
                                     <td class="rating">1212</td>
                                     <td class="bilanz"><span class="bilanz-sieg">13</span> / 6 / <span class="bilanz-niederlage">9</span></td>
-                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 2 Siege, 2 Remis, 1 Niederlage"><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span></span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte fünf Partien, älteste zuerst: Remis, Sieg, Niederlage, Sieg, Remis"><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span></span></td>
                                 </tr>
                                 <tr>
-                                    <td><span class="platz">6</span><span class="trend trend-auf"><span aria-hidden="true">▲1</span><span class="visually-hidden">1 Platz aufgestiegen</span></span></td>
+                                    <td><span class="platz">6</span><span class="trend trend-auf"><span aria-hidden="true">▲1</span><span class="visually-hidden">Vorwoche Platz 7, 1 Platz aufgestiegen</span></span></td>
                                     <th scope="row" class="spieler">
                                         <span class="spieler-avatar" aria-hidden="true">NG</span>
                                         <span><strong>Nicolas Grüne</strong></span>
@@ -291,10 +281,10 @@
                                     <td><span class="kurs">WWI26</span></td>
                                     <td class="rating">900</td>
                                     <td class="bilanz"><span class="bilanz-sieg">12</span> / 3 / <span class="bilanz-niederlage">10</span></td>
-                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 3 Siege, 1 Remis, 1 Niederlage"><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span></span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte fünf Partien, älteste zuerst: Niederlage, Sieg, Sieg, Remis, Sieg"><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span></span></td>
                                 </tr>
                                 <tr>
-                                    <td><span class="platz">7</span><span class="trend trend-ab"><span aria-hidden="true">▼2</span><span class="visually-hidden">2 Plätze abgestiegen</span></span></td>
+                                    <td><span class="platz">7</span><span class="trend trend-ab"><span aria-hidden="true">▼1</span><span class="visually-hidden">Vorwoche Platz 6, 1 Platz abgestiegen</span></span></td>
                                     <th scope="row" class="spieler">
                                         <span class="spieler-avatar" aria-hidden="true">TW</span>
                                         <span><strong>Timo Waldmann</strong></span>
@@ -302,13 +292,13 @@
                                     <td><span class="kurs">BWLI25</span></td>
                                     <td class="rating">616</td>
                                     <td class="bilanz"><span class="bilanz-sieg">5</span> / 2 / <span class="bilanz-niederlage">3</span></td>
-                                    <td><span class="form" role="img" aria-label="Letzte 5 Partien: 1 Sieg, 2 Remis, 2 Niederlagen"><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-remis" aria-hidden="true">U</span></span></td>
+                                    <td><span class="form" role="img" aria-label="Letzte fünf Partien, älteste zuerst: Niederlage, Remis, Sieg, Niederlage, Remis"><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-remis" aria-hidden="true">U</span><span class="form-badge form-sieg" aria-hidden="true">S</span><span class="form-badge form-niederlage" aria-hidden="true">N</span><span class="form-badge form-remis" aria-hidden="true">U</span></span></td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
-                <p class="ranglisten-fussnote">Modus: Blitz-Elo-Rating (3+2) · S = Sieg, U = Unentschieden, N = Niederlage (fiktive Beispielwerte, neueste Partie rechts).</p>
+                <p class="ranglisten-fussnote">Blitz-Elo-Rating (3+2) · ▲ gestiegen, ▼ gefallen, – unverändert gegenüber der Vorwoche · S = Sieg, U = Unentschieden, N = Niederlage (fiktive Beispielwerte, neueste Partie rechts).</p>
             </div>
 
             <aside class="rangliste-statistik" aria-label="Club-Statistiken">
@@ -360,7 +350,7 @@
                     <h2 id="rangliste-cta-titel">Selbst in die Rangliste einsteigen?</h2>
                     <p>Spiele beim nächsten Turnierabend mit und sammle deine ersten DHBW-Elo-Punkte.</p>
                 </div>
-                <a href="anmeldung.html#anmelden-formular" class="seiten-cta-btn">Für das nächste Turnier anmelden</a>
+                <a href="anmeldung.html#anmelden-formular" class="seiten-cta-btn">Zur Turnieranmeldung (Demo)</a>
             </section>
         </section>
     </main>

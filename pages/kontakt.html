@@ -19,7 +19,7 @@
                 <img src="../assets/icons/logo_transparent_weiss.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-dark">
                 <img src="../assets/icons/logo_transparent.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-light">
             </a>
-            <p class="site-titel"><span class="titel-schachclub">Schachclub HDH</span></p>
+            <p class="site-titel"><a href="../index.html" class="titel-schachclub">Schachclub HDH</a></p>
         </div>
 
         <div class="header-aktionen">
@@ -63,27 +63,15 @@
                     </ul>
                 </nav>
             </details>
-
-            <fieldset class="header-sprache">
-                <legend class="visually-hidden">Sprache wählen</legend>
-                <input type="radio" name="sprache" id="lang-de" class="visually-hidden" checked>
-                <input type="radio" name="sprache" id="lang-en" class="visually-hidden">
-                <label for="lang-de" class="sprache-option sprache-de"><span class="sprache-voll">Deutsch</span><span class="sprache-kurz" aria-hidden="true">DE</span></label>
-                <span class="sprache-trenner" aria-hidden="true">/</span>
-                <label for="lang-en" class="sprache-option sprache-en" lang="en"><span class="sprache-voll">English</span><span class="sprache-kurz" aria-hidden="true">EN</span></label>
-            </fieldset>
         </div>
     </header>
-    <p class="sprache-hinweis" role="status" lang="en">
-        English version coming soon – this student project is currently available in German.
-    </p>
 
     <aside class="projekt-hinweis" aria-label="Hinweis zum Projekt">
         Hinweis: Dies ist ein fiktives Websiteprojekt im Rahmen der
         Wirtschaftsinformatik-Vorlesung an der DHBW Heidenheim.
     </aside>
 
-    <main id="inhalt">
+    <main id="inhalt" tabindex="-1">
         <section class="kontakt-seite" aria-labelledby="kontakt-titel">
             <header class="seiten-kopf">
                 <p class="seiten-kicker">Schachclub HDH</p>
@@ -187,9 +175,10 @@
                 </div>
 
                 <div id="kontakt-formular" class="kontakt-formular-box">
-                    <h2>Kurze Nachricht schreiben</h2>
+                    <h2>Kontaktformular ausprobieren</h2>
                     <!-- Nach Browser-Prüfung springt action="#kontakt-bestaetigung" zur Hinweisbox unten und blendet sie über CSS :target ein -->
-                    <form class="anmelde-formular" action="#kontakt-bestaetigung" method="get">
+                    <form class="anmelde-formular" action="#kontakt-bestaetigung" method="get" autocomplete="off" aria-describedby="demo-hinweis">
+                        <p class="demo-hinweis" id="demo-hinweis"><strong>Formular zum Ausprobieren.</strong> Nutze nur Beispieldaten. Es wird keine Nachricht verschickt. Deine Eingaben werden nicht übertragen.</p>
                         <p class="formular-pflicht-hinweis">
                             Felder mit <span class="pflichtfeld" aria-hidden="true">*</span> sind Pflichtfelder.
                         </p>
@@ -200,7 +189,6 @@
                                 <input
                                     type="text"
                                     id="kontakt-name"
-                                    name="name"
                                     placeholder="z. B. Lukas Meyer"
                                     autocomplete="name"
                                     required
@@ -212,8 +200,7 @@
                                 <input
                                     type="email"
                                     id="kontakt-email"
-                                    name="email"
-                                    placeholder="name@student.dhbw-heidenheim.de"
+                                    placeholder="name@example.org"
                                     autocomplete="email"
                                     required
                                 >
@@ -222,11 +209,11 @@
 
                         <div class="formular-feld">
                             <label for="kontakt-empfaenger">Ansprechperson / Thema</label>
-                            <select id="kontakt-empfaenger" name="empfaenger">
-                                <option value="nils">Neumitglieder &amp; Einstieg (Nils)</option>
-                                <option value="adrian">Vision, Clubleitung &amp; Turniere (Adrian)</option>
-                                <option value="nicolas">Organisation &amp; Design (Nicolas)</option>
-                                <option value="jeremy">Technik &amp; Website (Jeremy)</option>
+                            <select id="kontakt-empfaenger">
+                                <option value="nils">Einstieg (Nils)</option>
+                                <option value="adrian">Turniere (Adrian)</option>
+                                <option value="nicolas">Design (Nicolas)</option>
+                                <option value="jeremy">Technik (Jeremy)</option>
                             </select>
                         </div>
 
@@ -234,21 +221,19 @@
                             <label for="kontakt-nachricht">Deine Nachricht <span class="pflichtfeld" aria-hidden="true">*</span></label>
                             <textarea
                                 id="kontakt-nachricht"
-                                name="nachricht"
                                 rows="4"
                                 placeholder="Schreib uns kurz dein Anliegen …"
                                 required
                             ></textarea>
                         </div>
 
-                        <button type="submit" class="anmelde-button">Nachricht absenden</button>
+                        <button type="submit" class="anmelde-button">Eingaben prüfen</button>
                     </form>
 
                     <!-- Bestätigungshinweis über CSS :target -->
-                    <div id="kontakt-bestaetigung" class="anmeldung-bestaetigung" role="status">
+                    <div id="kontakt-bestaetigung" class="anmeldung-bestaetigung" tabindex="-1" role="region" aria-label="Ergebnis der Formularprüfung">
                         <p>
-                            <strong>Hinweis zur Vorschau:</strong> Da diese Website ohne Backend läuft, wird
-                            deine Nachricht noch nicht versendet. Schreib uns alternativ direkt per
+                            <strong>Formularprüfung abgeschlossen.</strong> Es wurde keine Nachricht verschickt. Für eine echte Anfrage erreichst du das Projektteam per
                             <a href="mailto:stanaszeka.wwi26@student.dhbw-heidenheim.de" class="recht-link">stanaszeka.wwi26@student.dhbw-heidenheim.de</a>
                             oder komm während der Theoriephasen mittwochs in Raum A4.14 vorbei!
                         </p>

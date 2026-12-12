@@ -19,7 +19,7 @@
                 <img src="../assets/icons/logo_transparent_weiss.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-dark">
                 <img src="../assets/icons/logo_transparent.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-light">
             </a>
-            <p class="site-titel"><span class="titel-schachclub">Schachclub HDH</span></p>
+            <p class="site-titel"><a href="../index.html" class="titel-schachclub">Schachclub HDH</a></p>
         </div>
 
         <div class="header-aktionen">
@@ -63,34 +63,22 @@
                     </ul>
                 </nav>
             </details>
-
-            <fieldset class="header-sprache">
-                <legend class="visually-hidden">Sprache wählen</legend>
-                <input type="radio" name="sprache" id="lang-de" class="visually-hidden" checked>
-                <input type="radio" name="sprache" id="lang-en" class="visually-hidden">
-                <label for="lang-de" class="sprache-option sprache-de"><span class="sprache-voll">Deutsch</span><span class="sprache-kurz" aria-hidden="true">DE</span></label>
-                <span class="sprache-trenner" aria-hidden="true">/</span>
-                <label for="lang-en" class="sprache-option sprache-en" lang="en"><span class="sprache-voll">English</span><span class="sprache-kurz" aria-hidden="true">EN</span></label>
-            </fieldset>
         </div>
     </header>
-    <p class="sprache-hinweis" role="status" lang="en">
-        English version coming soon – this student project is currently available in German.
-    </p>
 
     <aside class="projekt-hinweis" aria-label="Hinweis zum Projekt">
         Hinweis: Dies ist ein fiktives Websiteprojekt im Rahmen der
         Wirtschaftsinformatik-Vorlesung an der DHBW Heidenheim.
     </aside>
 
-    <main id="inhalt">
+    <main id="inhalt" tabindex="-1">
         <section class="anmeldung-seite" aria-labelledby="anmeldung-haupttitel">
             <header class="seiten-kopf">
                 <p class="seiten-kicker">Schachclub HDH</p>
                 <h1 id="anmeldung-haupttitel" class="seiten-titel">Anmeldung &amp; Schnuppertraining</h1>
                 <p class="seiten-einleitung">
-                    Häufige Fragen zum Einstieg, unverbindliches Reinschnuppern sowie die Anmeldung für
-                    feste Mitgliedschaft und Campus-Turniere.
+                    Häufige Fragen zum Einstieg, unverbindliches Reinschnuppern sowie ein Beispielformular für
+                    Mitgliedschaft und Campus-Turniere.
                 </p>
             </header>
 
@@ -129,22 +117,22 @@
                 </div>
 
                 <p class="anmeldung-hinweistext">
-                    Noch etwas offen? Schreib uns gerne über das <a href="kontakt.html">Kontaktformular</a>.
+                    Noch etwas offen? Auf der <a href="kontakt.html">Kontaktseite</a> findest du die E-Mail-Adressen des Teams.
                 </p>
             </section>
 
             <!-- 2. Bereich: Schnuppern? -->
             <section class="anmeldung-block schnuppern-karte" aria-labelledby="schnuppern-titel">
-                <!-- Schnupper-Toggle: Checkbox steht vor .schnupper-bestaetigung; beide <label for="schnupper-toggle"> öffnen/schließen die Box -->
+                <!-- Schnupper-Toggle: Checkbox steht vor .schnupper-bestaetigung; das zugehörige Label öffnet und schließt die Box -->
                 <input type="checkbox" id="schnupper-toggle" class="visually-hidden">
                 <h2 id="schnuppern-titel" class="anmeldung-abschnitt-titel">Erst einmal reinschnuppern?</h2>
                 <p>
-                    Für einen unverbindlichen ersten Abend brauchst du kein Formular: Komm einfach vorbei,
+                    Dein erster Abend ist kostenlos. Du brauchst keine Anmeldung. Komm einfach vorbei,
                     probier unsere Bretter aus oder spiel digital am eigenen Laptop eine lockere
                     Kennenlern-Partie gegen andere DHBW-Studierende.
                 </p>
                 <div class="schnuppern-aktionen">
-                    <label for="schnupper-toggle" class="schnuppern-button">Ich komme zum Schnuppern (freiwillig)</label>
+                    <label for="schnupper-toggle" class="schnuppern-button">Infos zum ersten Besuch anzeigen</label>
                 </div>
 
                 <div class="anmeldung-bestaetigung schnupper-bestaetigung" role="status">
@@ -152,7 +140,7 @@
                         <strong>Stark, wir freuen uns auf dich!</strong> Du musst nichts weiter ausfüllen –
                         schau einfach beim nächsten Mittwochstraining in der Theoriephase vorbei.
                     </p>
-                    <label for="schnupper-toggle" class="bestaetigung-schliessen">Hinweis schließen</label>
+                    <p>Treffpunkt ist Raum A4.14 um 18 Uhr. Zum Ausblenden erneut auf „Infos zum ersten Besuch anzeigen“ drücken.</p>
                 </div>
             </section>
 
@@ -160,36 +148,34 @@
             <section id="anmelden-formular" class="anmeldung-block" aria-labelledby="anmelden-titel">
                 <h2 id="anmelden-titel" class="anmeldung-unterstrichen">Fest dabei sein &amp; Turniere</h2>
                 <p class="anmeldung-untertitel">
-                    Dieses Formular richtet sich an alle, die dauerhaft in den Verteiler aufgenommen werden,
-                    einen festen Platz reservieren oder sich für das nächste Turnier anmelden möchten.
+                    Wähle einen Anlass aus. Für das Blitzturnier wählst du „Turnier“, für den Standortvergleich „Hochschulteam“. Den genauen Termin kannst du unten ergänzen.
                 </p>
 
                 <!-- Nach Browser-Prüfung (required / type="email") springt action="#anmeldung-bestaetigung" zur Box unten und aktiviert dort CSS :target -->
-                <form class="anmelde-formular" action="#anmeldung-bestaetigung" method="get">
+                <form class="anmelde-formular" action="#anmeldung-bestaetigung" method="get" autocomplete="off" aria-describedby="demo-hinweis">
+                    <p class="demo-hinweis" id="demo-hinweis"><strong>Formular zum Ausprobieren.</strong> Nutze nur Beispieldaten. Du meldest dich damit nicht an. Deine Eingaben werden nicht übertragen.</p>
                     <p class="formular-pflicht-hinweis">
                         Felder mit <span class="pflichtfeld" aria-hidden="true">*</span> sind Pflichtfelder.
                     </p>
 
                     <div class="formular-zeile">
                         <div class="formular-feld">
-                            <label for="anmeldung-name">Name &amp; Kurs <span class="pflichtfeld" aria-hidden="true">*</span></label>
+                            <label for="anmeldung-name">Name und Kurs <span class="pflichtfeld" aria-hidden="true">*</span></label>
                             <input
                                 type="text"
                                 id="anmeldung-name"
-                                name="name"
-                                placeholder="z. B. Max Mustermann, WWI26"
+                                placeholder="z. B. Max, WWI26"
                                 autocomplete="name"
                                 required
                             >
                         </div>
 
                         <div class="formular-feld">
-                            <label for="anmeldung-email">DHBW E-Mail Adresse <span class="pflichtfeld" aria-hidden="true">*</span></label>
+                            <label for="anmeldung-email">E-Mail-Adresse <span class="pflichtfeld" aria-hidden="true">*</span></label>
                             <input
                                 type="email"
                                 id="anmeldung-email"
-                                name="email"
-                                placeholder="MustermannM.wwi26@student.dhbw-heidenheim.de"
+                                placeholder="name@example.org"
                                 autocomplete="email"
                                 required
                             >
@@ -197,12 +183,13 @@
                     </div>
 
                     <div class="formular-feld">
-                        <label for="anmeldung-zweck">Wofür möchtest du dich eintragen?</label>
-                        <select id="anmeldung-zweck" name="zweck">
-                            <option value="mitgliedschaft">Feste Mitgliedschaft</option>
-                            <option value="turnier">Interne Turniere &amp; Events (Blitzturnier / Semester-Opening / Standort-Match)</option>
-                            <option value="hochschulliga">Mannschaftsspielbetrieb / Hochschulliga</option>
-                            <option value="platzplanung">Fester Brettplatz für einen Termin (16 Bretter vor Ort – oder eigener Laptop)</option>
+                        <label for="anmeldung-zweck">Wofür interessierst du dich? <span class="pflichtfeld" aria-hidden="true">*</span></label>
+                        <select id="anmeldung-zweck" required>
+                            <option value="">Bitte auswählen</option>
+                            <option value="mitgliedschaft">Mitgliedschaft</option>
+                            <option value="turnier">Turnier</option>
+                            <option value="hochschulliga">Hochschulteam</option>
+                            <option value="platzplanung">Brett reservieren</option>
                         </select>
                     </div>
 
@@ -212,15 +199,15 @@
                         </legend>
                         <div class="checkbox-gruppe">
                             <label class="checkbox-label" for="kanal-whatsapp">
-                                <input type="checkbox" id="kanal-whatsapp" name="kanal" value="whatsapp">
-                                <span>WhatsApp Gruppe</span>
+                                <input type="checkbox" id="kanal-whatsapp" value="whatsapp">
+                                <span>WhatsApp-Gruppe</span>
                             </label>
                             <label class="checkbox-label" for="kanal-discord">
-                                <input type="checkbox" id="kanal-discord" name="kanal" value="discord">
+                                <input type="checkbox" id="kanal-discord" value="discord">
                                 <span>Discord-Server</span>
                             </label>
                             <label class="checkbox-label" for="kanal-mail">
-                                <input type="checkbox" id="kanal-mail" name="kanal" value="mail" checked>
+                                <input type="checkbox" id="kanal-mail" value="mail" checked>
                                 <span>E-Mail-Verteiler</span>
                             </label>
                         </div>
@@ -232,8 +219,7 @@
                             <input
                                 type="text"
                                 id="anmeldung-rating"
-                                name="rating"
-                                placeholder="z. B. ca. 2000, 1360 oder Einsteiger"
+                                placeholder="z. B. 1360"
                             >
                         </div>
 
@@ -242,8 +228,7 @@
                             <input
                                 type="text"
                                 id="anmeldung-verfuegbarkeit"
-                                name="verfuegbarkeit"
-                                placeholder="z. B. mittwochs ab 18:00 Uhr / am Wochenende"
+                                placeholder="z. B. mittwochs"
                             >
                         </div>
                     </div>
@@ -252,20 +237,18 @@
                         <label for="anmeldung-nachricht">Turnierwunsch, Wunschtermin oder Anmerkung (optional)</label>
                         <textarea
                             id="anmeldung-nachricht"
-                            name="nachricht"
                             rows="3"
                             placeholder="z. B. Anmeldung für das Match Heidenheim vs. Stuttgart oder Platzreservierung für nächsten Mittwoch."
                         ></textarea>
                     </div>
 
-                    <button type="submit" class="anmelde-button">Verbindlich eintragen</button>
+                    <button type="submit" class="anmelde-button">Eingaben prüfen</button>
                 </form>
 
                 <!-- Bestätigungshinweis über CSS :target -->
-                <div id="anmeldung-bestaetigung" class="anmeldung-bestaetigung" role="status">
+                <div id="anmeldung-bestaetigung" class="anmeldung-bestaetigung" tabindex="-1" role="region" aria-label="Ergebnis der Formularprüfung">
                     <p>
-                        <strong>Hinweis zur Vorschau:</strong> Die serverseitige Speicherung für Verteiler,
-                        Turnier-Auslosung und Platzreservierung folgt in einer späteren Ausbaustufe.
+                        <strong>Formularprüfung abgeschlossen.</strong> Du hast keine Anmeldung ausgelöst. Zum Schnuppern kannst du in der Theoriephase mittwochs um 18 Uhr direkt in Raum A4.14 kommen.
                     </p>
                     <a href="#anmelden-formular" class="bestaetigung-schliessen">Hinweis schließen</a>
                 </div>
