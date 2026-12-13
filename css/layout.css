@@ -34,23 +34,6 @@
   max-width: 100%;
 }
 
-/* Beide Logo-Varianten (hell/dunkel) liegen im HTML; CSS blendet je nach Theme das passende ein. */
-.logo .logo-dark {
-  display: block;
-}
-
-.logo .logo-light {
-  display: none;
-}
-
-:root:has(#theme-toggle:checked) .logo .logo-dark {
-  display: none;
-}
-
-:root:has(#theme-toggle:checked) .logo .logo-light {
-  display: block;
-}
-
 .logo:focus-visible {
   outline: 3px solid var(--theme-akzent-kontrast);
   outline-offset: 4px;
@@ -145,30 +128,14 @@
   display: inline-flex;
 }
 
-/* Kombinierter Light-Mode-Block für Logo und Theme-Button bei heller Systemeinstellung */
+/* Der Schalter zeigt den jeweils wählbaren Modus an. */
 @media (prefers-color-scheme: light) {
-  .logo .logo-dark {
-    display: none;
-  }
-
-  .logo .logo-light {
-    display: block;
-  }
-
   .theme-zu-light {
     display: none;
   }
 
   .theme-zu-dark {
     display: inline-flex;
-  }
-
-  :root:has(#theme-toggle:checked) .logo .logo-dark {
-    display: block;
-  }
-
-  :root:has(#theme-toggle:checked) .logo .logo-light {
-    display: none;
   }
 
   :root:has(#theme-toggle:checked) .theme-zu-light {
@@ -180,13 +147,8 @@
   }
 }
 
-/* Fallback für ältere Browser ohne light-dark(): dunkles Logo erzwingen, nicht nutzbaren Schalter ausblenden */
+/* Ohne light-dark() bleibt das dunkle Farbschema aktiv. */
 @supports not (color: light-dark(white, black)) {
-  .logo .logo-dark {
-    display: block;
-  }
-
-  .logo .logo-light,
   .header-theme-wrap {
     display: none;
   }

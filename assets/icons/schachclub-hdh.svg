@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 144" width="128" height="144">
+  <title>Schachclub HDH</title>
+  <desc>Weißer Springer über einem Schachmuster im roten Wappen.</desc>
+  <path fill="#ffffff" d="M2 3h124v69c0 34-23 56-62 70C25 128 2 106 2 72Z"/>
+  <path fill="#920f1b" d="M6 7h116v65c0 31-21 52-58 66C27 124 6 103 6 72Z"/>
+  <path fill="#6c0a15" d="M64 7h58v65c0 31-21 52-58 66Z"/>
+  <g fill="#fff">
+    <path d="M55 19l11 10c20 3 35 19 36 42l1 17H46c3-10 10-17 20-23 6-4 9-9 10-16-5 8-11 11-21 13l-12 9c-3 2-6 2-9 0l-10-9c-2-2-2-5 0-7l19-20 1-13 9 7Z"/>
+    <path d="M39 92h66l4 7H35Z"/>
+    <path d="M44 105h10v10H44zm20 0h10v10H64zm20 0h10v10H84zm-30 10h10v10H54zm20 0h10v10H74z"/>
+  </g>
+  <path fill="#920f1b" d="M44 45l13-6-4 7-6 1zm-13 13 6-4-2 6-3 1z"/>
+  <path fill="#6c0a15" d="M72 34c19 7 24 24 21 45h-9c6-15 5-32-12-45Z"/>
+</svg>

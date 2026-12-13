@@ -27,6 +27,6 @@ Der Nu HTML Checker meldete für alle HTML- und CSS-Dateien keine Fehler oder Wa
 
 ## Medien und Dokumentation
 
-Das [Titelbild stammt von Unsplash](https://unsplash.com/de/fotos/zwei-manner-die-an-einem-tisch-sitzen-und-eine-partie-schach-spielen-5V_AYHvt_Gw). Club- und Teamfotos sind eigene Aufnahmen. Montserrat wird lokal unter der [SIL Open Font License](assets/fonts/OFL.txt) eingebunden.
+Das [Titelbild stammt von Unsplash](https://unsplash.com/de/fotos/zwei-manner-die-an-einem-tisch-sitzen-und-eine-partie-schach-spielen-5V_AYHvt_Gw). Club- und Teamfotos sind eigene Aufnahmen. Das [Springerwappen](assets/icons/schachclub-hdh.svg) wurde für den Schachclub HDH gestaltet. Montserrat wird lokal unter der [SIL Open Font License](assets/fonts/OFL.txt) eingebunden.
 
 [Projektdokumentation als PDF](Schachclub-HDH.pdf) · Zielgruppe, Entwürfe, Umsetzung, Tests und Ausblick.

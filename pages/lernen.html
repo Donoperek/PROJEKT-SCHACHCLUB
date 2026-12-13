@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <meta name="description" content="Schach lernen mit dem DHBW Schachclub: interaktives 8×8-Schachbrett mit Zug- und Schlagmustern, kompaktes Regel-Karussell und kuratierte Lernressourcen.">
+    <meta name="description" content="Schach lernen mit dem Schachclub HDH. Probiere auf dem Lernbrett aus, wie die Figuren ziehen, und lerne die wichtigsten Spielregeln kennen.">
 
     <title>Schach lernen | Schachclub HDH</title>
 
@@ -15,8 +15,7 @@
         <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
         <div class="header-marke">
             <a href="../index.html" class="logo">
-                <img src="../assets/icons/logo_transparent_weiss.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-dark">
-                <img src="../assets/icons/logo_transparent.png" alt="Schachclub HDH – Startseite" width="288" height="161" class="logo-light">
+                <img src="../assets/icons/schachclub-hdh.svg" alt="Schachclub HDH – Startseite" width="128" height="144">
             </a>
             <p class="site-titel"><a href="../index.html" class="titel-schachclub">Schachclub HDH</a></p>
         </div>
@@ -84,7 +83,7 @@
             <!-- ==================== Bereich 1: Die Figuren ==================== -->
             <section class="figuren-sektion" aria-labelledby="figuren-titel">
                 <h2 id="figuren-titel" class="lernen-abschnitt-titel">Die Figuren</h2>
-                <p class="bedienhilfe">Wähle eine Figur auf dem Brett oder darunter. Mit der Tastatur gelangst du per Tab zur Auswahl und wechselst mit den Pfeiltasten. Die Vorschau zeigt beide Farben als <strong>weiße Figur auf d4</strong>.</p>
+                <p class="bedienhilfe">Wähle eine Figur auf dem Brett oder darunter. Mit der Tastatur gelangst du per Tab zur Auswahl und wechselst mit den Pfeiltasten. Die Vorschau zeigt die gewählte Figur immer als <strong>weiße Figur auf d4</strong>, auch wenn du eine schwarze Figur auswählst.</p>
 
                 <div class="figuren-buehne">
                     <!-- Linke Spalte: CSS-Grid 8x8 Schachbrett + Legende + Schnellwahl -->
@@ -291,7 +290,7 @@
                                 Er zieht genau <strong>ein Feld</strong> in beliebige Richtung (waagerecht, senkrecht oder diagonal).
                             </p>
                             <ul class="figur-merkmale">
-                                <li><strong>Wert:</strong> Unbezahlbar (Verlust durch Schachmatt beendet die Partie).</li>
+                                <li><strong>Wert:</strong> Kein fester Punktwert. Wird der König mattgesetzt, ist die Partie verloren.</li>
                                 <li><strong>Schlagen:</strong> Schlägt jede ungedeckte gegnerische Figur auf einem angrenzenden Feld (z. B. auf e5).</li>
                                 <li><strong>Besonderheit:</strong> Darf niemals auf ein bedrohtes Feld ziehen; kann einmal pro Partie zusammen mit einem Turm rochieren (Rochade).</li>
                             </ul>
@@ -321,8 +320,8 @@
                                 <span class="figur-icon-badge figur-weiss" aria-hidden="true">&#9820;</span>
                             </div>
                             <p>
-                                Der Turm ist eine starke Figur für offene Linien und das Endspiel. Er zieht beliebig
-                                viele freie Felder <strong>geradeaus</strong>, senkrecht entlang von Linien oder waagerecht entlang von Reihen.
+                                Der Turm zieht <strong>waagerecht oder senkrecht</strong> über beliebig viele freie Felder.
+                                Besonders stark ist er auf offenen Linien und im Endspiel.
                             </p>
                             <ul class="figur-merkmale">
                                 <li><strong>Wert:</strong> 5 Punkte (Bauerneinheiten).</li>
@@ -372,13 +371,13 @@
                                 <span class="figur-icon-badge figur-weiss" aria-hidden="true">&#9823;</span>
                             </div>
                             <p>
-                                Der Bauer bildet das Grundgerüst der Stellung und zieht ausschließlich <strong>vorwärts</strong>
-                                Richtung gegnerische Grundreihe (auf d5).
+                                Der Bauer zieht <strong>ein Feld vorwärts</strong>, wenn das Feld frei ist.
+                                Im gezeigten Beispiel zieht der weiße Bauer von d4 nach d5.
                             </p>
                             <ul class="figur-merkmale">
                                 <li><strong>Wert:</strong> 1 Punkt (Basiseinheit).</li>
                                 <li><strong>Schlagen:</strong> Schlägt anders als er zieht: immer <strong>ein Feld diagonal vorwärts</strong> (z. B. auf c5 oder e5), niemals geradeaus.</li>
-                                <li><strong>Besonderheit:</strong> Beim ersten Zug darf er zwei Felder vorrücken, wenn beide frei sind. Auf der letzten Reihe muss er sich umwandeln.</li>
+                                <li><strong>Besonderheit:</strong> Von seinem Startfeld aus darf er auch zwei Felder vorrücken, wenn beide frei sind. Auf der letzten Reihe muss er sich umwandeln.</li>
                             </ul>
                             <p class="visually-hidden">Beispiel von d4. Freie Zugfelder: d5. Schlagziele: c5, e5.</p>
                         </article>
@@ -473,7 +472,7 @@
                             <h3 id="lernen-karte-10">Bauernumwandlung &amp; En passant</h3>
                             <p>
                                 Erreicht ein Bauer die gegnerische Grundreihe, muss er sofort in eine Dame, einen Turm,
-                                einen Läufer oder einen Springer umgewandelt werden. Zieht außerdem ein gegnerischer Bauer
+                                einen Läufer oder einen Springer umgewandelt werden. Zieht ein gegnerischer Bauer
                                 per Doppelschritt direkt neben deinen Bauern, darfst du ihn im <strong>direkten Gegenzug</strong>
                                 schlagen, als wäre er nur ein Feld weit gerückt (<em>En passant</em>).
                             </p>

@@ -13,7 +13,7 @@ Für dieses Studienprojekt wird bewusst auf JavaScript verzichtet. Stattdessen n
 Alle HTML-Seiten laden nur eine einzige Datei: [`css/style.css`](../css/style.css). Diese importiert vier spezialisierte Module in einer festen Reihenfolge:
 
 1. [`css/base.css`](../css/base.css) – **Das Fundament:** Lädt die lokale Schriftart *Montserrat*, definiert alle zentralen Farbvariablen (Design-Tokens), schaltet Dark/Light Mode und regelt Barrierefreiheit (`.skip-link`, `.visually-hidden`).
-2. [`css/layout.css`](../css/layout.css) – **Der Rahmen:** Gestaltet Kopfbereich (Header), Logo-Wechsel, Hauptmenü, Projekt-Hinweis und Fußzeile (Footer) für alle 9 Seiten einheitlich.
+2. [`css/layout.css`](../css/layout.css) – **Der Rahmen:** Gestaltet Kopfbereich (Header), Clubwappen, Hauptmenü, Projekt-Hinweis und Fußzeile (Footer) für alle 9 Seiten einheitlich.
 3. [`css/components.css`](../css/components.css) – **Wiederverwendbare Bausteine:** Enthält die Seitenköpfe (`.seiten-kopf`), die 4 Bereichskacheln der Startseite (`.kategorien`) und die Abschluss-Boxen mit Button (`.seiten-cta`).
 4. [`css/pages.css`](../css/pages.css) – **Seitenspezialisten:** Enthält das Layout und die Interaktionen für die einzelnen Unterseiten (Rangliste, Anmeldung, Über uns, Termine, Kontakt, Schach lernen).
 
@@ -37,7 +37,7 @@ Bevor wir in die einzelnen Funktionen schauen, helfen dir vier kleine Tricks, di
 
 ---
 
-## 3. Funktion 1: Dark / Light Mode & automatischer Logo-Wechsel
+## 3. Funktion 1: Heller und dunkler Modus
 
 **Dateien:** [`css/base.css`](../css/base.css), [`css/layout.css`](../css/layout.css), Header in allen HTML-Seiten (z. B. [`index.html`](../index.html))
 
@@ -60,8 +60,8 @@ Welche der beiden Farben genutzt wird, entscheidet allein die Eigenschaft `color
    - Bei dunklem Systemstandard schaltet `:root:has(#theme-toggle:checked)` auf `color-scheme: light;` um.
    - Bei hellem Systemstandard kehrt `:root:has(#theme-toggle:checked)` innerhalb von `@media (prefers-color-scheme: light)` das Ganze auf `color-scheme: dark;` um.
 
-### Logo- und Button-Text-Wechsel
-Im Header liegen beide Logo-Dateien direkt übereinander: `.logo-dark` (weiße Schrift für dunklen Hintergrund) und `.logo-light` (dunkle Schrift für hellen Hintergrund). Im Button liegen ebenso zwei `<span>`-Elemente (`.theme-zu-light` und `.theme-zu-dark`). In `css/layout.css` schaltet `:root:has(#theme-toggle:checked)` (und analog im `@media (prefers-color-scheme: light)`-Block) jeweils das eine Element auf `display: none` und das andere auf `display: block` bzw. `inline-flex`.
+### Wappen und Schaltertext
+Das Springerwappen liegt als SVG in der Datei [schachclub-hdh.svg](../assets/icons/schachclub-hdh.svg). Der weiße Rand ist Teil der Grafik. Deshalb funktioniert dasselbe Bild auf beiden Hintergründen. Im Schalter wechseln die Texte „Light Mode“ und „Dark Mode“ je nach Systemeinstellung und Zustand der Checkbox.
 
 ### Rückfall für ältere Browser (`@supports not`)
 Ganz alte Browser kennen `light-dark(...)` noch nicht. Der Block `@supports not (color: light-dark(white, black))` in `css/base.css` weist ihnen feste Dark-Mode-Farben zu, damit der Text niemals unlesbar wird.

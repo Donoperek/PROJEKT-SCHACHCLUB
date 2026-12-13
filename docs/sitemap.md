@@ -34,7 +34,7 @@ Startseite (A)
 
 ## Wireframes
 
-Jede Grafik vergleicht zwei Varianten auf Laptop und Smartphone. **01** ist ein nachträglich erstellter Vergleichsentwurf. **02** zeigt den umgesetzten Aufbau in vereinfachter Form. Die ursprünglichen Handskizzen stehen auf Seite 3 der [Projektdokumentation](../Schachclub-HDH.pdf).
+Jede Grafik vergleicht zwei Varianten auf Laptop und Smartphone. **01** ist ein nachträglich erstellter Vergleichsentwurf. **02** zeigt den umgesetzten Aufbau in vereinfachter Form. Die ursprünglichen Handskizzen stehen auf den PDF-Seiten 7 und 8 der [Projektdokumentation](../Schachclub-HDH.pdf).
 
 ![A – Startseite mit Treffpunkt und Kacheln](wireframes/A.svg)
 
