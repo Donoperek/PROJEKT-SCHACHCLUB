@@ -40,7 +40,7 @@ Auf „Schach lernen“ ergeben die 34 Meldungen zum fehlenden Text, die 32 mehr
 | IBM-Regel | Anzahl | Änderung |
 |---|---:|---|
 | `aria_complementary_label_visible` | 10 | Alle neun Projekthinweise und die Club-Statistik verwenden ihren sichtbaren Titel als Namen. |
-| `a_target_warning` | 6 | Die Links öffnen im selben Tab. Wer will, kann sie selbst in einem neuen Tab öffnen. |
+| `a_target_warning` | 6 | Fünf Links öffnen im selben Tab. Der Bildnachweis im Impressum kündigt den neuen Tab direkt im Linktext an. |
 | `figure_label_exists` | 4 | Die Porträts stehen als Bilder in den benannten Teamkarten. Ein eigener Abbildungsbereich ohne Bildunterschrift entfällt. |
 | `list_structure_proper` | 1 | Die Kontaktliste enthält direkt aufeinanderfolgende Begriffe und Beschreibungen (`dt` und `dd`). Die vorherigen Gruppen mit `div` waren in HTML zulässig, wurden aber vom Prüfer beanstandet. |
 | `input_fields_grouped` | 8 | Kontakt und Anmeldung gruppieren zusammengehörige Felder mit `fieldset` und einer sichtbaren `legend`. Die einzelnen Felder behalten ihre Beschriftungen. |
